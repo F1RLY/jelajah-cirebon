@@ -195,7 +195,7 @@ Setelah perbaikan:
 
 Jika ada asumsi, tuliskan secara eksplisit sebelum mengubah kode.
 
-## Setelah clone GitHub
+## clone GitHub
 git clone URL_REPOSITORY
 cd jelajah-cirebon
 
