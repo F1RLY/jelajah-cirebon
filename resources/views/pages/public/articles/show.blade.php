@@ -1,0 +1,7 @@
+@extends('layouts.public')
+
+@section('title', 'Merawat Cerita Lokal — Jelajah Cirebon')
+
+@section('content')
+    <article class="bg-[#fffaf2]"><div class="mx-auto max-w-4xl px-5 py-16 sm:px-8 sm:py-24"><a href="{{ route('public.articles.index') }}" class="text-sm font-bold text-[#a34b34] hover:text-[#173d36]">Kembali ke berita</a><p class="mt-12 text-xs font-bold uppercase tracking-[0.24em] text-[#a34b34]">Pelestarian · 5 menit baca</p><h1 class="mt-5 font-serif text-5xl leading-tight tracking-[-0.04em] text-[#173d36] sm:text-6xl">Merawat cerita lokal lewat generasi baru</h1><p class="mt-7 max-w-2xl text-lg leading-8 text-[#4b665f]">Cerita budaya akan terus hidup ketika ada ruang bagi generasi baru untuk mengenal, memahami, dan ikut merawatnya.</p><div class="mt-12 overflow-hidden rounded-[2rem] bg-[#c9a978]"><img src="https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=1400&q=85" alt="Kegiatan budaya dan komunitas" class="aspect-[16/9] w-full object-cover"></div><div class="prose prose-lg mt-12 max-w-none text-[#4b665f]"><p>Artikel ini adalah tampilan awal untuk halaman detail berita. Konten final, penulis, tanggal terbit, dan sumber akan terhubung setelah modul artikel dibuat.</p><p>Jelajah Cirebon akan memakai halaman ini untuk membagikan informasi pelestarian budaya dan kegiatan masyarakat secara bertanggung jawab.</p></div></div></article>
+@endsection
