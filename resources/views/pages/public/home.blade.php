@@ -1,159 +1,457 @@
 @extends('layouts.public')
 
-@section('title', 'Jelajah Cirebon — Cerita yang Tinggal')
+@section('title', 'Jelajah Cirebon — Eksplorasi Budaya, Sejarah & Wisata Pesisir')
 
 @section('content')
-            <section id="atas" class="relative isolate overflow-hidden border-b border-[#173d36]/10" data-enter>
-                <div class="mx-auto grid min-h-[calc(100svh-81px)] max-w-7xl items-center gap-12 px-5 py-16 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:px-10 lg:py-20">
-                    <div class="max-w-xl">
-                        <p class="mb-6 inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.24em] text-[#a34b34]">
-                            <span class="h-px w-10 bg-[#d76642]"></span>
-                            Kota pesisir, cerita tak bertepi
+    <!-- HERO SECTION WITH CIREBON HERITAGE ACCENTS -->
+    <section id="atas" class="relative isolate overflow-hidden bg-gradient-to-b from-[#f9f5ee] via-[#f5efe5] to-[#ece3d4] border-b border-[#173d36]/10 pt-4 pb-16 lg:pb-24">
+        <!-- Megamendung SVG Background Watermark -->
+        <div class="pointer-events-none absolute -top-16 -right-16 size-[460px] opacity-[0.045] lg:opacity-[0.06] text-[#173d36] select-none" aria-hidden="true">
+            <svg viewBox="0 0 200 200" fill="currentColor">
+                <path d="M40 100 C 30 75, 60 50, 95 60 C 115 35, 155 45, 165 75 C 190 75, 200 105, 185 125 C 170 145, 140 145, 125 135 C 110 155, 75 155, 60 135 C 40 140, 25 120, 40 100 Z"/>
+                <path d="M55 98 C 48 82, 68 65, 92 72 C 105 55, 132 62, 140 82 C 158 82, 164 102, 153 115 C 142 128, 122 128, 112 121 C 102 135, 78 135, 68 121 C 55 124, 45 111, 55 98 Z" fill="#fffaf2"/>
+            </svg>
+        </div>
+
+        <div class="mx-auto grid max-w-7xl items-center gap-12 px-5 py-8 sm:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14 lg:px-10 lg:py-14">
+            <!-- Text Content -->
+            <div class="max-w-2xl">
+                <!-- Badge Motif Tradisi -->
+                <div class="mb-5 inline-flex items-center gap-2.5 rounded-full border border-[#d76642]/30 bg-[#fffaf2]/90 px-4 py-1.5 shadow-sm backdrop-blur">
+                    <span class="flex size-2 rounded-full bg-[#d76642] animate-pulse"></span>
+                    <span class="text-xs font-bold uppercase tracking-[0.22em] text-[#a34b34]">Pesona Cirebon &middot; Caruban Nagari</span>
+                </div>
+
+                <h1 class="font-serif text-4xl font-bold leading-[1.08] tracking-tight text-[#173d36] sm:text-5xl lg:text-6xl">
+                    Jelajah Pesona Budaya & Wisata <span class="relative whitespace-nowrap text-[#d76642]">
+                        <span class="relative z-10">Kota Wali</span>
+                        <span class="absolute bottom-1.5 left-0 -z-0 h-3 w-full bg-[#e8b78f]/40 rounded-sm"></span>
+                    </span>
+                </h1>
+
+                <p class="mt-6 text-base leading-relaxed text-[#43635b] sm:text-lg sm:leading-8">
+                    Temukan keanggunan keraton peninggalan Sunan Gunung Jati, kemegahan motif Batik Megamendung, pementasan sakral Tari Topeng, serta kenikmatan legendaris kuliner pesisir.
+                </p>
+
+                <!-- Search / Shortcut Quick Action -->
+                <div class="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
+                    <a href="{{ route('public.destinations.index') }}" class="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#d76642] px-7 py-3 text-sm font-bold text-[#fffaf2] shadow-lg shadow-[#d76642]/25 transition duration-200 hover:-translate-y-0.5 hover:bg-[#c45634] hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-[#173d36]">
+                        <span>Jelajahi Destinasi</span>
+                        <span class="flex size-6 items-center justify-center rounded-full bg-white/20 transition-transform duration-200 group-hover:translate-x-0.5">
+                            <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </span>
+                    </a>
+                    <a href="{{ route('public.cultures.index') }}" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-[#173d36]/20 bg-[#fffaf2]/70 px-6 py-3 text-sm font-bold text-[#173d36] backdrop-blur transition duration-200 hover:-translate-y-0.5 hover:border-[#d76642] hover:bg-[#fffaf2] hover:text-[#a34b34] focus:outline-none focus:ring-2 focus:ring-[#d76642]">
+                        <svg class="size-4 text-[#d76642]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polygon points="10 8 16 12 10 16 10 8"></polygon>
+                        </svg>
+                        <span>Mengenal Tradisi</span>
+                    </a>
+                </div>
+
+                <!-- Heritage Statistics Bar -->
+                <div class="mt-10 grid grid-cols-3 gap-4 border-t border-[#173d36]/15 pt-6 text-left">
+                    <div class="rounded-xl border border-[#173d36]/5 bg-[#fffaf2]/60 p-3 sm:p-4 backdrop-blur">
+                        <span class="block font-serif text-2xl font-bold text-[#173d36] sm:text-3xl">4+</span>
+                        <span class="mt-0.5 block text-xs font-semibold text-[#5a7870] uppercase tracking-wider">Keraton Bersejarah</span>
+                    </div>
+                    <div class="rounded-xl border border-[#173d36]/5 bg-[#fffaf2]/60 p-3 sm:p-4 backdrop-blur">
+                        <span class="block font-serif text-2xl font-bold text-[#d76642] sm:text-3xl">50+</span>
+                        <span class="mt-0.5 block text-xs font-semibold text-[#5a7870] uppercase tracking-wider">Destinasi & Budaya</span>
+                    </div>
+                    <div class="rounded-xl border border-[#173d36]/5 bg-[#fffaf2]/60 p-3 sm:p-4 backdrop-blur">
+                        <span class="block font-serif text-2xl font-bold text-[#173d36] sm:text-3xl">600+</span>
+                        <span class="mt-0.5 block text-xs font-semibold text-[#5a7870] uppercase tracking-wider">Tahun Sejarah</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Visual Composition -->
+            <div class="relative">
+                <!-- Outer Frame with Cirebon Heritage Motif Styling -->
+                <div class="relative mx-auto aspect-[4/4.5] w-full max-w-md overflow-hidden rounded-[2.5rem] border-4 border-[#fffaf2] bg-[#c9a978] shadow-2xl shadow-[#173d36]/20 lg:max-w-none">
+                    <img src="https://images.unsplash.com/photo-1596402184320-417e7178b2cd?auto=format&fit=crop&w=1200&q=85" alt="Suasana Keraton dan Wisata Budaya Cirebon" class="h-full w-full object-cover transition duration-700 hover:scale-105" loading="eager">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#173d36]/80 via-transparent to-black/10"></div>
+
+                    <!-- Overlay Inside Image -->
+                    <div class="absolute inset-x-0 bottom-0 p-6 sm:p-8">
+                        <span class="inline-flex items-center gap-1.5 rounded-full bg-[#d76642] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white shadow-sm">
+                            <span class="size-1.5 rounded-full bg-white"></span>
+                            Ikon Budaya
+                        </span>
+                        <h2 class="mt-3 font-serif text-2xl font-bold text-[#fffaf2] sm:text-3xl leading-snug">Keraton Kasepuhan & Kanoman</h2>
+                        <p class="mt-1.5 text-xs text-[#fffaf2]/80 leading-relaxed">Saksi bisu peradaban maritim dan toleransi budaya Nusantara.</p>
+                    </div>
+                </div>
+
+                <!-- Floating Culture Badge: Tari Topeng & Batik -->
+                <div class="absolute -bottom-6 -left-4 sm:-left-6 flex items-center gap-3.5 rounded-2xl border border-[#173d36]/10 bg-[#fffaf2] p-3.5 shadow-xl shadow-[#173d36]/15 backdrop-blur max-w-[260px]">
+                    <div class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#173d36] to-[#24574d] text-[#e8b78f]">
+                        <!-- Mask / Masker SVG -->
+                        <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 12a5 5 0 0 0 5 5 8 8 0 0 1 5 2 8 8 0 0 1 5-2 5 5 0 0 0 5-5V7h-4a8 8 0 0 0-6-3 8 8 0 0 0-6 3H2v5Z"/>
+                            <circle cx="8" cy="11" r="1.5" fill="currentColor"/>
+                            <circle cx="16" cy="11" r="1.5" fill="currentColor"/>
+                            <path d="M9 15c1 .8 2 1 3 1s2-.2 3-1"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-[10px] font-bold uppercase tracking-wider text-[#a34b34]">Kesenian Adiluhung</p>
+                        <p class="font-serif text-sm font-bold text-[#173d36]">Tari Topeng Cirebon</p>
+                        <p class="text-[11px] text-[#5a7870]">Filosofi 5 Watak Manusia</p>
+                    </div>
+                </div>
+
+                <!-- Floating Megamendung Badge -->
+                <div class="absolute -top-4 -right-3 sm:-right-4 hidden sm:flex items-center gap-3 rounded-2xl border border-[#d76642]/20 bg-[#fffaf2] px-4 py-3 shadow-lg shadow-[#173d36]/10 backdrop-blur">
+                    <div class="flex size-10 items-center justify-center rounded-xl bg-[#d76642]/10 text-[#d76642]">
+                        <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="block text-[10px] font-bold uppercase tracking-wider text-[#a34b34]">Batik Khas</span>
+                        <span class="block font-serif text-sm font-bold text-[#173d36]">Mega Mendung</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KATEGORI EKSPLORASI DENGAN ICON KARTU MODERN BERGAYA -->
+    <section class="relative z-10 -mt-6 mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+        <div class="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4 lg:gap-6">
+            <!-- Item 1: Budaya -->
+            <a href="{{ route('public.cultures.index') }}" class="group relative flex flex-col items-center rounded-2xl border border-[#173d36]/10 bg-[#fffaf2] p-5 text-center shadow-lg shadow-[#173d36]/5 transition duration-300 hover:-translate-y-1 hover:border-[#d76642]/40 hover:shadow-xl">
+                <div class="flex size-14 items-center justify-center rounded-2xl bg-[#f5efe5] text-[#173d36] transition-colors duration-300 group-hover:bg-[#d76642] group-hover:text-white">
+                    <!-- Icon Candi / Keraton / Cultural Landmark -->
+                    <svg class="size-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 21h18"/>
+                        <path d="M5 21V9l7-5 7 5v12"/>
+                        <path d="M9 21v-6a3 3 0 0 1 6 0v6"/>
+                        <circle cx="12" cy="7" r="1"/>
+                    </svg>
+                </div>
+                <h3 class="mt-3.5 font-serif text-base font-bold text-[#173d36] group-hover:text-[#d76642]">Budaya & Tradisi</h3>
+                <p class="mt-1 text-xs text-[#5a7870]">Keraton, Tari & Adat</p>
+            </a>
+
+            <!-- Item 2: Wisata -->
+            <a href="{{ route('public.destinations.index') }}" class="group relative flex flex-col items-center rounded-2xl border border-[#173d36]/10 bg-[#fffaf2] p-5 text-center shadow-lg shadow-[#173d36]/5 transition duration-300 hover:-translate-y-1 hover:border-[#d76642]/40 hover:shadow-xl">
+                <div class="flex size-14 items-center justify-center rounded-2xl bg-[#f5efe5] text-[#173d36] transition-colors duration-300 group-hover:bg-[#173d36] group-hover:text-[#e8b78f]">
+                    <!-- Icon Map Pin & Destination -->
+                    <svg class="size-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/>
+                        <circle cx="12" cy="10" r="3"/>
+                    </svg>
+                </div>
+                <h3 class="mt-3.5 font-serif text-base font-bold text-[#173d36] group-hover:text-[#d76642]">Destinasi Wisata</h3>
+                <p class="mt-1 text-xs text-[#5a7870]">Sejarah, Religi & Alam</p>
+            </a>
+
+            <!-- Item 3: Kuliner -->
+            <a href="{{ route('public.culinary.index') }}" class="group relative flex flex-col items-center rounded-2xl border border-[#173d36]/10 bg-[#fffaf2] p-5 text-center shadow-lg shadow-[#173d36]/5 transition duration-300 hover:-translate-y-1 hover:border-[#d76642]/40 hover:shadow-xl">
+                <div class="flex size-14 items-center justify-center rounded-2xl bg-[#f5efe5] text-[#173d36] transition-colors duration-300 group-hover:bg-[#d76642] group-hover:text-white">
+                    <!-- Icon Bowl / Kuliner -->
+                    <svg class="size-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2v3"/>
+                        <path d="M8 2v3"/>
+                        <path d="M16 2v3"/>
+                        <path d="M21 11a9 9 0 0 1-18 0v-1h18z"/>
+                        <path d="M7 19h10"/>
+                    </svg>
+                </div>
+                <h3 class="mt-3.5 font-serif text-base font-bold text-[#173d36] group-hover:text-[#d76642]">Kuliner Khas</h3>
+                <p class="mt-1 text-xs text-[#5a7870]">Empal Gentong & Jamblang</p>
+            </a>
+
+            <!-- Item 4: Agenda & Berita -->
+            <a href="{{ route('public.articles.agenda') }}" class="group relative flex flex-col items-center rounded-2xl border border-[#173d36]/10 bg-[#fffaf2] p-5 text-center shadow-lg shadow-[#173d36]/5 transition duration-300 hover:-translate-y-1 hover:border-[#d76642]/40 hover:shadow-xl">
+                <div class="flex size-14 items-center justify-center rounded-2xl bg-[#f5efe5] text-[#173d36] transition-colors duration-300 group-hover:bg-[#173d36] group-hover:text-[#e8b78f]">
+                    <!-- Icon Calendar / Event -->
+                    <svg class="size-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M8 2v4"/>
+                        <path d="M16 2v4"/>
+                        <rect width="18" height="18" x="3" y="4" rx="2"/>
+                        <path d="M3 10h18"/>
+                        <path d="M8 14h.01"/>
+                        <path d="M12 14h.01"/>
+                        <path d="M16 14h.01"/>
+                    </svg>
+                </div>
+                <h3 class="mt-3.5 font-serif text-base font-bold text-[#173d36] group-hover:text-[#d76642]">Agenda & Event</h3>
+                <p class="mt-1 text-xs text-[#5a7870]">Festival & Ritual Tradisi</p>
+            </a>
+        </div>
+    </section>
+
+    <!-- SECTION CERITA & PILAR BUDAYA CIREBON -->
+    <section id="cerita" class="bg-[#fffaf2] py-20 sm:py-28">
+        <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+            <div class="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
+                <div>
+                    <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-[#a34b34]">
+                        <span class="h-0.5 w-6 bg-[#d76642]"></span>
+                        Identitas Caruban Nagari
+                    </div>
+                    <h2 class="mt-4 max-w-md font-serif text-3xl font-bold leading-tight tracking-tight text-[#173d36] sm:text-4xl lg:text-5xl">
+                        Satu Wilayah, Titik Silang Peradaban
+                    </h2>
+                </div>
+                <p class="max-w-2xl text-base leading-relaxed text-[#4b665f] sm:text-lg">
+                    Nama <em>Caruban</em> yang berarti "bercampur" mencerminkan Cirebon sebagai wadah harmonis pertemuan kultur Sunda, Jawa, Tionghoa, Arab, dan Eropa. Nilai kebersamaan ini terpancar dari kearifan lokal keraton hingga tata hidup masyarakat pesisir.
+                </p>
+            </div>
+
+            <!-- Kartu Karakteristik Budaya -->
+            <div class="mt-14 grid gap-6 md:grid-cols-3">
+                <!-- Card 1 -->
+                <article class="group relative rounded-2xl border border-[#173d36]/10 bg-gradient-to-b from-[#f5efe5]/50 to-[#fffaf2] p-8 shadow-sm transition duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:border-[#d76642]/40">
+                    <div class="flex size-12 items-center justify-center rounded-xl bg-[#d76642]/10 text-[#d76642] transition-colors duration-300 group-hover:bg-[#d76642] group-hover:text-white">
+                        <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                    </div>
+                    <h3 class="mt-6 font-serif text-2xl font-bold text-[#173d36]">Kearifan Keraton</h3>
+                    <p class="mt-3 text-sm leading-relaxed text-[#4b665f]">
+                        Keraton Kasepuhan, Kanoman, Kacirebonan, dan Keprabonan merawat tata busana, pusaka Kereta Singa Barong, dan upacara adat seperti Panjang Jimat.
+                    </p>
+                    <a href="{{ route('public.cultures.index') }}" class="mt-6 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#d76642] group-hover:text-[#a34b34]">
+                        <span>Selengkapnya</span>
+                        <svg class="size-3.5 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+                    </a>
+                </article>
+
+                <!-- Card 2 -->
+                <article class="group relative rounded-2xl border border-[#173d36]/10 bg-gradient-to-b from-[#f5efe5]/50 to-[#fffaf2] p-8 shadow-sm transition duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:border-[#173d36]/40">
+                    <div class="flex size-12 items-center justify-center rounded-xl bg-[#173d36]/10 text-[#173d36] transition-colors duration-300 group-hover:bg-[#173d36] group-hover:text-[#e8b78f]">
+                        <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m19 11-8-8-8.6 8.6a2 2 0 0 0 0 2.8l5.2 5.2c.8.8 2 .8 2.8 0L19 11Z"/>
+                            <path d="m5 2 5 5"/>
+                            <path d="M2 13h15"/>
+                            <path d="M22 20a2 2 0 1 1-4 0c0-1.6 1.7-2.4 2-4 .3 1.6 2 2.4 2 4Z"/>
+                        </svg>
+                    </div>
+                    <h3 class="mt-6 font-serif text-2xl font-bold text-[#173d36]">Batik & Seni Kriya</h3>
+                    <p class="mt-3 text-sm leading-relaxed text-[#4b665f]">
+                        Batik Trusmi dengan ragam Megamendung dan Wadasan memikat dunia dengan gradasi khas dan goresan garis tegas bernilai filosofis luhur.
+                    </p>
+                    <a href="{{ route('public.cultures.index') }}" class="mt-6 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#173d36] group-hover:text-[#d76642]">
+                        <span>Koleksi Batik</span>
+                        <svg class="size-3.5 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+                    </a>
+                </article>
+
+                <!-- Card 3 -->
+                <article class="group relative rounded-2xl border border-[#173d36]/10 bg-gradient-to-b from-[#f5efe5]/50 to-[#fffaf2] p-8 shadow-sm transition duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:border-[#d76642]/40">
+                    <div class="flex size-12 items-center justify-center rounded-xl bg-[#c9a978]/25 text-[#a34b34] transition-colors duration-300 group-hover:bg-[#a34b34] group-hover:text-white">
+                        <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/>
+                            <path d="M2 12h20"/>
+                        </svg>
+                    </div>
+                    <h3 class="mt-6 font-serif text-2xl font-bold text-[#173d36]">Harmoni Pesisir</h3>
+                    <p class="mt-3 text-sm leading-relaxed text-[#4b665f]">
+                        Pesisir Cirebon menghadirkan dinamika pelabuhan tua Muara Jati, sentra perikanan udang rebon, dan toleransi multikultural yang rukun sejak abad ke-15.
+                    </p>
+                    <a href="{{ route('public.about') }}" class="mt-6 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#d76642] group-hover:text-[#a34b34]">
+                        <span>Jejak Sejarah</span>
+                        <svg class="size-3.5 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+                    </a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION DESTINASI UNGGULAN -->
+    <section id="jelajah" class="bg-[#173d36] py-20 text-[#fffaf2] sm:py-28">
+        <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+            <div class="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+                <div>
+                    <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.24em] text-[#e8b78f]">
+                        <span class="h-0.5 w-6 bg-[#e8b78f]"></span>
+                        Rekomendasi Wisata
+                    </div>
+                    <h2 class="mt-4 max-w-xl font-serif text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
+                        Destinasi Wajib Dikunjungi
+                    </h2>
+                </div>
+                <a href="{{ route('public.destinations.index') }}" class="group inline-flex shrink-0 items-center gap-2.5 rounded-full border border-[#fffaf2]/30 px-6 py-3 text-xs font-semibold uppercase tracking-wider text-[#fffaf2] transition duration-200 hover:border-[#e8b78f] hover:bg-[#e8b78f] hover:text-[#173d36]">
+                    <span>Lihat Seluruh Tempat</span>
+                    <svg class="size-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+                </a>
+            </div>
+
+            <!-- Bento / Grid Layout Destinasi -->
+            <div class="mt-12 grid gap-6 md:grid-cols-3">
+                <!-- Highlight 1: Taman Gua Sunyaragi -->
+                <a href="{{ route('public.destinations.index') }}" class="group relative min-h-[420px] overflow-hidden rounded-3xl bg-[#24574d] md:col-span-2 shadow-2xl">
+                    <img src="https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1300&q=85" alt="Taman Sari Gua Sunyaragi Cirebon" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0e2521] via-[#173d36]/40 to-transparent"></div>
+                    <div class="absolute inset-x-0 bottom-0 p-7 sm:p-10">
+                        <span class="inline-flex items-center gap-1.5 rounded-full bg-[#d76642] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-white shadow-sm">
+                            Situs Bersejarah
+                        </span>
+                        <h3 class="mt-3 font-serif text-3xl font-bold text-[#fffaf2] sm:text-4xl group-hover:text-[#e8b78f] transition-colors">
+                            Taman Sari Gua Sunyaragi
+                        </h3>
+                        <p class="mt-2 max-w-xl text-sm leading-relaxed text-[#fffaf2]/80">
+                            Kompleks gua karang unik perpaduan arsitektur Indonesia klasik, Tiongkok, Islam, dan Eropa kuno untuk tempat meditasi dan pertahanan prajurit keraton.
                         </p>
-                        <h1 class="font-serif text-5xl font-medium leading-[0.98] tracking-[-0.04em] text-[#173d36] sm:text-6xl lg:text-8xl">
-                            Cirebon, <span class="text-[#d76642]">lebih dekat</span> dari yang kamu kira.
-                        </h1>
-                        <p class="mt-7 max-w-lg text-lg leading-8 text-[#4b665f]">
-                            Temukan jejak sejarah, karya budaya, rasa khas, dan tempat-tempat yang membuat Cirebon selalu punya alasan untuk dikunjungi kembali.
-                        </p>
-                        <div class="mt-9 flex flex-col gap-3 sm:flex-row">
-                            <a href="#jelajah" class="inline-flex min-h-12 items-center justify-center rounded-full bg-[#d76642] px-6 py-3 text-sm font-bold text-[#fffaf2] transition hover:-translate-y-0.5 hover:bg-[#bd5738] focus:outline-none focus:ring-2 focus:ring-[#173d36] focus:ring-offset-2 focus:ring-offset-[#f5efe5]">
-                                Temukan tempat pilihan
-                                
-                            </a>
-                            <a href="#cerita" class="inline-flex min-h-12 items-center justify-center rounded-full border border-[#173d36]/20 px-6 py-3 text-sm font-bold text-[#173d36] transition hover:-translate-y-0.5 hover:border-[#d76642] hover:text-[#a34b34] focus:outline-none focus:ring-2 focus:ring-[#d76642] focus:ring-offset-2 focus:ring-offset-[#f5efe5]">
-                                Kenali Cirebon
-                            </a>
-                        </div>
-                        <div class="mt-12 flex flex-wrap gap-x-8 gap-y-3 border-t border-[#173d36]/15 pt-5 text-sm text-[#4b665f]">
-                            <span><strong class="font-serif text-2xl text-[#173d36]">2</strong> wilayah</span>
-                            <span><strong class="font-serif text-2xl text-[#173d36]">1</strong> cerita bersama</span>
-                            <span><strong class="font-serif text-2xl text-[#173d36]">∞</strong> alasan pulang</span>
-                        </div>
                     </div>
+                </a>
 
-                    <div class="relative min-h-[460px] sm:min-h-[560px] lg:min-h-[650px]">
-                        <div class="absolute right-0 top-0 h-[82%] w-[78%] overflow-hidden rounded-[10rem_10rem_1.5rem_1.5rem] bg-[#c9a978] shadow-2xl shadow-[#173d36]/15">
-                            <img src="https://images.unsplash.com/photo-1596402184320-417e7178b2cd?auto=format&fit=crop&w=1100&q=85" alt="Pemandangan matahari terbenam di kawasan pesisir" class="h-full w-full object-cover transition duration-700 hover:scale-105" loading="eager">
-                            <div class="absolute inset-0 bg-gradient-to-t from-[#173d36]/45 via-transparent to-transparent"></div>
+                <!-- Destinasi Mini List -->
+                <div class="grid gap-6">
+                    <!-- Highlight 2: Makam Sunan Gunung Jati -->
+                    <a href="{{ route('public.destinations.index') }}" class="group relative min-h-[195px] overflow-hidden rounded-3xl bg-[#c9a978] shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=900&q=85" alt="Wisata Religi Makam Sunan Gunung Jati" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#0e2521]/90 via-[#173d36]/30 to-transparent"></div>
+                        <div class="absolute bottom-5 left-5 right-5">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-[#e8b78f]">Wisata Religi</span>
+                            <h3 class="font-serif text-xl font-bold text-[#fffaf2] group-hover:text-[#e8b78f] transition-colors">
+                                Makam Sunan Gunung Jati
+                            </h3>
                         </div>
-                        <div class="absolute bottom-0 left-0 w-[52%] overflow-hidden rounded-2xl border-8 border-[#f5efe5] bg-[#c9a978] shadow-xl shadow-[#173d36]/15 sm:w-[45%]">
-                            <img src="https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=700&q=85" alt="Detail motif batik berwarna biru dan cokelat" class="aspect-[4/5] w-full object-cover transition duration-700 hover:scale-105" loading="eager">
+                    </a>
+
+                    <!-- Highlight 3: Kampung Batik Trusmi -->
+                    <a href="{{ route('public.destinations.index') }}" class="group relative min-h-[195px] overflow-hidden rounded-3xl bg-[#d76642] shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=900&q=85" alt="Pusat Kerajinan Batik Trusmi Cirebon" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#0e2521]/90 via-[#173d36]/30 to-transparent"></div>
+                        <div class="absolute bottom-5 left-5 right-5">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-[#e8b78f]">Sentra Kerajinan</span>
+                            <h3 class="font-serif text-xl font-bold text-[#fffaf2] group-hover:text-[#e8b78f] transition-colors">
+                                Kampung Batik Trusmi
+                            </h3>
                         </div>
-                        <div class="absolute bottom-12 right-0 rounded-2xl bg-[#fffaf2] px-5 py-4 shadow-xl shadow-[#173d36]/10 sm:right-4">
-                            <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#a34b34]">Catatan perjalanan</p>
-                            <p class="mt-1 font-serif text-lg text-[#173d36]">“Singgah sebentar,<br>pulang membawa cerita.”</p>
-                        </div>
-                        <span class="absolute left-1/2 top-7 hidden size-20 -translate-x-1/2 rounded-full border border-[#d76642]/40 sm:block" aria-hidden="true"></span>
-                    </div>
+                    </a>
                 </div>
-            </section>
+            </div>
+        </div>
+    </section>
 
-            <section id="cerita" class="bg-[#fffaf2] py-24 sm:py-32">
-                <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-                    <div class="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
+    <!-- SECTION KULINER KHAS (DAPUR CIREBON) -->
+    <section id="rasa" class="bg-[#f5efe5] py-20 sm:py-28">
+        <div class="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_0.9fr] lg:gap-16 lg:px-10">
+            <!-- Visual Kuliner Banner -->
+            <div class="relative overflow-hidden rounded-[2.5rem] bg-[#c9a978] shadow-2xl shadow-[#173d36]/15">
+                <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1200&q=85" alt="Kuliner Tradisional Khas Cirebon" class="aspect-[4/3] w-full object-cover transition duration-700 hover:scale-105" loading="lazy">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#173d36]/70 via-transparent to-transparent"></div>
+                <div class="absolute bottom-6 left-6 right-6 rounded-2xl bg-[#fffaf2]/95 p-5 shadow-lg backdrop-blur sm:bottom-8 sm:left-8 sm:right-auto sm:max-w-xs">
+                    <p class="text-[10px] font-bold uppercase tracking-wider text-[#a34b34]">Kelezatan Melegenda</p>
+                    <p class="mt-1 font-serif text-lg font-bold text-[#173d36]">Empal Gentong & Nasi Jamblang</p>
+                    <p class="mt-1 text-xs text-[#5a7870]">Dimasak menggunakan kayu bakar asam dan dialasi daun jati.</p>
+                </div>
+            </div>
+
+            <!-- Detail Kuliner Info -->
+            <div>
+                <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.24em] text-[#a34b34]">
+                    <span class="h-0.5 w-6 bg-[#d76642]"></span>
+                    Kekayaan Gastronomi
+                </div>
+                <h2 class="mt-4 font-serif text-3xl font-bold leading-tight tracking-tight text-[#173d36] sm:text-4xl lg:text-5xl">
+                    Cita Rasa Otentik Warisan Leluhur
+                </h2>
+                <p class="mt-6 text-base leading-relaxed text-[#4b665f] sm:text-lg">
+                    Cita rasa kuliner Cirebon adalah narasi kebudayaan. Gurihnya daging dalam kuali tanah liat Empal Gentong, wangi daun jati pembungkus Nasi Jamblang, hingga kesegaran saus gula aren asam Tahu Gejrot menanti para penikmat rasa.
+                </p>
+
+                <!-- List 3 Menu Ikonik -->
+                <div class="mt-8 space-y-4">
+                    <div class="flex items-start gap-4 rounded-xl border border-[#173d36]/10 bg-[#fffaf2] p-4 shadow-sm">
+                        <span class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-[#d76642]/10 text-[#d76642] font-bold">1</span>
                         <div>
-                            <p class="text-xs font-bold uppercase tracking-[0.24em] text-[#a34b34]">01 / Cerita Cirebon</p>
-                            <h2 class="mt-5 max-w-md font-serif text-4xl leading-tight tracking-[-0.03em] text-[#173d36] sm:text-5xl">Satu kota, banyak lapisan cerita.</h2>
+                            <h4 class="font-serif font-bold text-[#173d36]">Empal Gentong & Empal Asam</h4>
+                            <p class="text-xs text-[#5a7870] mt-0.5">Kuah santan rempah bumbu kuning atau kuah asam segar belimbing wuluh.</p>
                         </div>
-                        <p class="max-w-2xl text-lg leading-8 text-[#4b665f]">Di antara pesisir utara dan jalur sejarah Jawa, Cirebon tumbuh sebagai ruang pertemuan. Warisan keraton, tradisi yang hidup, dan kreativitas warganya membentuk karakter yang tidak bisa ditemukan di tempat lain.</p>
                     </div>
-                    <div class="mt-16 grid gap-5 md:grid-cols-3">
-                        <article class="group border-t-2 border-[#d76642] pt-5 transition hover:-translate-y-1">
-                            <p class="font-serif text-5xl text-[#d76642]">01</p>
-                            <h3 class="mt-8 font-serif text-2xl text-[#173d36]">Warisan yang hidup</h3>
-                            <p class="mt-3 leading-7 text-[#4b665f]">Dari keraton hingga tari topeng, tradisi hadir bukan sekadar masa lalu.</p>
-                        </article>
-                        <article class="group border-t-2 border-[#173d36] pt-5 transition hover:-translate-y-1">
-                            <p class="font-serif text-5xl text-[#173d36]">02</p>
-                            <h3 class="mt-8 font-serif text-2xl text-[#173d36]">Rasa yang berkarakter</h3>
-                            <p class="mt-3 leading-7 text-[#4b665f]">Empal gentong, nasi jamblang, dan tahu gejrot punya cerita di setiap suapan.</p>
-                        </article>
-                        <article class="group border-t-2 border-[#c9a978] pt-5 transition hover:-translate-y-1">
-                            <p class="font-serif text-5xl text-[#a34b34]">03</p>
-                            <h3 class="mt-8 font-serif text-2xl text-[#173d36]">Ruang untuk singgah</h3>
-                            <p class="mt-3 leading-7 text-[#4b665f]">Destinasi pesisir, sejarah, religi, hingga ruang kreatif menunggu dijelajahi.</p>
-                        </article>
-                    </div>
-                </div>
-            </section>
-
-            <section id="jelajah" class="bg-[#173d36] py-24 text-[#fffaf2] sm:py-32">
-                <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-                    <div class="flex flex-col justify-between gap-8 sm:flex-row sm:items-end">
+                    <div class="flex items-start gap-4 rounded-xl border border-[#173d36]/10 bg-[#fffaf2] p-4 shadow-sm">
+                        <span class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-[#173d36]/10 text-[#173d36] font-bold">2</span>
                         <div>
-                            <p class="text-xs font-bold uppercase tracking-[0.24em] text-[#e8b78f]">02 / Pilihan perjalanan</p>
-                            <h2 class="mt-5 max-w-xl font-serif text-4xl leading-tight tracking-[-0.03em] sm:text-5xl">Mulai dari tempat yang paling ingin kamu kenal.</h2>
-                        </div>
-                        <a href="#jelajah" class="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-[#fffaf2]/30 px-5 py-3 text-sm font-semibold text-[#fffaf2] transition hover:-translate-y-0.5 hover:border-[#e8b78f] hover:text-[#e8b78f] sm:self-auto">Lihat semua tempat </a>
-                    </div>
-                    <div class="mt-14 grid gap-5 md:grid-cols-3">
-                        <a href="#jelajah" class="group relative min-h-[440px] overflow-hidden rounded-2xl bg-[#315b53] md:col-span-2">
-                            <img src="https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1300&q=85" alt="Bangunan bersejarah dengan arsitektur tradisional" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy">
-                            <div class="absolute inset-0 bg-gradient-to-t from-[#102e29] via-[#173d36]/20 to-transparent"></div>
-                            <div class="absolute inset-x-0 bottom-0 p-7 sm:p-9">
-                                <span class="inline-flex rounded-full bg-[#fffaf2]/15 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-[#fffaf2] backdrop-blur">Sejarah & arsitektur</span>
-                                <h3 class="mt-4 font-serif text-3xl text-[#fffaf2] sm:text-4xl">Menelusuri jejak keraton</h3>
-                                <p class="mt-2 max-w-md text-sm leading-6 text-[#fffaf2]/75">Kenali ruang-ruang yang menyimpan pertemuan budaya Cirebon.</p>
-                            </div>
-                        </a>
-                        <div class="grid gap-5">
-                            <a href="#jelajah" class="group relative min-h-[210px] overflow-hidden rounded-2xl bg-[#c9a978]">
-                                <img src="https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=900&q=85" alt="Suasana tempat ibadah dengan arsitektur megah" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy">
-                                <div class="absolute inset-0 bg-gradient-to-t from-[#102e29]/80 to-transparent"></div>
-                                <h3 class="absolute bottom-5 left-5 font-serif text-2xl text-[#fffaf2]">Ruang untuk merenung</h3>
-                            </a>
-                            <a href="#rasa" class="group relative min-h-[210px] overflow-hidden rounded-2xl bg-[#d76642]">
-                                <img src="https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=900&q=85" alt="Hidangan tradisional tersaji di atas meja" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy">
-                                <div class="absolute inset-0 bg-gradient-to-t from-[#102e29]/80 to-transparent"></div>
-                                <h3 class="absolute bottom-5 left-5 font-serif text-2xl text-[#fffaf2]">Mencari rasa lokal</h3>
-                            </a>
+                            <h4 class="font-serif font-bold text-[#173d36]">Nasi Jamblang (Sega Jamblang)</h4>
+                            <p class="text-xs text-[#5a7870] mt-0.5">Ikon kuliner beralas daun jati dengan aneka lauk pauk sambal goreng cabai merah.</p>
                         </div>
                     </div>
                 </div>
-            </section>
 
-            <section id="rasa" class="bg-[#f5efe5] py-24 sm:py-32">
-                <div class="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_0.85fr] lg:items-center lg:px-10">
-                    <div class="relative min-h-[480px] overflow-hidden rounded-[2rem] bg-[#d9b983]">
-                        <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1100&q=85" alt="Meja makan dengan hidangan dan suasana hangat" class="absolute inset-0 h-full w-full object-cover transition duration-700 hover:scale-105" loading="lazy">
-                        <div class="absolute inset-0 bg-gradient-to-t from-[#173d36]/50 to-transparent"></div>
-                        <div class="absolute bottom-6 left-6 rounded-xl bg-[#fffaf2] px-5 py-4 sm:bottom-8 sm:left-8">
-                            <p class="text-xs font-bold uppercase tracking-[0.18em] text-[#a34b34]">Rasa lokal</p>
-                            <p class="mt-1 font-serif text-xl text-[#173d36]">Makan adalah cara<br>paling hangat untuk mengenal.</p>
-                        </div>
-                    </div>
-                    <div class="lg:pl-8">
-                        <p class="text-xs font-bold uppercase tracking-[0.24em] text-[#a34b34]">03 / Dapur Cirebon</p>
-                        <h2 class="mt-5 font-serif text-4xl leading-tight tracking-[-0.03em] text-[#173d36] sm:text-5xl">Cerita yang dimulai dari meja makan.</h2>
-                        <p class="mt-6 text-lg leading-8 text-[#4b665f]">Ada memori yang hanya bisa dipahami lewat aroma. Jelajahi kuliner khas Cirebon dari warung legendaris hingga sajian rumahan yang diwariskan lintas generasi.</p>
-                        <a href="#rasa" class="mt-8 inline-flex items-center gap-2 border-b-2 border-[#d76642] pb-2 text-sm font-bold text-[#173d36] transition hover:gap-4 hover:text-[#a34b34]">Jelajahi kuliner khas </a>
-                    </div>
+                <div class="mt-8">
+                    <a href="{{ route('public.culinary.index') }}" class="inline-flex items-center gap-2 text-sm font-bold text-[#d76642] transition hover:text-[#a34b34]">
+                        <span>Jelajahi Panduan Kuliner Selengkapnya</span>
+                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </a>
                 </div>
-            </section>
+            </div>
+        </div>
+    </section>
 
-            <section id="agenda" class="border-t border-[#173d36]/10 bg-[#fffaf2] py-24 sm:py-32">
-                <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-                    <div class="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+    <!-- SECTION AGENDA BUDAYA & EVENT -->
+    <section id="agenda" class="border-t border-[#173d36]/10 bg-[#fffaf2] py-20 sm:py-28">
+        <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+            <div class="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+                <div>
+                    <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.24em] text-[#a34b34]">
+                        <span class="h-0.5 w-6 bg-[#d76642]"></span>
+                        Agenda & Perayaan
+                    </div>
+                    <h2 class="mt-4 font-serif text-3xl font-bold tracking-tight text-[#173d36] sm:text-4xl lg:text-5xl">
+                        Aktivitas & Upacara Adat
+                    </h2>
+                </div>
+                <a href="{{ route('public.articles.agenda') }}" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#d76642] hover:text-[#173d36]">
+                    <span>Lihat Kalender Agenda</span>
+                    <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+                </a>
+            </div>
+
+            <!-- List Card Agenda -->
+            <div class="mt-12 divide-y divide-[#173d36]/10 border-y border-[#173d36]/10">
+                <!-- Agenda 1 -->
+                <div class="group flex flex-col justify-between gap-4 py-6 transition duration-200 hover:bg-[#f5efe5]/60 sm:flex-row sm:items-center sm:px-4 rounded-xl">
+                    <div class="flex items-center gap-4 sm:gap-6">
+                        <div class="flex size-14 shrink-0 flex-col items-center justify-center rounded-2xl bg-[#173d36] text-[#fffaf2]">
+                            <span class="text-[10px] uppercase font-bold text-[#e8b78f]">Maulid</span>
+                            <span class="font-serif text-lg font-bold leading-none">12</span>
+                        </div>
                         <div>
-                            <p class="text-xs font-bold uppercase tracking-[0.24em] text-[#a34b34]">04 / Kabar Cirebon</p>
-                            <h2 class="mt-5 font-serif text-4xl tracking-[-0.03em] text-[#173d36] sm:text-5xl">Ada yang sedang berlangsung.</h2>
+                            <span class="inline-flex rounded-full bg-[#d76642]/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#d76642]">Tradisi Keraton</span>
+                            <h3 class="mt-1 font-serif text-xl font-bold text-[#173d36] transition group-hover:text-[#d76642]">
+                                Tradisi Panjang Jimat (Pelal) Kasepuhan & Kanoman
+                            </h3>
+                            <p class="text-xs text-[#5a7870] mt-1">Puncak peringatan Maulid Nabi SAW dengan arak-arakan benda pusaka keraton.</p>
                         </div>
-                        <a href="#agenda" class="inline-flex items-center gap-2 text-sm font-bold text-[#a34b34] transition hover:text-[#173d36]">Lihat semua agenda </a>
                     </div>
-                    <div class="mt-14 divide-y divide-[#173d36]/10 border-y border-[#173d36]/10">
-                        <a href="#agenda" class="group grid gap-4 py-7 transition hover:px-3 sm:grid-cols-[150px_1fr_auto] sm:items-center">
-                            <p class="text-sm font-bold uppercase tracking-[0.16em] text-[#a34b34]">Segera hadir</p>
-                            <h3 class="font-serif text-2xl text-[#173d36] transition group-hover:text-[#d76642]">Festival budaya dan ruang kreatif Cirebon</h3>
-                            <span class="inline-flex size-6 text-[#d76642] transition group-hover:translate-x-1" aria-hidden="true"><svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></span>
-                        </a>
-                        <a href="#agenda" class="group grid gap-4 py-7 transition hover:px-3 sm:grid-cols-[150px_1fr_auto] sm:items-center">
-                            <p class="text-sm font-bold uppercase tracking-[0.16em] text-[#a34b34]">Jelajah mingguan</p>
-                            <h3 class="font-serif text-2xl text-[#173d36] transition group-hover:text-[#d76642]">Menyusuri sejarah di pusat kota</h3>
-                            <span class="inline-flex size-6 text-[#d76642] transition group-hover:translate-x-1" aria-hidden="true"><svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></span>
-                        </a>
-                    </div>
+                    <a href="{{ route('public.articles.agenda') }}" class="inline-flex items-center gap-1.5 self-start sm:self-auto rounded-full bg-white border border-[#173d36]/15 px-4 py-2 text-xs font-bold text-[#173d36] transition hover:bg-[#d76642] hover:text-white hover:border-[#d76642]">
+                        Detail Acara
+                    </a>
                 </div>
-            </section>
 
+                <!-- Agenda 2 -->
+                <div class="group flex flex-col justify-between gap-4 py-6 transition duration-200 hover:bg-[#f5efe5]/60 sm:flex-row sm:items-center sm:px-4 rounded-xl">
+                    <div class="flex items-center gap-4 sm:gap-6">
+                        <div class="flex size-14 shrink-0 flex-col items-center justify-center rounded-2xl bg-[#d76642] text-[#fffaf2]">
+                            <span class="text-[10px] uppercase font-bold text-white/80">Tahunan</span>
+                            <span class="font-serif text-lg font-bold leading-none">Nadran</span>
+                        </div>
+                        <div>
+                            <span class="inline-flex rounded-full bg-[#173d36]/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#173d36]">Pesta Nelayan</span>
+                            <h3 class="mt-1 font-serif text-xl font-bold text-[#173d36] transition group-hover:text-[#d76642]">
+                                Pesta Laut Nadran Pesisir Cirebon
+                            </h3>
+                            <p class="text-xs text-[#5a7870] mt-1">Ungkapan syukur para nelayan pesisir utara melalui larung sesaji dan karnaval budaya perahu hias.</p>
+                        </div>
+                    </div>
+                    <a href="{{ route('public.articles.agenda') }}" class="inline-flex items-center gap-1.5 self-start sm:self-auto rounded-full bg-white border border-[#173d36]/15 px-4 py-2 text-xs font-bold text-[#173d36] transition hover:bg-[#d76642] hover:text-white hover:border-[#d76642]">
+                        Detail Acara
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
 @endsection
