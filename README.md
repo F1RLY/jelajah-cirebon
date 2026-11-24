@@ -196,16 +196,16 @@ Setelah perbaikan:
 Jika ada asumsi, tuliskan secara eksplisit sebelum mengubah kode.
 
 ## clone GitHub
-git clone URL_REPOSITORY
-cd jelajah-cirebon
+git clone URL_REPOSITORY,
+cd jelajah-cirebon,
 
-composer install
+composer install,
 
-Copy-Item .env.example .env
-php artisan key:generate
+Copy-Item .env.example .env ,
+php artisan key:generate ,
 
-npm install
-npm run build
+npm install ,
+npm run build ,
 
-php artisan migrate
+php artisan migrate ,
 php artisan serve
