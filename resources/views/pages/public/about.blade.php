@@ -23,13 +23,29 @@
         </div>
     </section>
 
-    <section class="bg-[#173d36] py-24 text-[#fffaf2] sm:py-32">
+    <section class="border-t border-[#173d36]/10 bg-[#fffaf2] py-20 text-[#173d36] sm:py-28">
         <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-            <p class="text-xs font-bold uppercase tracking-[0.24em] text-[#e8b78f]">Nilai Jelajah Cirebon</p>
-            <div class="mt-12 grid gap-10 md:grid-cols-3">
-                <div class="border-t border-[#fffaf2]/30 pt-5"><h2 class="font-serif text-3xl">Mengenalkan</h2><p class="mt-3 leading-7 text-[#fffaf2]/70">Membuka akses pada informasi budaya dan pariwisata lokal.</p></div>
-                <div class="border-t border-[#fffaf2]/30 pt-5"><h2 class="font-serif text-3xl">Merawat</h2><p class="mt-3 leading-7 text-[#fffaf2]/70">Mendokumentasikan cerita agar tetap dekat dengan generasi baru.</p></div>
-                <div class="border-t border-[#fffaf2]/30 pt-5"><h2 class="font-serif text-3xl">Menggerakkan</h2><p class="mt-3 leading-7 text-[#fffaf2]/70">Mendorong lebih banyak orang untuk mengenal dan mengunjungi Cirebon.</p></div>
+            <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-[#a34b34]">
+                <span class="h-0.5 w-6 bg-[#d76642]"></span>
+                Nilai Jelajah Cirebon
+            </div>
+            <h2 class="mt-4 font-serif text-3xl font-bold text-[#173d36] sm:text-4xl">Prinsip & Nilai Bersama</h2>
+            <div class="mt-12 grid gap-8 md:grid-cols-3">
+                <div class="rounded-2xl border border-[#173d36]/10 bg-[#f5efe5]/70 p-8 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-md">
+                    <span class="font-serif text-4xl font-bold text-[#d76642]">01</span>
+                    <h3 class="mt-4 font-serif text-2xl font-bold text-[#173d36]">Mengenalkan</h3>
+                    <p class="mt-3 text-sm leading-relaxed text-[#4b665f]">Membuka akses pada informasi budaya, sejarah, dan pariwisata lokal Cirebon bagi masyarakat luas.</p>
+                </div>
+                <div class="rounded-2xl border border-[#173d36]/10 bg-[#f5efe5]/70 p-8 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-md">
+                    <span class="font-serif text-4xl font-bold text-[#173d36]">02</span>
+                    <h3 class="mt-4 font-serif text-2xl font-bold text-[#173d36]">Merawat</h3>
+                    <p class="mt-3 text-sm leading-relaxed text-[#4b665f]">Mendokumentasikan cerita dan kearifan lokal agar tetap hidup dan lestari bagi generasi masa depan.</p>
+                </div>
+                <div class="rounded-2xl border border-[#173d36]/10 bg-[#f5efe5]/70 p-8 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-md">
+                    <span class="font-serif text-4xl font-bold text-[#a34b34]">03</span>
+                    <h3 class="mt-4 font-serif text-2xl font-bold text-[#173d36]">Menggerakkan</h3>
+                    <p class="mt-3 text-sm leading-relaxed text-[#4b665f]">Mendorong kecintaan terhadap kearifan lokal serta menumbuhkan ekonomi kreatif dan pariwisata daerah.</p>
+                </div>
             </div>
         </div>
     </section>

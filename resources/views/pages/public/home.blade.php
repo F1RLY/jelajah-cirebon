@@ -4,7 +4,7 @@
 
 @section('content')
     <!-- HERO SECTION WITH CIREBON HERITAGE ACCENTS -->
-    <section id="atas" class="relative isolate overflow-hidden bg-gradient-to-b from-[#f9f5ee] via-[#f5efe5] to-[#ece3d4] border-b border-[#173d36]/10 pt-4 pb-16 lg:pb-24">
+    <section id="atas" class="relative isolate overflow-hidden bg-gradient-to-b from-[#f9f5ee] via-[#f5efe5] to-[#fffaf2] pt-4 pb-10 sm:pb-14 lg:pb-16">
         <!-- Megamendung SVG Background Watermark -->
         <div class="pointer-events-none absolute -top-16 -right-16 size-[460px] opacity-[0.045] lg:opacity-[0.06] text-[#173d36] select-none" aria-hidden="true">
             <svg viewBox="0 0 200 200" fill="currentColor">
@@ -123,74 +123,76 @@
     </section>
 
     <!-- KATEGORI EKSPLORASI DENGAN ICON KARTU MODERN BERGAYA -->
-    <section class="relative z-10 -mt-6 mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-        <div class="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4 lg:gap-6">
-            <!-- Item 1: Budaya -->
-            <a href="{{ route('public.cultures.index') }}" class="group relative flex flex-col items-center rounded-2xl border border-[#173d36]/10 bg-[#fffaf2] p-5 text-center shadow-lg shadow-[#173d36]/5 transition duration-300 hover:-translate-y-1 hover:border-[#d76642]/40 hover:shadow-xl">
-                <div class="flex size-14 items-center justify-center rounded-2xl bg-[#f5efe5] text-[#173d36] transition-colors duration-300 group-hover:bg-[#d76642] group-hover:text-white">
-                    <!-- Icon Candi / Keraton / Cultural Landmark -->
-                    <svg class="size-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M3 21h18"/>
-                        <path d="M5 21V9l7-5 7 5v12"/>
-                        <path d="M9 21v-6a3 3 0 0 1 6 0v6"/>
-                        <circle cx="12" cy="7" r="1"/>
-                    </svg>
-                </div>
-                <h3 class="mt-3.5 font-serif text-base font-bold text-[#173d36] group-hover:text-[#d76642]">Budaya & Tradisi</h3>
-                <p class="mt-1 text-xs text-[#5a7870]">Keraton, Tari & Adat</p>
-            </a>
+    <div class="bg-[#fffaf2] pt-4 pb-2">
+        <section class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+            <div class="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4 lg:gap-6">
+                <!-- Item 1: Budaya -->
+                <a href="{{ route('public.cultures.index') }}" class="group relative flex flex-col items-center rounded-2xl border border-[#173d36]/10 bg-[#fffaf2] p-5 text-center shadow-lg shadow-[#173d36]/5 transition duration-300 hover:-translate-y-1 hover:border-[#d76642]/40 hover:shadow-xl">
+                    <div class="flex size-14 items-center justify-center rounded-2xl bg-[#f5efe5] text-[#173d36] transition-colors duration-300 group-hover:bg-[#d76642] group-hover:text-white">
+                        <!-- Icon Candi / Keraton / Cultural Landmark -->
+                        <svg class="size-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 21h18"/>
+                            <path d="M5 21V9l7-5 7 5v12"/>
+                            <path d="M9 21v-6a3 3 0 0 1 6 0v6"/>
+                            <circle cx="12" cy="7" r="1"/>
+                        </svg>
+                    </div>
+                    <h3 class="mt-3.5 font-serif text-base font-bold text-[#173d36] group-hover:text-[#d76642]">Budaya & Tradisi</h3>
+                    <p class="mt-1 text-xs text-[#5a7870]">Keraton, Tari & Adat</p>
+                </a>
 
-            <!-- Item 2: Wisata -->
-            <a href="{{ route('public.destinations.index') }}" class="group relative flex flex-col items-center rounded-2xl border border-[#173d36]/10 bg-[#fffaf2] p-5 text-center shadow-lg shadow-[#173d36]/5 transition duration-300 hover:-translate-y-1 hover:border-[#d76642]/40 hover:shadow-xl">
-                <div class="flex size-14 items-center justify-center rounded-2xl bg-[#f5efe5] text-[#173d36] transition-colors duration-300 group-hover:bg-[#173d36] group-hover:text-[#e8b78f]">
-                    <!-- Icon Map Pin & Destination -->
-                    <svg class="size-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/>
-                        <circle cx="12" cy="10" r="3"/>
-                    </svg>
-                </div>
-                <h3 class="mt-3.5 font-serif text-base font-bold text-[#173d36] group-hover:text-[#d76642]">Destinasi Wisata</h3>
-                <p class="mt-1 text-xs text-[#5a7870]">Sejarah, Religi & Alam</p>
-            </a>
+                <!-- Item 2: Wisata -->
+                <a href="{{ route('public.destinations.index') }}" class="group relative flex flex-col items-center rounded-2xl border border-[#173d36]/10 bg-[#fffaf2] p-5 text-center shadow-lg shadow-[#173d36]/5 transition duration-300 hover:-translate-y-1 hover:border-[#d76642]/40 hover:shadow-xl">
+                    <div class="flex size-14 items-center justify-center rounded-2xl bg-[#f5efe5] text-[#173d36] transition-colors duration-300 group-hover:bg-[#173d36] group-hover:text-[#e8b78f]">
+                        <!-- Icon Map Pin & Destination -->
+                        <svg class="size-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/>
+                            <circle cx="12" cy="10" r="3"/>
+                        </svg>
+                    </div>
+                    <h3 class="mt-3.5 font-serif text-base font-bold text-[#173d36] group-hover:text-[#d76642]">Destinasi Wisata</h3>
+                    <p class="mt-1 text-xs text-[#5a7870]">Sejarah, Religi & Alam</p>
+                </a>
 
-            <!-- Item 3: Kuliner -->
-            <a href="{{ route('public.culinary.index') }}" class="group relative flex flex-col items-center rounded-2xl border border-[#173d36]/10 bg-[#fffaf2] p-5 text-center shadow-lg shadow-[#173d36]/5 transition duration-300 hover:-translate-y-1 hover:border-[#d76642]/40 hover:shadow-xl">
-                <div class="flex size-14 items-center justify-center rounded-2xl bg-[#f5efe5] text-[#173d36] transition-colors duration-300 group-hover:bg-[#d76642] group-hover:text-white">
-                    <!-- Icon Bowl / Kuliner -->
-                    <svg class="size-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 2v3"/>
-                        <path d="M8 2v3"/>
-                        <path d="M16 2v3"/>
-                        <path d="M21 11a9 9 0 0 1-18 0v-1h18z"/>
-                        <path d="M7 19h10"/>
-                    </svg>
-                </div>
-                <h3 class="mt-3.5 font-serif text-base font-bold text-[#173d36] group-hover:text-[#d76642]">Kuliner Khas</h3>
-                <p class="mt-1 text-xs text-[#5a7870]">Empal Gentong & Jamblang</p>
-            </a>
+                <!-- Item 3: Kuliner -->
+                <a href="{{ route('public.culinary.index') }}" class="group relative flex flex-col items-center rounded-2xl border border-[#173d36]/10 bg-[#fffaf2] p-5 text-center shadow-lg shadow-[#173d36]/5 transition duration-300 hover:-translate-y-1 hover:border-[#d76642]/40 hover:shadow-xl">
+                    <div class="flex size-14 items-center justify-center rounded-2xl bg-[#f5efe5] text-[#173d36] transition-colors duration-300 group-hover:bg-[#d76642] group-hover:text-white">
+                        <!-- Icon Bowl / Kuliner -->
+                        <svg class="size-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2v3"/>
+                            <path d="M8 2v3"/>
+                            <path d="M16 2v3"/>
+                            <path d="M21 11a9 9 0 0 1-18 0v-1h18z"/>
+                            <path d="M7 19h10"/>
+                        </svg>
+                    </div>
+                    <h3 class="mt-3.5 font-serif text-base font-bold text-[#173d36] group-hover:text-[#d76642]">Kuliner Khas</h3>
+                    <p class="mt-1 text-xs text-[#5a7870]">Empal Gentong & Jamblang</p>
+                </a>
 
-            <!-- Item 4: Agenda & Berita -->
-            <a href="{{ route('public.articles.agenda') }}" class="group relative flex flex-col items-center rounded-2xl border border-[#173d36]/10 bg-[#fffaf2] p-5 text-center shadow-lg shadow-[#173d36]/5 transition duration-300 hover:-translate-y-1 hover:border-[#d76642]/40 hover:shadow-xl">
-                <div class="flex size-14 items-center justify-center rounded-2xl bg-[#f5efe5] text-[#173d36] transition-colors duration-300 group-hover:bg-[#173d36] group-hover:text-[#e8b78f]">
-                    <!-- Icon Calendar / Event -->
-                    <svg class="size-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M8 2v4"/>
-                        <path d="M16 2v4"/>
-                        <rect width="18" height="18" x="3" y="4" rx="2"/>
-                        <path d="M3 10h18"/>
-                        <path d="M8 14h.01"/>
-                        <path d="M12 14h.01"/>
-                        <path d="M16 14h.01"/>
-                    </svg>
-                </div>
-                <h3 class="mt-3.5 font-serif text-base font-bold text-[#173d36] group-hover:text-[#d76642]">Agenda & Event</h3>
-                <p class="mt-1 text-xs text-[#5a7870]">Festival & Ritual Tradisi</p>
-            </a>
-        </div>
-    </section>
+                <!-- Item 4: Agenda & Berita -->
+                <a href="{{ route('public.articles.agenda') }}" class="group relative flex flex-col items-center rounded-2xl border border-[#173d36]/10 bg-[#fffaf2] p-5 text-center shadow-lg shadow-[#173d36]/5 transition duration-300 hover:-translate-y-1 hover:border-[#d76642]/40 hover:shadow-xl">
+                    <div class="flex size-14 items-center justify-center rounded-2xl bg-[#f5efe5] text-[#173d36] transition-colors duration-300 group-hover:bg-[#173d36] group-hover:text-[#e8b78f]">
+                        <!-- Icon Calendar / Event -->
+                        <svg class="size-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M8 2v4"/>
+                            <path d="M16 2v4"/>
+                            <rect width="18" height="18" x="3" y="4" rx="2"/>
+                            <path d="M3 10h18"/>
+                            <path d="M8 14h.01"/>
+                            <path d="M12 14h.01"/>
+                            <path d="M16 14h.01"/>
+                        </svg>
+                    </div>
+                    <h3 class="mt-3.5 font-serif text-base font-bold text-[#173d36] group-hover:text-[#d76642]">Agenda & Event</h3>
+                    <p class="mt-1 text-xs text-[#5a7870]">Festival & Ritual Tradisi</p>
+                </a>
+            </div>
+        </section>
+    </div>
 
     <!-- SECTION CERITA & PILAR BUDAYA CIREBON -->
-    <section id="cerita" class="bg-[#fffaf2] py-20 sm:py-28">
+    <section id="cerita" class="bg-[#fffaf2] pt-14 pb-20 sm:pt-20 sm:pb-28">
         <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
             <div class="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
                 <div>

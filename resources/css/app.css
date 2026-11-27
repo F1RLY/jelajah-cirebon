@@ -7,3 +7,70 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+@layer base {
+    details summary {
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    details nav {
+        user-select: none;
+        -webkit-user-select: none;
+    }
+
+    html {
+        scroll-behavior: smooth;
+        scrollbar-color: #a34b34 #f5efe5;
+        scrollbar-width: thin;
+    }
+
+    body {
+        overflow-x: clip;
+    }
+
+    ::-webkit-scrollbar {
+        width: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: #f5efe5;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: #a34b34;
+        border: 3px solid #f5efe5;
+        border-radius: 999px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: #d76642;
+    }
+}
+
+@layer utilities {
+    .has-js .reveal-on-scroll {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 600ms ease-out var(--reveal-delay, 0ms), transform 600ms ease-out var(--reveal-delay, 0ms);
+    }
+
+    .has-js .reveal-on-scroll.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+
+        .has-js .reveal-on-scroll,
+        .has-js .reveal-on-scroll.is-visible {
+            opacity: 1;
+            transform: none;
+            transition: none;
+        }
+    }
+}

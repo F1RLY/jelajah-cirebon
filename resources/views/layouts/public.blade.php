@@ -6,7 +6,8 @@
         <meta name="description" content="Jelajah Cirebon — ruang digital untuk mengenal budaya, kuliner, dan destinasi Cirebon.">
         <meta name="site-kind" content="place">
         <meta name="page-type" content="place">
-        <meta name="theme-color" content="#f5efe5">
+        <meta name="theme-color" content="#173d36">
+        <link rel="icon" href="{{ asset('images/icon.webp') }}" type="image/webp">
         <title>@yield('title', 'Jelajah Cirebon')</title>
 
         @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
