@@ -61,6 +61,27 @@
         transform: translateY(0);
     }
 
+    .cirebon-sidebar-lattice {
+        background-image:
+            radial-gradient(circle at 0 0, rgba(232, 183, 143, 0.08) 1px, transparent 1.5px),
+            radial-gradient(circle at 14px 14px, rgba(215, 102, 66, 0.08) 1px, transparent 1.5px),
+            linear-gradient(135deg, rgba(232, 183, 143, 0.035) 25%, transparent 25%),
+            linear-gradient(225deg, rgba(232, 183, 143, 0.035) 25%, transparent 25%);
+        background-size: 28px 28px;
+    }
+
+    .cirebon-batik-trim {
+        background: repeating-linear-gradient(
+            90deg,
+            #d76642 0px,
+            #d76642 14px,
+            #e8b78f 14px,
+            #e8b78f 22px,
+            #24574d 22px,
+            #24574d 30px
+        );
+    }
+
     @media (prefers-reduced-motion: reduce) {
         html {
             scroll-behavior: auto;
