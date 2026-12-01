@@ -290,51 +290,56 @@
             </div>
 
             <!-- Bento / Grid Layout Destinasi -->
-            <div class="mt-12 grid gap-6 md:grid-cols-3">
-                <!-- Highlight 1: Taman Gua Sunyaragi -->
-                <a href="{{ route('public.destinations.index') }}" class="group relative min-h-[420px] overflow-hidden rounded-3xl bg-[#24574d] md:col-span-2 shadow-2xl">
-                    <img src="https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1300&q=85" alt="Taman Sari Gua Sunyaragi Cirebon" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy">
-                    <div class="absolute inset-0 bg-gradient-to-t from-[#0e2521] via-[#173d36]/40 to-transparent"></div>
-                    <div class="absolute inset-x-0 bottom-0 p-7 sm:p-10">
-                        <span class="inline-flex items-center gap-1.5 rounded-full bg-[#d76642] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-white shadow-sm">
-                            Situs Bersejarah
-                        </span>
-                        <h3 class="mt-3 font-serif text-3xl font-bold text-[#fffaf2] sm:text-4xl group-hover:text-[#e8b78f] transition-colors">
-                            Taman Sari Gua Sunyaragi
-                        </h3>
-                        <p class="mt-2 max-w-xl text-sm leading-relaxed text-[#fffaf2]/80">
-                            Kompleks gua karang unik perpaduan arsitektur Indonesia klasik, Tiongkok, Islam, dan Eropa kuno untuk tempat meditasi dan pertahanan prajurit keraton.
-                        </p>
-                    </div>
-                </a>
-
-                <!-- Destinasi Mini List -->
-                <div class="grid gap-6">
-                    <!-- Highlight 2: Makam Sunan Gunung Jati -->
-                    <a href="{{ route('public.destinations.index') }}" class="group relative min-h-[195px] overflow-hidden rounded-3xl bg-[#c9a978] shadow-lg">
-                        <img src="https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=900&q=85" alt="Wisata Religi Makam Sunan Gunung Jati" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy">
-                        <div class="absolute inset-0 bg-gradient-to-t from-[#0e2521]/90 via-[#173d36]/30 to-transparent"></div>
-                        <div class="absolute bottom-5 left-5 right-5">
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-[#e8b78f]">Wisata Religi</span>
-                            <h3 class="font-serif text-xl font-bold text-[#fffaf2] group-hover:text-[#e8b78f] transition-colors">
-                                Makam Sunan Gunung Jati
+            @if ($featuredDestinations->isNotEmpty())
+                @php
+                    $primaryDestination = $featuredDestinations->first();
+                    $secondaryDestinations = $featuredDestinations->slice(1);
+                    $resolveDestinationImage = static fn (?string $image, string $fallback): string => match (true) {
+                        blank($image) => $fallback,
+                        str_starts_with($image, 'http://') || str_starts_with($image, 'https://') || str_starts_with($image, '/') => $image,
+                        default => asset('storage/' . $image),
+                    };
+                @endphp
+                <div class="mt-12 grid gap-6 md:grid-cols-3">
+                    <a href="{{ route('public.destinations.show', $primaryDestination->slug) }}" class="group relative min-h-[420px] overflow-hidden rounded-3xl bg-[#24574d] md:col-span-2 shadow-2xl">
+                        <img src="{{ $resolveDestinationImage($primaryDestination->image, 'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1300&q=85') }}" alt="{{ $primaryDestination->title }}" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#0e2521] via-[#173d36]/40 to-transparent"></div>
+                        <div class="absolute inset-x-0 bottom-0 p-7 sm:p-10">
+                            <span class="inline-flex items-center gap-1.5 rounded-full bg-[#d76642] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-white shadow-sm">
+                                {{ $primaryDestination->category?->name ?? 'Destinasi Unggulan' }}
+                            </span>
+                            <h3 class="mt-3 font-serif text-3xl font-bold text-[#fffaf2] sm:text-4xl group-hover:text-[#e8b78f] transition-colors">
+                                {{ $primaryDestination->title }}
                             </h3>
+                            <p class="mt-2 max-w-xl text-sm leading-relaxed text-[#fffaf2]/80">
+                                {{ $primaryDestination->excerpt ?: str($primaryDestination->description)->limit(140) }}
+                            </p>
                         </div>
                     </a>
 
-                    <!-- Highlight 3: Kampung Batik Trusmi -->
-                    <a href="{{ route('public.destinations.index') }}" class="group relative min-h-[195px] overflow-hidden rounded-3xl bg-[#d76642] shadow-lg">
-                        <img src="https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=900&q=85" alt="Pusat Kerajinan Batik Trusmi Cirebon" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy">
-                        <div class="absolute inset-0 bg-gradient-to-t from-[#0e2521]/90 via-[#173d36]/30 to-transparent"></div>
-                        <div class="absolute bottom-5 left-5 right-5">
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-[#e8b78f]">Sentra Kerajinan</span>
-                            <h3 class="font-serif text-xl font-bold text-[#fffaf2] group-hover:text-[#e8b78f] transition-colors">
-                                Kampung Batik Trusmi
-                            </h3>
+                    @if ($secondaryDestinations->isNotEmpty())
+                        <div class="grid gap-6">
+                            @foreach ($secondaryDestinations as $destination)
+                                @php
+                                    $fallback = $loop->first
+                                        ? 'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=900&q=85'
+                                        : 'https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=900&q=85';
+                                @endphp
+                                <a href="{{ route('public.destinations.show', $destination->slug) }}" class="group relative min-h-[195px] overflow-hidden rounded-3xl bg-[#c9a978] shadow-lg">
+                                    <img src="{{ $resolveDestinationImage($destination->image, $fallback) }}" alt="{{ $destination->title }}" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-[#0e2521]/90 via-[#173d36]/30 to-transparent"></div>
+                                    <div class="absolute bottom-5 left-5 right-5">
+                                        <span class="text-[11px] font-bold uppercase tracking-wider text-[#e8b78f]">{{ $destination->category?->name ?? 'Destinasi' }}</span>
+                                        <h3 class="font-serif text-xl font-bold text-[#fffaf2] group-hover:text-[#e8b78f] transition-colors">
+                                            {{ $destination->title }}
+                                        </h3>
+                                    </div>
+                                </a>
+                            @endforeach
                         </div>
-                    </a>
+                    @endif
                 </div>
-            </div>
+            @endif
         </div>
     </section>
 
@@ -414,45 +419,34 @@
 
             <!-- List Card Agenda -->
             <div class="mt-12 divide-y divide-[#173d36]/10 border-y border-[#173d36]/10">
-                <!-- Agenda 1 -->
-                <div class="group flex flex-col justify-between gap-4 py-6 transition duration-200 hover:bg-[#f5efe5]/60 sm:flex-row sm:items-center sm:px-4 rounded-xl">
-                    <div class="flex items-center gap-4 sm:gap-6">
-                        <div class="flex size-14 shrink-0 flex-col items-center justify-center rounded-2xl bg-[#173d36] text-[#fffaf2]">
-                            <span class="text-[10px] uppercase font-bold text-[#e8b78f]">Maulid</span>
-                            <span class="font-serif text-lg font-bold leading-none">12</span>
+                @forelse ($upcomingEvents as $event)
+                    <div class="group flex flex-col justify-between gap-4 py-6 transition duration-200 hover:bg-[#f5efe5]/60 sm:flex-row sm:items-center sm:px-4 rounded-xl">
+                        <div class="flex items-center gap-4 sm:gap-6">
+                            <div @class([
+                                'flex size-14 shrink-0 flex-col items-center justify-center rounded-2xl text-[#fffaf2]',
+                                'bg-[#173d36]' => $loop->odd,
+                                'bg-[#d76642]' => $loop->even,
+                            ])>
+                                <span class="text-[10px] uppercase font-bold {{ $loop->odd ? 'text-[#e8b78f]' : 'text-white/80' }}">{{ $event->event_date->translatedFormat('M') }}</span>
+                                <span class="font-serif text-lg font-bold leading-none">{{ $event->event_date->format('d') }}</span>
+                            </div>
+                            <div>
+                                <span class="inline-flex rounded-full bg-[#d76642]/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#d76642]">
+                                    {{ $event->location ?: ($event->region ?: 'Agenda Cirebon') }}
+                                </span>
+                                <h3 class="mt-1 font-serif text-xl font-bold text-[#173d36] transition group-hover:text-[#d76642]">
+                                    {{ $event->title }}
+                                </h3>
+                                <p class="text-xs text-[#5a7870] mt-1">{{ str($event->description)->limit(110) }}</p>
+                            </div>
                         </div>
-                        <div>
-                            <span class="inline-flex rounded-full bg-[#d76642]/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#d76642]">Tradisi Keraton</span>
-                            <h3 class="mt-1 font-serif text-xl font-bold text-[#173d36] transition group-hover:text-[#d76642]">
-                                Tradisi Panjang Jimat (Pelal) Kasepuhan & Kanoman
-                            </h3>
-                            <p class="text-xs text-[#5a7870] mt-1">Puncak peringatan Maulid Nabi SAW dengan arak-arakan benda pusaka keraton.</p>
-                        </div>
+                        <a href="{{ route('public.articles.agenda') }}" class="inline-flex items-center gap-1.5 self-start sm:self-auto rounded-full bg-white border border-[#173d36]/15 px-4 py-2 text-xs font-bold text-[#173d36] transition hover:bg-[#d76642] hover:text-white hover:border-[#d76642]">
+                            Detail Acara
+                        </a>
                     </div>
-                    <a href="{{ route('public.articles.agenda') }}" class="inline-flex items-center gap-1.5 self-start sm:self-auto rounded-full bg-white border border-[#173d36]/15 px-4 py-2 text-xs font-bold text-[#173d36] transition hover:bg-[#d76642] hover:text-white hover:border-[#d76642]">
-                        Detail Acara
-                    </a>
-                </div>
-
-                <!-- Agenda 2 -->
-                <div class="group flex flex-col justify-between gap-4 py-6 transition duration-200 hover:bg-[#f5efe5]/60 sm:flex-row sm:items-center sm:px-4 rounded-xl">
-                    <div class="flex items-center gap-4 sm:gap-6">
-                        <div class="flex size-14 shrink-0 flex-col items-center justify-center rounded-2xl bg-[#d76642] text-[#fffaf2]">
-                            <span class="text-[10px] uppercase font-bold text-white/80">Tahunan</span>
-                            <span class="font-serif text-lg font-bold leading-none">Nadran</span>
-                        </div>
-                        <div>
-                            <span class="inline-flex rounded-full bg-[#173d36]/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#173d36]">Pesta Nelayan</span>
-                            <h3 class="mt-1 font-serif text-xl font-bold text-[#173d36] transition group-hover:text-[#d76642]">
-                                Pesta Laut Nadran Pesisir Cirebon
-                            </h3>
-                            <p class="text-xs text-[#5a7870] mt-1">Ungkapan syukur para nelayan pesisir utara melalui larung sesaji dan karnaval budaya perahu hias.</p>
-                        </div>
-                    </div>
-                    <a href="{{ route('public.articles.agenda') }}" class="inline-flex items-center gap-1.5 self-start sm:self-auto rounded-full bg-white border border-[#173d36]/15 px-4 py-2 text-xs font-bold text-[#173d36] transition hover:bg-[#d76642] hover:text-white hover:border-[#d76642]">
-                        Detail Acara
-                    </a>
-                </div>
+                @empty
+                    <p class="py-8 text-center text-sm text-[#5a7870]">Belum ada agenda terjadwal saat ini.</p>
+                @endforelse
             </div>
         </div>
     </section>

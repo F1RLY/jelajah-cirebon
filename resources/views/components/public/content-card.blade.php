@@ -2,16 +2,25 @@
     'title',
     'category',
     'description',
-    'image',
+    'image' => null,
     'href' => '#',
     'meta' => null,
+    'fallbackImage' => 'https://images.unsplash.com/photo-1596402184320-417e7178b2cd?auto=format&fit=crop&w=900&q=85',
 ])
+
+@php
+    $resolvedImage = match (true) {
+        blank($image) => $fallbackImage,
+        str_starts_with($image, 'http://') || str_starts_with($image, 'https://') || str_starts_with($image, '/') => $image,
+        default => asset('storage/' . $image),
+    };
+@endphp
 
 <a href="{{ $href }}" class="group flex flex-col overflow-hidden rounded-2xl border border-[#173d36]/10 bg-[#fffaf2] shadow-sm transition duration-300 hover:-translate-y-1.5 hover:border-[#d76642]/40 hover:shadow-xl hover:shadow-[#173d36]/10">
     <div class="relative aspect-[16/10] overflow-hidden bg-[#c9a978]">
-        <img src="{{ $image }}" alt="{{ $title }}" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy">
+        <img src="{{ $resolvedImage }}" alt="{{ $title }}" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy">
         <div class="absolute inset-0 bg-gradient-to-t from-[#173d36]/50 via-transparent to-transparent"></div>
-        
+
         <!-- Category Badge Floating -->
         <div class="absolute top-3 left-3">
             <span class="inline-flex items-center gap-1 rounded-full bg-[#173d36]/90 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#e8b78f] shadow-sm backdrop-blur">

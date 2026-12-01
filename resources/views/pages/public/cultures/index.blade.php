@@ -21,11 +21,28 @@
                     <span class="text-xs font-bold uppercase tracking-wider text-[#173d36]">Kategori Budaya:</span>
                 </div>
                 <div class="flex flex-wrap gap-2 text-xs font-semibold">
-                    <span class="rounded-full bg-[#173d36] px-3 py-1.5 text-[#fffaf2]">Semua (6)</span>
-                    <span class="rounded-full border border-[#173d36]/15 bg-[#f5efe5] px-3 py-1.5 text-[#173d36] transition hover:bg-[#d76642] hover:text-white">Batik & Kriya</span>
-                    <span class="rounded-full border border-[#173d36]/15 bg-[#f5efe5] px-3 py-1.5 text-[#173d36] transition hover:bg-[#d76642] hover:text-white">Seni Pertunjukan</span>
-                    <span class="rounded-full border border-[#173d36]/15 bg-[#f5efe5] px-3 py-1.5 text-[#173d36] transition hover:bg-[#d76642] hover:text-white">Peninggalan Keraton</span>
-                    <span class="rounded-full border border-[#173d36]/15 bg-[#f5efe5] px-3 py-1.5 text-[#173d36] transition hover:bg-[#d76642] hover:text-white">Upacara Adat</span>
+                    <a
+                        href="{{ route('public.cultures.index', request()->except('category', 'page')) }}"
+                        @class([
+                            'rounded-full px-3 py-1.5 transition',
+                            'bg-[#173d36] text-[#fffaf2]' => blank(request('category')),
+                            'border border-[#173d36]/15 bg-[#f5efe5] text-[#173d36] hover:bg-[#d76642] hover:text-white' => filled(request('category')),
+                        ])
+                    >
+                        Semua ({{ $totalCultures }})
+                    </a>
+                    @foreach ($categories as $category)
+                        <a
+                            href="{{ route('public.cultures.index', array_merge(request()->except('page'), ['category' => $category->slug])) }}"
+                            @class([
+                                'rounded-full px-3 py-1.5 transition',
+                                'bg-[#173d36] text-[#fffaf2]' => request('category') === $category->slug,
+                                'border border-[#173d36]/15 bg-[#f5efe5] text-[#173d36] hover:bg-[#d76642] hover:text-white' => request('category') !== $category->slug,
+                            ])
+                        >
+                            {{ $category->name }} ({{ $category->cultures_count }})
+                        </a>
+                    @endforeach
                 </div>
             </div>
         </div>
@@ -35,70 +52,38 @@
     <section class="bg-[#f5efe5] py-16 sm:py-24">
         <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
             <!-- Filter Bar Component -->
-            <x-public.filter-bar placeholder="Cari batik, tari topeng, keraton, atau upacara adat..." />
+            <x-public.filter-bar
+                placeholder="Cari batik, tari topeng, keraton, atau upacara adat..."
+                :categories="$categories"
+            />
 
             <!-- Card Grid -->
-            <div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-                <!-- 1. Batik Mega Mendung -->
-                <x-public.content-card
-                    title="Batik Mega Mendung"
-                    category="Kerajinan & Seni Kriya"
-                    meta="Kota & Kab. Cirebon"
-                    description="Motif awan berlapis bergaya Tiongkok yang sarat filosofi kesabaran dan kesejukan jiwa dalam menghadapi ujian hidup."
-                    image="https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=900&q=85"
-                    :href="route('public.cultures.show', 'batik-mega-mendung')"
-                />
+            @if ($cultures->isNotEmpty())
+                <div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+                    @foreach ($cultures as $culture)
+                        <x-public.content-card
+                            :title="$culture->title"
+                            :category="$culture->category?->name ?? 'Budaya'"
+                            :meta="$culture->region"
+                            :description="$culture->excerpt ?: str($culture->description)->limit(140)"
+                            :image="$culture->image"
+                            fallback-image="https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=900&q=85"
+                            :href="route('public.cultures.show', $culture->slug)"
+                        />
+                    @endforeach
+                </div>
 
-                <!-- 2. Tari Topeng Cirebon -->
-                <x-public.content-card
-                    title="Tari Topeng Cirebon"
-                    category="Kesenian Tari"
-                    meta="Tradisi Adiluhung"
-                    description="Tarian klasik sakral dengan 5 karakter watak manusia (Panji, Samba, Rumyang, Tumenggung, dan Kelana)."
-                    image="https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=900&q=85"
-                    :href="route('public.cultures.show', 'tari-topeng-cirebon')"
-                />
-
-                <!-- 3. Keraton Kasepuhan -->
-                <x-public.content-card
-                    title="Keraton Kasepuhan"
-                    category="Peninggalan Sejarah"
-                    meta="Kota Cirebon"
-                    description="Keraton tertua di Cirebon yang didirikan tahun 1447 M oleh Pangeran Cakrabuana, menyimpan Kereta Singa Barong legendaris."
-                    image="https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=900&q=85"
-                    :href="route('public.cultures.show', 'keraton-kasepuhan')"
-                />
-
-                <!-- 4. Tradisi Panjang Jimat -->
-                <x-public.content-card
-                    title="Upacara Tradisi Panjang Jimat"
-                    category="Upacara Adat"
-                    meta="Peringatan Maulid"
-                    description="Ritual pencucian dan arak-arakan benda pusaka keraton setiap tanggal 12 Rabiul Awal (Muludan) yang sakral dan khidmat."
-                    image="https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=900&q=85"
-                    :href="route('public.cultures.show', 'panjang-jimat')"
-                />
-
-                <!-- 5. Seni Lukis Kaca Cirebon -->
-                <x-public.content-card
-                    title="Seni Lukis Kaca Tradisional"
-                    category="Seni Kriya"
-                    meta="Kesenian Khas"
-                    description="Karya lukis terbalik di atas media kaca bernuansa kaligrafi Arab, pewayangan Cirebonan, dan ragam ornamen Mega Mendung."
-                    image="https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=900&q=85"
-                    :href="route('public.cultures.show', 'lukis-kaca-cirebon')"
-                />
-
-                <!-- 6. Kereta Singa Barong -->
-                <x-public.content-card
-                    title="Kereta Pusaka Singa Barong"
-                    category="Pusaka Keraton"
-                    meta="Keraton Kasepuhan"
-                    description="Mahakarya kereta kencana abad ke-16 berwujud tiga gabungan satwa: gajah (Hindu), naga (Tiongkok), dan garuda berbelalai (Islam)."
-                    image="https://images.unsplash.com/photo-1596402184320-417e7178b2cd?auto=format&fit=crop&w=900&q=85"
-                    :href="route('public.cultures.show', 'kereta-singa-barong')"
-                />
-            </div>
+                @if ($cultures->hasPages())
+                    <div class="mt-12">
+                        {{ $cultures->links() }}
+                    </div>
+                @endif
+            @else
+                <div class="mt-12 rounded-2xl border border-[#173d36]/10 bg-[#fffaf2] p-12 text-center">
+                    <p class="font-serif text-2xl font-bold text-[#173d36]">Belum ada data budaya ditemukan</p>
+                    <p class="mt-2 text-sm text-[#4b665f]">Coba ubah kata kunci atau filter kategori/wilayah.</p>
+                </div>
+            @endif
 
             <!-- Cultural Quote Banner -->
             <div class="mt-16 overflow-hidden rounded-3xl border border-[#173d36]/15 bg-gradient-to-r from-[#173d36] to-[#24574d] p-8 sm:p-12 text-[#fffaf2] shadow-xl">
