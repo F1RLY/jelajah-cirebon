@@ -205,7 +205,7 @@
                     </h2>
                 </div>
                 <p class="max-w-2xl text-base leading-relaxed text-[#4b665f] sm:text-lg">
-                    Nama <em>Caruban</em> yang berarti "bercampur" mencerminkan Cirebon sebagai wadah harmonis pertemuan kultur Sunda, Jawa, Tionghoa, Arab, dan Eropa. Nilai kebersamaan ini terpancar dari kearifan lokal keraton hingga tata hidup masyarakat pesisir.
+                    Nama <em>Caruban</em> yang berarti "bercampur" mencerminkan identitas Cirebon sebagai wadah harmonis bertemunya beragam kultur mulai dari Sunda, Jawa, Tionghoa, Arab, hingga Eropa. Percampuran itu bukan sekadar persinggahan, melainkan menyatu dan melahirkan warna budaya baru yang khas. Nilai kebersamaan dan keterbukaan ini terus terpancar dari kearifan lokal keraton hingga tata hidup masyarakat pesisirnya sampai hari ini.
                 </p>
             </div>
 
@@ -271,8 +271,10 @@
     </section>
 
     <!-- SECTION DESTINASI UNGGULAN -->
-    <section id="jelajah" class="bg-[#173d36] py-20 text-[#fffaf2] sm:py-28">
-        <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+    <section id="jelajah" class="relative isolate overflow-hidden bg-[#173d36] py-20 text-[#fffaf2] sm:py-28">
+        <img src="{{ asset('images/hiasan1.webp') }}" alt="" aria-hidden="true" class="pointer-events-none absolute -right-32 -top-24 -z-10 size-96 rotate-12 object-contain opacity-[0.12] mix-blend-screen lg:size-[30rem]">
+        <img src="{{ asset('images/hiasan1.webp') }}" alt="" aria-hidden="true" class="pointer-events-none absolute -bottom-36 -left-36 -z-10 hidden size-96 -rotate-12 object-contain opacity-[0.10] mix-blend-screen lg:block">
+        <div class="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
             <div class="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
                 <div>
                     <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.24em] text-[#e8b78f]">
@@ -299,10 +301,45 @@
                         str_starts_with($image, 'http://') || str_starts_with($image, 'https://') || str_starts_with($image, '/') => $image,
                         default => asset('storage/' . $image),
                     };
+                    $buildDestinationPayload = static function ($destination, string $imageUrl): array {
+                        $mapsUrl = ($destination->latitude && $destination->longitude)
+                            ? 'https://www.google.com/maps/search/?api=1&query=' . $destination->latitude . ',' . $destination->longitude
+                            : null;
+
+                        return [
+                            'type' => 'destination',
+                            'badge' => $destination->category?->name ?? 'Destinasi Unggulan',
+                            'eyebrow' => 'Destinasi Wisata Cirebon',
+                            'title' => $destination->title,
+                            'metaDateLabel' => 'Jenis Wisata',
+                            'metaDate' => $destination->category?->name ?? 'Destinasi',
+                            'metaLocationLabel' => 'Wilayah',
+                            'metaLocation' => $destination->region ?: 'Cirebon',
+                            'metaRegionLabel' => 'Status Kunjungan',
+                            'metaRegion' => 'Terbuka untuk Pengunjung',
+                            'excerpt' => $destination->excerpt,
+                            'bodyHeading' => 'Tentang Destinasi & Rencana Kunjungan',
+                            'body' => $destination->description,
+                            'openingHours' => $destination->opening_hours,
+                            'ticketInfo' => $destination->ticket_info,
+                            'address' => $destination->address,
+                            'facilities' => $destination->facilities,
+                            'mapsUrl' => $mapsUrl,
+                            'image' => $imageUrl,
+                            'url' => route('public.destinations.index'),
+                            'urlLabel' => 'Lihat Semua Destinasi',
+                        ];
+                    };
+                    $primaryDestinationImage = $resolveDestinationImage($primaryDestination->image, 'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1300&q=85');
                 @endphp
                 <div class="mt-12 grid gap-6 md:grid-cols-3">
-                    <a href="{{ route('public.destinations.show', $primaryDestination->slug) }}" class="group relative min-h-[420px] overflow-hidden rounded-3xl bg-[#24574d] md:col-span-2 shadow-2xl">
-                        <img src="{{ $resolveDestinationImage($primaryDestination->image, 'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1300&q=85') }}" alt="{{ $primaryDestination->title }}" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy">
+                    <a
+                        href="{{ route('public.destinations.show', $primaryDestination->slug) }}"
+                        data-detail-trigger
+                        data-detail="{{ json_encode($buildDestinationPayload($primaryDestination, $primaryDestinationImage)) }}"
+                        class="group relative min-h-[420px] overflow-hidden rounded-3xl bg-[#24574d] md:col-span-2 shadow-2xl"
+                    >
+                        <img src="{{ $primaryDestinationImage }}" alt="{{ $primaryDestination->title }}" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-[#0e2521] via-[#173d36]/40 to-transparent"></div>
                         <div class="absolute inset-x-0 bottom-0 p-7 sm:p-10">
                             <span class="inline-flex items-center gap-1.5 rounded-full bg-[#d76642] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-white shadow-sm">
@@ -324,9 +361,15 @@
                                     $fallback = $loop->first
                                         ? 'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=900&q=85'
                                         : 'https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=900&q=85';
+                                    $secondaryImage = $resolveDestinationImage($destination->image, $fallback);
                                 @endphp
-                                <a href="{{ route('public.destinations.show', $destination->slug) }}" class="group relative min-h-[195px] overflow-hidden rounded-3xl bg-[#c9a978] shadow-lg">
-                                    <img src="{{ $resolveDestinationImage($destination->image, $fallback) }}" alt="{{ $destination->title }}" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy">
+                                <a
+                                    href="{{ route('public.destinations.show', $destination->slug) }}"
+                                    data-detail-trigger
+                                    data-detail="{{ json_encode($buildDestinationPayload($destination, $secondaryImage)) }}"
+                                    class="group relative min-h-[195px] overflow-hidden rounded-3xl bg-[#c9a978] shadow-lg"
+                                >
+                                    <img src="{{ $secondaryImage }}" alt="{{ $destination->title }}" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy">
                                     <div class="absolute inset-0 bg-gradient-to-t from-[#0e2521]/90 via-[#173d36]/30 to-transparent"></div>
                                     <div class="absolute bottom-5 left-5 right-5">
                                         <span class="text-[11px] font-bold uppercase tracking-wider text-[#e8b78f]">{{ $destination->category?->name ?? 'Destinasi' }}</span>
@@ -420,10 +463,45 @@
             <!-- List Card Agenda -->
             <div class="mt-12 divide-y divide-[#173d36]/10 border-y border-[#173d36]/10">
                 @forelse ($upcomingEvents as $event)
-                    <div class="group flex flex-col justify-between gap-4 py-6 transition duration-200 hover:bg-[#f5efe5]/60 sm:flex-row sm:items-center sm:px-4 rounded-xl">
+                    @php
+                        $eventFallback = $loop->odd
+                            ? 'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1200&q=85'
+                            : 'https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=1200&q=85';
+                        $eventImage = match (true) {
+                            blank($event->image) => $eventFallback,
+                            str_starts_with($event->image, 'http://') || str_starts_with($event->image, 'https://') || str_starts_with($event->image, '/') => $event->image,
+                            default => asset('storage/' . $event->image),
+                        };
+                        $eventPayload = [
+                            'type' => 'event',
+                            'badge' => 'Agenda & Perayaan',
+                            'eyebrow' => $event->region ?: 'Budaya Cirebon',
+                            'title' => $event->title,
+                            'month' => $event->event_date->translatedFormat('M'),
+                            'day' => $event->event_date->format('d'),
+                            'metaDateLabel' => 'Tanggal & Waktu',
+                            'metaDate' => $event->event_date->translatedFormat('l, d F Y · H:i') . ' WIB',
+                            'metaLocationLabel' => 'Lokasi Acara',
+                            'metaLocation' => $event->location ?: ($event->region ?: 'Cirebon'),
+                            'metaRegionLabel' => 'Wilayah',
+                            'metaRegion' => $event->region ?: 'Cirebon',
+                            'bodyHeading' => 'Pengertian & Rangkaian Acara',
+                            'body' => $event->description,
+                            'image' => $eventImage,
+                            'url' => route('public.articles.agenda'),
+                            'urlLabel' => 'Lihat Semua Agenda & Berita',
+                        ];
+                    @endphp
+                    <div
+                        role="button"
+                        tabindex="0"
+                        data-detail-trigger
+                        data-detail="{{ json_encode($eventPayload) }}"
+                        class="group flex cursor-pointer flex-col justify-between gap-4 rounded-xl py-6 transition duration-200 hover:bg-[#f5efe5]/60 sm:flex-row sm:items-center sm:px-4"
+                    >
                         <div class="flex items-center gap-4 sm:gap-6">
                             <div @class([
-                                'flex size-14 shrink-0 flex-col items-center justify-center rounded-2xl text-[#fffaf2]',
+                                'flex size-14 shrink-0 flex-col items-center justify-center rounded-2xl text-[#fffaf2] transition-transform duration-200 group-hover:scale-105',
                                 'bg-[#173d36]' => $loop->odd,
                                 'bg-[#d76642]' => $loop->even,
                             ])>
@@ -431,18 +509,24 @@
                                 <span class="font-serif text-lg font-bold leading-none">{{ $event->event_date->format('d') }}</span>
                             </div>
                             <div>
-                                <span class="inline-flex rounded-full bg-[#d76642]/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#d76642]">
-                                    {{ $event->location ?: ($event->region ?: 'Agenda Cirebon') }}
-                                </span>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="inline-flex rounded-full bg-[#d76642]/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#d76642]">
+                                        {{ $event->location ?: ($event->region ?: 'Agenda Cirebon') }}
+                                    </span>
+                                    <span class="text-xs font-medium text-[#5a7870]">
+                                        {{ $event->event_date->translatedFormat('d M Y · H:i') }} WIB
+                                    </span>
+                                </div>
                                 <h3 class="mt-1 font-serif text-xl font-bold text-[#173d36] transition group-hover:text-[#d76642]">
                                     {{ $event->title }}
                                 </h3>
-                                <p class="text-xs text-[#5a7870] mt-1">{{ str($event->description)->limit(110) }}</p>
+                                <p class="mt-1 line-clamp-2 text-xs text-[#5a7870]">{{ str($event->description)->limit(130) }}</p>
                             </div>
                         </div>
-                        <a href="{{ route('public.articles.agenda') }}" class="inline-flex items-center gap-1.5 self-start sm:self-auto rounded-full bg-white border border-[#173d36]/15 px-4 py-2 text-xs font-bold text-[#173d36] transition hover:bg-[#d76642] hover:text-white hover:border-[#d76642]">
-                            Detail Acara
-                        </a>
+                        <span class="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full border border-[#173d36]/15 bg-white px-4 py-2 text-xs font-bold text-[#173d36] transition group-hover:border-[#d76642] group-hover:bg-[#d76642] group-hover:text-white sm:self-auto">
+                            <span>Detail Acara</span>
+                            <svg class="size-3.5 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
+                        </span>
                     </div>
                 @empty
                     <p class="py-8 text-center text-sm text-[#5a7870]">Belum ada agenda terjadwal saat ini.</p>

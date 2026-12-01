@@ -33,3 +33,20 @@ Tanggal pembaruan: 2026-12-01
 ## 5. Pengujian
 - Menambahkan test fitur: `PublicPagesTest`, `AdminAuthAndDashboardTest`, `AdminCrudTest`, serta penyesuaian `ExampleTest`.
 - Seluruh test (`17 passed, 114 assertions`), Pint, dan `npm run build` telah lolos.
+
+
+## 6. Penyempurnaan UI Halaman Publik, Popup Detail & Tentang Cirebon
+- **Halaman Tentang Cirebon (`resources/views/pages/public/about.blade.php`)**:
+  - Memperbarui teks hero (*Cirebon merupakan wilayah pesisir... Caruban*) dan narasi *Mengenal Cirebon lebih dekat*.
+  - Menambahkan 3 kartu ringkasan identitas (*Julukan*, *Wilayah*, *Kawasan*) dengan efek hover naik-turun, serta bagian **Letak & Pembagian Wilayah** (*Kota Cirebon* dan *Kabupaten Cirebon* beserta batas geografisnya).
+- **Halaman Agenda & Berita Terpadu (`app/Http/Controllers/Public/ArticleController.php`, `resources/views/pages/public/articles/agenda.blade.php`, `index.blade.php`)**:
+  - Menampilkan daftar **Agenda & Perayaan** (gaya kartu tanggal seperti di Beranda) sekaligus **Berita & Cerita** dalam satu halaman dengan tab filter interaktif (*Semua*, *Agenda & Perayaan*, *Berita & Cerita*) dan pencarian.
+- **Popup / Modal Detail Tanpa Pindah Halaman (`resources/views/layouts/public.blade.php`, `resources/js/app.js`)**:
+  - Membuat modal detail berukuran lega (`max-w-5xl`, layout 2 kolom, margin responsif) untuk menampilkan detail lengkap **Agenda**, **Berita**, **Wisata** (termasuk jam operasional, tiket, alamat, fasilitas, dan tautan Google Maps), **Budaya**, dan **Kuliner** langsung di halaman yang sama.
+  - Menghubungkan komponen `content-card.blade.php`, halaman `home.blade.php`, `cultures/index.blade.php`, `destinations/index.blade.php`, `culinary/index.blade.php`, `articles/agenda.blade.php`, dan `articles/index.blade.php` ke popup detail.
+- **Konsistensi Desain & Aksen Mega Mendung**:
+  - Menambahkan `withCount` kategori di `DestinationController` dan `CulinaryController` serta menyelaraskan bar kategori cepat dan banner tematik di halaman Wisata dan Kuliner.
+  - Menambahkan aksen motif batik Mega Mendung (`images/hiasan1.webp`) pada seluruh bagian berlatar hijau tua (`#173d36`) di `home.blade.php`, `about.blade.php`, `cultures/index.blade.php`, `destinations/index.blade.php`, dan `culinary/index.blade.php`.
+- **Konten Seeder (`database/seeders/ContentSeeder.php`) & Build**:
+  - Memperkaya deskripsi Budaya, Wisata, Kuliner, Berita, serta menambahkan agenda **Tradisi Panjang Jimat (Pelal)** dan **Pesta Laut Nadran**.
+  - Menjalankan `npm run build` dan `php artisan view:clear` untuk kompilasi aset terbaru.

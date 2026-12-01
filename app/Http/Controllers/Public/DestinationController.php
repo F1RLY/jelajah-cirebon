@@ -40,10 +40,13 @@ class DestinationController extends Controller
 
         $categories = Category::query()
             ->where('type', 'destination')
+            ->withCount(['destinations' => fn (Builder $query) => $query->where('status', 'published')])
             ->orderBy('name')
             ->get();
 
-        return view('pages.public.destinations.index', compact('destinations', 'categories'));
+        $totalDestinations = Destination::query()->where('status', 'published')->count();
+
+        return view('pages.public.destinations.index', compact('destinations', 'categories', 'totalDestinations'));
     }
 
     public function show(string $slug): View

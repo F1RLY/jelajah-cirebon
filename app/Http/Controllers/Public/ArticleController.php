@@ -33,14 +33,41 @@ class ArticleController extends Controller
         return view('pages.public.articles.index', compact('articles'));
     }
 
-    public function agenda(): View
+    public function agenda(Request $request): View
     {
+        $search = $request->string('search')->trim()->toString();
+
         $events = Event::query()
             ->where('status', 'published')
+            ->when($search !== '', function (Builder $query) use ($search): void {
+                $term = '%'.addcslashes($search, '%_\\').'%';
+                $query->where(function (Builder $subQuery) use ($term): void {
+                    $subQuery->where('title', 'like', $term)
+                        ->orWhere('description', 'like', $term)
+                        ->orWhere('location', 'like', $term)
+                        ->orWhere('region', 'like', $term);
+                });
+            })
             ->orderBy('event_date')
-            ->paginate(12);
+            ->paginate(12, ['*'], 'agenda_page')
+            ->withQueryString();
 
-        return view('pages.public.articles.agenda', compact('events'));
+        $articles = Article::query()
+            ->where('status', 'published')
+            ->when($search !== '', function (Builder $query) use ($search): void {
+                $term = '%'.addcslashes($search, '%_\\').'%';
+                $query->where(function (Builder $subQuery) use ($term): void {
+                    $subQuery->where('title', 'like', $term)
+                        ->orWhere('excerpt', 'like', $term)
+                        ->orWhere('content', 'like', $term);
+                });
+            })
+            ->orderByDesc('published_at')
+            ->latest('id')
+            ->paginate(9, ['*'], 'berita_page')
+            ->withQueryString();
+
+        return view('pages.public.articles.agenda', compact('events', 'articles'));
     }
 
     public function show(string $slug): View

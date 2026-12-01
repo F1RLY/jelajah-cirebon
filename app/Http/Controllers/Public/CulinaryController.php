@@ -40,9 +40,12 @@ class CulinaryController extends Controller
 
         $categories = Category::query()
             ->where('type', 'culinary')
+            ->withCount(['culinary' => fn (Builder $query) => $query->where('status', 'published')])
             ->orderBy('name')
             ->get();
 
-        return view('pages.public.culinary.index', compact('culinaries', 'categories'));
+        $totalCulinaries = Culinary::query()->where('status', 'published')->count();
+
+        return view('pages.public.culinary.index', compact('culinaries', 'categories', 'totalCulinaries'));
     }
 }
