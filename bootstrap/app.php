@@ -13,21 +13,20 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        $middleware->redirectGuestsTo(fn (): string => route('admin.login'));
+        $middleware->redirectUsersTo(fn (): string => route('admin.dashboard'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
 
-        $exceptions->render(function (Throwable $exception, Request $request) {
+        $exceptions->render(function (HttpExceptionInterface $exception, Request $request) {
             if ($request->is('api/*') || $request->expectsJson()) {
                 return null;
             }
 
-            $statusCode = $exception instanceof HttpExceptionInterface
-                ? $exception->getStatusCode()
-                : 500;
+            $statusCode = $exception->getStatusCode();
 
             $statusText = match ($statusCode) {
                 400 => 'Bad Request',
