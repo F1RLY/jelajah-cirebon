@@ -1,3 +1,5 @@
+@include('admin.partials.maps-autofill', ['type' => 'destination'])
+
 <div class="grid gap-5 sm:grid-cols-2">
     <div>
         <label for="title" class="block text-xs font-bold uppercase tracking-wider text-[#173d36]">Judul</label>
@@ -37,10 +39,35 @@
     </div>
 
     <div>
-        <label for="image" class="block text-xs font-bold uppercase tracking-wider text-[#173d36]">Gambar</label>
+        <label for="image" class="block text-xs font-bold uppercase tracking-wider text-[#173d36]">Foto Utama (Otomatis WebP)</label>
         <input id="image" name="image" type="file" accept="image/*" class="mt-2 block w-full text-sm text-[#4b665f] file:mr-4 file:rounded-xl file:border-0 file:bg-[#173d36] file:px-4 file:py-2.5 file:text-xs file:font-bold file:text-white hover:file:bg-[#d76642]">
+        <p class="mt-1 text-[11px] text-[#5a7870]">Format JPG/PNG/WebP maks 5MB, otomatis dikompresi ke WebP.</p>
         @if (! empty($destination?->image))
-            <p class="mt-2 text-xs text-[#5a7870]">Saat ini: {{ $destination->image }}</p>
+            <p class="mt-1 text-xs text-[#5a7870]">Saat ini: {{ $destination->image }}</p>
+        @endif
+    </div>
+
+    <div class="sm:col-span-2 rounded-2xl border border-[#173d36]/15 bg-[#f5efe5]/50 p-4">
+        <label for="gallery_images" class="block text-xs font-bold uppercase tracking-wider text-[#173d36]">
+            Galeri Foto Tambahan (Maksimal 12 Foto &middot; Otomatis WebP)
+        </label>
+        <input id="gallery_images" name="gallery_images[]" type="file" accept="image/*" multiple class="mt-2 block w-full text-sm text-[#4b665f] file:mr-4 file:rounded-xl file:border-0 file:bg-[#173d36] file:px-4 file:py-2.5 file:text-xs file:font-bold file:text-white hover:file:bg-[#d76642]">
+        <p class="mt-1.5 text-[11px] text-[#5a7870]">
+            Jika lebih dari 1 foto, halaman detail wisata otomatis menampilkan <strong>Slider</strong> di atas dan <strong>Galeri</strong> (6 foto per halaman) di bawah.
+        </p>
+
+        @if (! empty($destination?->images) && $destination->images->isNotEmpty())
+            <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                @foreach ($destination->images as $galleryImage)
+                    <label class="group relative block cursor-pointer overflow-hidden rounded-xl border border-[#173d36]/15 bg-white p-1.5">
+                        <img src="{{ asset('storage/' . $galleryImage->image_path) }}" alt="Galeri {{ $destination->title }}" class="aspect-[4/3] w-full rounded-lg object-cover" loading="lazy">
+                        <span class="mt-1.5 flex items-center gap-1.5 text-[11px] font-semibold text-red-700">
+                            <input type="checkbox" name="delete_gallery_ids[]" value="{{ $galleryImage->id }}" class="rounded border-[#173d36]/30 text-[#d76642] focus:ring-[#d76642]">
+                            Hapus foto
+                        </span>
+                    </label>
+                @endforeach
+            </div>
         @endif
     </div>
 

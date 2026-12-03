@@ -3,11 +3,18 @@
 @section('title', $destination->title . ' — Jelajah Cirebon')
 
 @php
-    $heroImage = match (true) {
-        blank($destination->image) => 'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1300&q=85',
-        str_starts_with($destination->image, 'http://') || str_starts_with($destination->image, 'https://') || str_starts_with($destination->image, '/') => $destination->image,
-        default => asset('storage/' . $destination->image),
+    $resolveImageUrl = static fn (?string $path, string $fallback): string => match (true) {
+        blank($path) => $fallback,
+        str_starts_with($path, 'http://') || str_starts_with($path, 'https://') || str_starts_with($path, '/') => $path,
+        default => asset('storage/' . $path),
     };
+
+    $heroImage = $resolveImageUrl($destination->image, 'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1300&q=85');
+
+    $sliderImages = collect([$heroImage])
+        ->merge($destination->images->map(static fn ($item): string => $resolveImageUrl($item->image_path, $heroImage)))
+        ->unique()
+        ->values();
 @endphp
 
 @section('content')
@@ -15,8 +22,37 @@
         <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
             <a href="{{ route('public.destinations.index') }}" class="text-sm font-bold text-[#a34b34] hover:text-[#173d36]">Kembali ke destinasi</a>
             <div class="mt-10 grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
-                <div class="overflow-hidden rounded-[2rem] bg-[#c9a978]">
-                    <img src="{{ $heroImage }}" alt="{{ $destination->title }}" class="aspect-[4/3] h-full w-full object-cover">
+                <div class="relative overflow-hidden rounded-[2rem] bg-[#c9a978]" @if ($sliderImages->count() > 1) data-hero-slider @endif>
+                    <div class="relative aspect-[4/3] w-full overflow-hidden">
+                        @foreach ($sliderImages as $slideImage)
+                            <img
+                                src="{{ $slideImage }}"
+                                alt="{{ $destination->title }} ({{ $loop->iteration }})"
+                                data-slider-item
+                                class="absolute inset-0 h-full w-full object-cover transition-opacity duration-500 {{ $loop->first ? 'opacity-100' : 'pointer-events-none opacity-0' }}"
+                                @if (! $loop->first) loading="lazy" @endif
+                            >
+                        @endforeach
+                    </div>
+
+                    @if ($sliderImages->count() > 1)
+                        <button type="button" data-slider-prev aria-label="Foto sebelumnya" class="absolute left-4 top-1/2 z-10 inline-flex size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-[#173d36]/80 text-[#fffaf2] shadow-md backdrop-blur transition hover:bg-[#d76642]">
+                            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"/></svg>
+                        </button>
+                        <button type="button" data-slider-next aria-label="Foto berikutnya" class="absolute right-4 top-1/2 z-10 inline-flex size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-[#173d36]/80 text-[#fffaf2] shadow-md backdrop-blur transition hover:bg-[#d76642]">
+                            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
+                        </button>
+                        <div class="absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2 rounded-full bg-[#173d36]/75 px-3 py-1.5 backdrop-blur">
+                            @foreach ($sliderImages as $slideImage)
+                                <button
+                                    type="button"
+                                    data-slider-dot="{{ $loop->index }}"
+                                    aria-label="Lihat foto {{ $loop->iteration }}"
+                                    class="h-2 cursor-pointer rounded-full transition-all {{ $loop->first ? 'w-5 bg-[#e8b78f]' : 'w-2 bg-white/50 hover:bg-white/80' }}"
+                                ></button>
+                            @endforeach
+                        </div>
+                    @endif
                 </div>
                 <div>
                     <p class="text-xs font-bold uppercase tracking-[0.24em] text-[#a34b34]">
@@ -118,4 +154,59 @@
             </div>
         </div>
     </section>
+
+    @if ($galleryImages->total() > 0)
+        <section id="galeri" class="bg-[#fffaf2] py-16 sm:py-24">
+            <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+                <div class="flex flex-wrap items-end justify-between gap-4">
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-[0.22em] text-[#a34b34]">Galeri Destinasi</p>
+                        <h2 class="mt-2 font-serif text-3xl text-[#173d36]">Potret {{ $destination->title }}</h2>
+                    </div>
+                    <p class="text-xs font-semibold text-[#5a7870]">
+                        Menampilkan {{ $galleryImages->firstItem() }}–{{ $galleryImages->lastItem() }} dari {{ $galleryImages->total() }} foto
+                    </p>
+                </div>
+
+                <div class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6">
+                    @foreach ($galleryImages as $galleryImage)
+                        @php
+                            $galleryUrl = $resolveImageUrl($galleryImage->image_path, $heroImage);
+                        @endphp
+                        <button
+                            type="button"
+                            data-gallery-lightbox="{{ $galleryUrl }}"
+                            data-gallery-caption="{{ $galleryImage->caption ?: $destination->title }}"
+                            class="group relative aspect-[4/3] cursor-pointer overflow-hidden rounded-2xl border border-[#173d36]/10 bg-[#f5efe5] text-left shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+                        >
+                            <img
+                                src="{{ $galleryUrl }}"
+                                alt="{{ $galleryImage->caption ?: $destination->title }}"
+                                class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                                loading="lazy"
+                            >
+                        </button>
+                    @endforeach
+                </div>
+
+                @if ($galleryImages->hasPages())
+                    <div class="mt-10">
+                        {{ $galleryImages->links() }}
+                    </div>
+                @endif
+            </div>
+        </section>
+
+        <!-- Lightbox Preview Galeri -->
+        <div id="gallery-lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true">
+            <div data-gallery-lightbox-close class="fixed inset-0 bg-[#0e2521]/85 backdrop-blur-sm"></div>
+            <div class="relative z-10 max-h-[90vh] max-w-4xl overflow-hidden rounded-3xl bg-[#fffaf2] p-3 shadow-2xl">
+                <button type="button" data-gallery-lightbox-close aria-label="Tutup foto" class="absolute right-5 top-5 z-10 inline-flex size-9 cursor-pointer items-center justify-center rounded-full bg-[#173d36]/85 text-white transition hover:bg-[#d76642]">
+                    <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+                <img id="gallery-lightbox-image" src="" alt="" class="max-h-[78vh] w-full rounded-2xl object-contain bg-[#0e2521]">
+                <p id="gallery-lightbox-caption" class="px-3 py-2.5 text-center text-xs font-semibold text-[#173d36]"></p>
+            </div>
+        </div>
+    @endif
 @endsection

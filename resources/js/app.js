@@ -386,3 +386,82 @@ document.addEventListener('keydown', (event) => {
         closeMapsPermissionModal();
     }
 });
+
+// Hero Slider pada halaman detail destinasi
+document.querySelectorAll('[data-hero-slider]').forEach((slider) => {
+    const slides = Array.from(slider.querySelectorAll('[data-slider-item]'));
+    const dots = Array.from(slider.querySelectorAll('[data-slider-dot]'));
+    const prevBtn = slider.querySelector('[data-slider-prev]');
+    const nextBtn = slider.querySelector('[data-slider-next]');
+
+    if (slides.length <= 1) {
+        return;
+    }
+
+    let current = 0;
+
+    const showSlide = (index) => {
+        current = (index + slides.length) % slides.length;
+
+        slides.forEach((slide, i) => {
+            const active = i === current;
+            slide.classList.toggle('opacity-100', active);
+            slide.classList.toggle('opacity-0', !active);
+            slide.classList.toggle('pointer-events-none', !active);
+        });
+
+        dots.forEach((dot, i) => {
+            const active = i === current;
+            dot.classList.toggle('w-5', active);
+            dot.classList.toggle('bg-[#e8b78f]', active);
+            dot.classList.toggle('w-2', !active);
+            dot.classList.toggle('bg-white/50', !active);
+        });
+    };
+
+    prevBtn?.addEventListener('click', () => showSlide(current - 1));
+    nextBtn?.addEventListener('click', () => showSlide(current + 1));
+    dots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+            showSlide(Number(dot.dataset.sliderDot || 0));
+        });
+    });
+});
+
+// Lightbox Galeri Detail Wisata
+const lightboxModal = document.getElementById('gallery-lightbox-modal');
+const lightboxImage = document.getElementById('gallery-lightbox-image');
+const lightboxCaption = document.getElementById('gallery-lightbox-caption');
+
+if (lightboxModal && lightboxImage) {
+    const closeLightbox = () => {
+        lightboxModal.classList.add('hidden');
+        lightboxModal.classList.remove('flex');
+        document.body.classList.remove('overflow-hidden');
+    };
+
+    document.addEventListener('click', (event) => {
+        const trigger = event.target.closest('[data-gallery-lightbox]');
+        if (trigger) {
+            lightboxImage.src = trigger.dataset.galleryLightbox || '';
+            lightboxImage.alt = trigger.dataset.galleryCaption || '';
+            if (lightboxCaption) {
+                lightboxCaption.textContent = trigger.dataset.galleryCaption || '';
+            }
+            lightboxModal.classList.remove('hidden');
+            lightboxModal.classList.add('flex');
+            document.body.classList.add('overflow-hidden');
+            return;
+        }
+
+        if (event.target.closest('[data-gallery-lightbox-close]')) {
+            closeLightbox();
+        }
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !lightboxModal.classList.contains('hidden')) {
+            closeLightbox();
+        }
+    });
+}

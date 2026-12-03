@@ -5,15 +5,23 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Destination;
+use App\Services\ImageOptimizationService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
 class DestinationController extends Controller
 {
+    public const MAX_GALLERY_IMAGES = 12;
+
+    public function __construct(
+        private readonly ImageOptimizationService $imageService,
+    ) {}
+
     public function index(Request $request): View
     {
         $search = $request->string('search')->trim()->toString();
@@ -38,12 +46,24 @@ class DestinationController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $validated = $this->validateData($request);
+        $galleryFiles = $request->file('gallery_images', []);
 
-        if ($request->hasFile('image')) {
-            $validated['image'] = $request->file('image')->store('destinations', 'public');
+        if (count($galleryFiles) > self::MAX_GALLERY_IMAGES) {
+            throw ValidationException::withMessages([
+                'gallery_images' => 'Maksimal '.self::MAX_GALLERY_IMAGES.' foto galeri per destinasi.',
+            ]);
         }
 
-        Destination::create($validated);
+        if ($request->hasFile('image')) {
+            $validated['image'] = $this->imageService->storeAsWebp($request->file('image'), 'destinations');
+        } elseif ($fetchedPath = $this->sanitizeFetchedImagePath($request->input('fetched_image_path'), 'destinations/')) {
+            $validated['image'] = $fetchedPath;
+        }
+
+        unset($validated['gallery_images'], $validated['fetched_image_path'], $validated['delete_gallery_ids']);
+
+        $destination = Destination::create($validated);
+        $this->storeGalleryImages($destination, $galleryFiles);
 
         return redirect()
             ->route('admin.destinations.index')
@@ -52,6 +72,7 @@ class DestinationController extends Controller
 
     public function edit(Destination $destination): View
     {
+        $destination->load('images');
         $categories = Category::query()->where('type', 'destination')->orderBy('name')->get();
 
         return view('admin.destinations.edit', compact('destination', 'categories'));
@@ -60,13 +81,42 @@ class DestinationController extends Controller
     public function update(Request $request, Destination $destination): RedirectResponse
     {
         $validated = $this->validateData($request, $destination);
+        $deleteIds = array_map('intval', $request->input('delete_gallery_ids', []));
+        $galleryFiles = $request->file('gallery_images', []);
 
-        if ($request->hasFile('image')) {
-            $this->deleteLocalImage($destination->image);
-            $validated['image'] = $request->file('image')->store('destinations', 'public');
+        $remainingCount = $destination->images()
+            ->when($deleteIds !== [], fn ($q) => $q->whereNotIn('id', $deleteIds))
+            ->count();
+
+        if (($remainingCount + count($galleryFiles)) > self::MAX_GALLERY_IMAGES) {
+            throw ValidationException::withMessages([
+                'gallery_images' => 'Total foto galeri tidak boleh melebihi '.self::MAX_GALLERY_IMAGES.' foto per destinasi.',
+            ]);
         }
 
+        if ($request->hasFile('image')) {
+            $this->imageService->delete($destination->image);
+            $validated['image'] = $this->imageService->storeAsWebp($request->file('image'), 'destinations');
+        } elseif ($fetchedPath = $this->sanitizeFetchedImagePath($request->input('fetched_image_path'), 'destinations/')) {
+            if ($destination->image !== $fetchedPath) {
+                $this->imageService->delete($destination->image);
+                $validated['image'] = $fetchedPath;
+            }
+        }
+
+        unset($validated['gallery_images'], $validated['fetched_image_path'], $validated['delete_gallery_ids']);
+
         $destination->update($validated);
+
+        if ($deleteIds !== []) {
+            $imagesToDelete = $destination->images()->whereIn('id', $deleteIds)->get();
+            foreach ($imagesToDelete as $image) {
+                $this->imageService->delete($image->image_path);
+                $image->delete();
+            }
+        }
+
+        $this->storeGalleryImages($destination, $galleryFiles);
 
         return redirect()
             ->route('admin.destinations.index')
@@ -75,7 +125,12 @@ class DestinationController extends Controller
 
     public function destroy(Destination $destination): RedirectResponse
     {
-        $this->deleteLocalImage($destination->image);
+        $this->imageService->delete($destination->image);
+
+        foreach ($destination->images as $galleryImage) {
+            $this->imageService->delete($galleryImage->image_path);
+        }
+
         $destination->delete();
 
         return redirect()
@@ -98,7 +153,12 @@ class DestinationController extends Controller
             'slug' => ['required', 'string', 'max:255', Rule::unique('destinations', 'slug')->ignore($destination?->id)],
             'excerpt' => ['nullable', 'string'],
             'description' => ['required', 'string'],
-            'image' => ['nullable', 'image', 'max:2048'],
+            'image' => ['nullable', 'image', 'max:5120'],
+            'fetched_image_path' => ['nullable', 'string', 'max:255'],
+            'gallery_images' => ['nullable', 'array', 'max:'.self::MAX_GALLERY_IMAGES],
+            'gallery_images.*' => ['image', 'max:5120'],
+            'delete_gallery_ids' => ['nullable', 'array'],
+            'delete_gallery_ids.*' => ['integer'],
             'region' => ['nullable', 'string', 'max:100'],
             'address' => ['nullable', 'string'],
             'facilities' => ['nullable', 'string'],
@@ -110,10 +170,32 @@ class DestinationController extends Controller
         ]);
     }
 
-    private function deleteLocalImage(?string $image): void
+    /**
+     * @param  array<int, UploadedFile>  $files
+     */
+    private function storeGalleryImages(Destination $destination, array $files): void
     {
-        if ($image && ! str_starts_with($image, 'http://') && ! str_starts_with($image, 'https://')) {
-            Storage::disk('public')->delete($image);
+        if ($files === []) {
+            return;
         }
+
+        $nextOrder = ((int) $destination->images()->max('sort_order')) + 1;
+
+        foreach ($files as $file) {
+            $webpPath = $this->imageService->storeAsWebp($file, 'destinations/gallery');
+            $destination->images()->create([
+                'image_path' => $webpPath,
+                'sort_order' => $nextOrder++,
+            ]);
+        }
+    }
+
+    private function sanitizeFetchedImagePath(mixed $path, string $prefix): ?string
+    {
+        if (! is_string($path) || $path === '' || str_contains($path, '..')) {
+            return null;
+        }
+
+        return str_starts_with($path, $prefix) ? $path : null;
     }
 }

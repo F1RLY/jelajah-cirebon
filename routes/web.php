@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\CultureController as AdminCultureController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\DestinationController as AdminDestinationController;
 use App\Http\Controllers\Admin\EventController as AdminEventController;
+use App\Http\Controllers\Admin\MapsLookupController;
 use App\Http\Controllers\Public\ArticleController;
 use App\Http\Controllers\Public\CulinaryController;
 use App\Http\Controllers\Public\CultureController;
@@ -52,6 +53,7 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
     Route::middleware('auth')->group(function (): void {
         Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
         Route::get('/', DashboardController::class)->name('dashboard');
+        Route::post('/maps-lookup', MapsLookupController::class)->name('maps.lookup');
         Route::resource('categories', AdminCategoryController::class)->except('show');
         Route::resource('cultures', AdminCultureController::class)->except('show');
         Route::resource('destinations', AdminDestinationController::class)->except('show');

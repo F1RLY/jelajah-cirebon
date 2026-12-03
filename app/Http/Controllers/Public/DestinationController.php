@@ -52,11 +52,16 @@ class DestinationController extends Controller
     public function show(string $slug): View
     {
         $destination = Destination::query()
-            ->with('category')
+            ->with(['category', 'images'])
             ->where('slug', $slug)
             ->where('status', 'published')
             ->firstOrFail();
 
-        return view('pages.public.destinations.show', compact('destination'));
+        $galleryImages = $destination->images()
+            ->paginate(6)
+            ->withQueryString()
+            ->fragment('galeri');
+
+        return view('pages.public.destinations.show', compact('destination', 'galleryImages'));
     }
 }

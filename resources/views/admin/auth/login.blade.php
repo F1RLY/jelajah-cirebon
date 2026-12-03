@@ -63,15 +63,34 @@
                                 Lupa kata sandi?
                             </a>
                         </div>
-                        <input
-                            id="password"
-                            name="password"
-                            type="password"
-                            required
-                            autocomplete="current-password"
-                            class="mt-2 min-h-12 w-full rounded-xl border border-[#173d36]/15 bg-[#f5efe5] px-4 text-sm text-[#173d36] outline-none transition focus:border-[#d76642] focus:bg-white focus:ring-2 focus:ring-[#d76642]/20"
-                            placeholder="••••••••"
-                        >
+                        <div class="relative mt-2">
+                            <input
+                                id="password"
+                                name="password"
+                                type="password"
+                                required
+                                autocomplete="current-password"
+                                class="min-h-12 w-full rounded-xl border border-[#173d36]/15 bg-[#f5efe5] pl-4 pr-12 text-sm text-[#173d36] outline-none transition focus:border-[#d76642] focus:bg-white focus:ring-2 focus:ring-[#d76642]/20"
+                                placeholder="••••••••"
+                            >
+                            <button
+                                type="button"
+                                data-toggle-password="password"
+                                aria-label="Tampilkan kata sandi"
+                                class="absolute inset-y-0 right-0 flex cursor-pointer items-center px-3.5 text-[#5a7870] transition hover:text-[#173d36]"
+                            >
+                                <svg data-eye-open class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                </svg>
+                                <svg data-eye-closed class="hidden size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="m2 2 20 20"/>
+                                    <path d="M6.71 6.71A10.75 10.75 0 0 0 2.062 11.652a1 1 0 0 0 0 .696 10.75 10.75 0 0 0 15.228 4.94"/>
+                                    <path d="M10.73 5.08A10.75 10.75 0 0 1 21.938 11.652a1 1 0 0 1 0 .696 10.75 10.75 0 0 1-2.29 3.63"/>
+                                    <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/>
+                                </svg>
+                            </button>
+                        </div>
                     </div>
 
                     <label class="flex cursor-pointer items-center gap-2.5 text-sm text-[#4b665f]">
@@ -89,5 +108,20 @@
                 <a href="{{ route('public.home') }}" class="font-semibold text-[#a34b34] hover:text-[#173d36]">&larr; Kembali ke beranda</a>
             </p>
         </div>
+
+        <script>
+            document.querySelectorAll('[data-toggle-password]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const input = document.getElementById(btn.dataset.togglePassword);
+                    if (!input) return;
+
+                    const isHidden = input.type === 'password';
+                    input.type = isHidden ? 'text' : 'password';
+                    btn.setAttribute('aria-label', isHidden ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
+                    btn.querySelector('[data-eye-open]')?.classList.toggle('hidden', isHidden);
+                    btn.querySelector('[data-eye-closed]')?.classList.toggle('hidden', !isHidden);
+                });
+            });
+        </script>
     </body>
 </html>

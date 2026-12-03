@@ -5,15 +5,19 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Culinary;
+use App\Services\ImageOptimizationService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
 class CulinaryController extends Controller
 {
+    public function __construct(
+        private readonly ImageOptimizationService $imageService,
+    ) {}
+
     public function index(Request $request): View
     {
         $search = $request->string('search')->trim()->toString();
@@ -40,8 +44,12 @@ class CulinaryController extends Controller
         $validated = $this->validateData($request);
 
         if ($request->hasFile('image')) {
-            $validated['image'] = $request->file('image')->store('culinary', 'public');
+            $validated['image'] = $this->imageService->storeAsWebp($request->file('image'), 'culinary');
+        } elseif ($fetchedPath = $this->sanitizeFetchedImagePath($request->input('fetched_image_path'), 'culinary/')) {
+            $validated['image'] = $fetchedPath;
         }
+
+        unset($validated['fetched_image_path']);
 
         Culinary::create($validated);
 
@@ -62,9 +70,16 @@ class CulinaryController extends Controller
         $validated = $this->validateData($request, $culinary);
 
         if ($request->hasFile('image')) {
-            $this->deleteLocalImage($culinary->image);
-            $validated['image'] = $request->file('image')->store('culinary', 'public');
+            $this->imageService->delete($culinary->image);
+            $validated['image'] = $this->imageService->storeAsWebp($request->file('image'), 'culinary');
+        } elseif ($fetchedPath = $this->sanitizeFetchedImagePath($request->input('fetched_image_path'), 'culinary/')) {
+            if ($culinary->image !== $fetchedPath) {
+                $this->imageService->delete($culinary->image);
+                $validated['image'] = $fetchedPath;
+            }
         }
+
+        unset($validated['fetched_image_path']);
 
         $culinary->update($validated);
 
@@ -75,7 +90,7 @@ class CulinaryController extends Controller
 
     public function destroy(Culinary $culinary): RedirectResponse
     {
-        $this->deleteLocalImage($culinary->image);
+        $this->imageService->delete($culinary->image);
         $culinary->delete();
 
         return redirect()
@@ -98,16 +113,19 @@ class CulinaryController extends Controller
             'slug' => ['required', 'string', 'max:255', Rule::unique('culinary', 'slug')->ignore($culinary?->id)],
             'excerpt' => ['nullable', 'string'],
             'description' => ['required', 'string'],
-            'image' => ['nullable', 'image', 'max:2048'],
+            'image' => ['nullable', 'image', 'max:5120'],
+            'fetched_image_path' => ['nullable', 'string', 'max:255'],
             'region' => ['nullable', 'string', 'max:100'],
             'status' => ['required', 'string', Rule::in(['draft', 'published'])],
         ]);
     }
 
-    private function deleteLocalImage(?string $image): void
+    private function sanitizeFetchedImagePath(mixed $path, string $prefix): ?string
     {
-        if ($image && ! str_starts_with($image, 'http://') && ! str_starts_with($image, 'https://')) {
-            Storage::disk('public')->delete($image);
+        if (! is_string($path) || $path === '' || str_contains($path, '..')) {
+            return null;
         }
+
+        return str_starts_with($path, $prefix) ? $path : null;
     }
 }

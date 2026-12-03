@@ -1,3 +1,5 @@
+@include('admin.partials.maps-autofill', ['type' => 'culinary'])
+
 <div class="grid gap-5 sm:grid-cols-2">
     <div>
         <label for="title" class="block text-xs font-bold uppercase tracking-wider text-[#173d36]">Judul</label>
@@ -37,10 +39,11 @@
     </div>
 
     <div>
-        <label for="image" class="block text-xs font-bold uppercase tracking-wider text-[#173d36]">Gambar</label>
+        <label for="image" class="block text-xs font-bold uppercase tracking-wider text-[#173d36]">Gambar (Otomatis WebP)</label>
         <input id="image" name="image" type="file" accept="image/*" class="mt-2 block w-full text-sm text-[#4b665f] file:mr-4 file:rounded-xl file:border-0 file:bg-[#173d36] file:px-4 file:py-2.5 file:text-xs file:font-bold file:text-white hover:file:bg-[#d76642]">
+        <p class="mt-1 text-[11px] text-[#5a7870]">Format JPG/PNG/WebP maks 5MB, otomatis dikompresi ke WebP.</p>
         @if (! empty($culinary?->image))
-            <p class="mt-2 text-xs text-[#5a7870]">Saat ini: {{ $culinary->image }}</p>
+            <p class="mt-1 text-xs text-[#5a7870]">Saat ini: {{ $culinary->image }}</p>
         @endif
     </div>
 
