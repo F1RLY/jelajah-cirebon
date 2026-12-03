@@ -301,42 +301,11 @@
                         str_starts_with($image, 'http://') || str_starts_with($image, 'https://') || str_starts_with($image, '/') => $image,
                         default => asset('storage/' . $image),
                     };
-                    $buildDestinationPayload = static function ($destination, string $imageUrl): array {
-                        $mapsUrl = ($destination->latitude && $destination->longitude)
-                            ? 'https://www.google.com/maps/search/?api=1&query=' . $destination->latitude . ',' . $destination->longitude
-                            : null;
-
-                        return [
-                            'type' => 'destination',
-                            'badge' => $destination->category?->name ?? 'Destinasi Unggulan',
-                            'eyebrow' => 'Destinasi Wisata Cirebon',
-                            'title' => $destination->title,
-                            'metaDateLabel' => 'Jenis Wisata',
-                            'metaDate' => $destination->category?->name ?? 'Destinasi',
-                            'metaLocationLabel' => 'Wilayah',
-                            'metaLocation' => $destination->region ?: 'Cirebon',
-                            'metaRegionLabel' => 'Status Kunjungan',
-                            'metaRegion' => 'Terbuka untuk Pengunjung',
-                            'excerpt' => $destination->excerpt,
-                            'bodyHeading' => 'Tentang Destinasi & Rencana Kunjungan',
-                            'body' => $destination->description,
-                            'openingHours' => $destination->opening_hours,
-                            'ticketInfo' => $destination->ticket_info,
-                            'address' => $destination->address,
-                            'facilities' => $destination->facilities,
-                            'mapsUrl' => $mapsUrl,
-                            'image' => $imageUrl,
-                            'url' => route('public.destinations.index'),
-                            'urlLabel' => 'Lihat Semua Destinasi',
-                        ];
-                    };
                     $primaryDestinationImage = $resolveDestinationImage($primaryDestination->image, 'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1300&q=85');
                 @endphp
                 <div class="mt-12 grid gap-6 md:grid-cols-3">
                     <a
                         href="{{ route('public.destinations.show', $primaryDestination->slug) }}"
-                        data-detail-trigger
-                        data-detail="{{ json_encode($buildDestinationPayload($primaryDestination, $primaryDestinationImage)) }}"
                         class="group relative min-h-[420px] overflow-hidden rounded-3xl bg-[#24574d] md:col-span-2 shadow-2xl"
                     >
                         <img src="{{ $primaryDestinationImage }}" alt="{{ $primaryDestination->title }}" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy">
@@ -365,8 +334,6 @@
                                 @endphp
                                 <a
                                     href="{{ route('public.destinations.show', $destination->slug) }}"
-                                    data-detail-trigger
-                                    data-detail="{{ json_encode($buildDestinationPayload($destination, $secondaryImage)) }}"
                                     class="group relative min-h-[195px] overflow-hidden rounded-3xl bg-[#c9a978] shadow-lg"
                                 >
                                     <img src="{{ $secondaryImage }}" alt="{{ $destination->title }}" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy">

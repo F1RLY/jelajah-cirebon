@@ -1,6 +1,6 @@
 # Progress Jelajah Cirebon
 
-Tanggal pembaruan: 2026-12-01
+Tanggal pembaruan: 2026-12-03
 
 ## 1. Perbaikan Animasi Scroll Halaman Publik
 - Memperbaiki `IntersectionObserver` di `resources/js/app.js` agar elemen yang sudah tampil (`is-visible`) tidak disembunyikan lagi saat scroll naik/turun (`observer.unobserve(entry.target)`).
@@ -50,3 +50,15 @@ Tanggal pembaruan: 2026-12-01
 - **Konten Seeder (`database/seeders/ContentSeeder.php`) & Build**:
   - Memperkaya deskripsi Budaya, Wisata, Kuliner, Berita, serta menambahkan agenda **Tradisi Panjang Jimat (Pelal)** dan **Pesta Laut Nadran**.
   - Menjalankan `npm run build` dan `php artisan view:clear` untuk kompilasi aset terbaru.
+
+## 7. Navigasi Google Maps Geolokasi, Detail Wisata Terpisah & Daftar Fasilitas Vertikal
+- **Halaman Detail Wisata Terpisah (`resources/views/pages/public/destinations/index.blade.php`, `show.blade.php`, `home.blade.php`)**:
+  - Mengembalikan kartu destinasi pada Beranda dan Daftar Wisata agar langsung membuka halaman detail wisata (`destinations/show.blade.php`) alih-alih popup modal.
+  - Memperbarui tampilan **Fasilitas** di `destinations/show.blade.php` dari paragraf koma menjadi daftar vertikal berbaris dengan garis pemisah tipis (`divide-y`) antar item.
+- **Navigasi Google Maps Otomatis via Geolocation API (`resources/js/app.js`, `resources/views/layouts/public.blade.php`)**:
+  - Menambahkan handler `[data-maps-navigate]` yang meminta izin lokasi pengguna terlebih dahulu sebelum membuka tab baru Google Maps (tanpa membuka tab kosong di awal dan tanpa menggeser tab Jelajah Cirebon).
+  - Jika izin lokasi diberikan dan koordinat berhasil didapat, langsung membuka rute Google Maps (`dir/?api=1&origin=...&destination=...`) di tab baru; jika perangkat *timeout* atau sinyal lokasi tidak tersedia setelah izin diberikan, otomatis mengarah ke rute tujuan (`dir/?api=1&destination=...`) agar Google Maps mendeteksi posisi pengguna.
+  - Jika izin lokasi ditolak (`PERMISSION_DENIED`) atau popup diblokir browser setelah proses asinkron, menampilkan popup konfirmasi (`#maps-permission-modal`) dengan opsi **Batal & Minta Izin Lagi** atau **Lanjutkan ke Maps** (membuka titik lokasi tujuan `search/?api=1&query=...` di tab baru).
+- **Koordinat Destinasi Seeder (`database/seeders/ContentSeeder.php`) & Build**:
+  - Menambahkan koordinat `latitude` dan `longitude` untuk **Keraton Kasepuhan**, **Masjid Agung Sang Cipta Rasa**, dan **Pesisir Cirebon**, serta fallback tujuan berbasis alamat/nama jika koordinat kosong.
+  - Menjalankan `npm run build` dan `php artisan view:clear`.

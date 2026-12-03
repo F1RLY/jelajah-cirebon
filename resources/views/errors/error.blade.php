@@ -30,13 +30,11 @@
                     </span>
                 </a>
 
-                <p class="mt-20 text-sm font-bold uppercase tracking-[0.24em] text-[#a34b34]">{{ $statusText }}</p>
-                <p class="mt-4 font-serif text-8xl font-bold leading-none tracking-[-0.06em] text-[#173d36] sm:text-9xl">{{ $statusCode }}</p>
-                <p class="mx-auto mt-6 max-w-md text-lg leading-8 text-[#4b665f]">{{ $statusText }}</p>
+                <p class="mt-20 font-serif text-8xl font-bold leading-none tracking-[-0.06em] text-[#173d36] sm:text-9xl">{{ $statusCode }}</p>
+                <p class="mt-6 text-sm font-bold uppercase tracking-[0.24em] text-[#a34b34]">{{ $statusText }}</p>
 
                 <div class="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
                     <a href="{{ route('public.home') }}" class="inline-flex min-h-12 items-center justify-center rounded-full bg-[#d76642] px-6 py-3 text-sm font-bold text-[#fffaf2] transition hover:-translate-y-0.5 hover:bg-[#bd5738] focus:outline-none focus:ring-2 focus:ring-[#173d36] focus:ring-offset-2 focus:ring-offset-[#f5efe5]">Kembali ke beranda</a>
-                    <a href="{{ route('public.destinations.index') }}" class="inline-flex min-h-12 items-center justify-center rounded-full border border-[#173d36]/20 px-6 py-3 text-sm font-bold text-[#173d36] transition hover:-translate-y-0.5 hover:border-[#d76642] hover:text-[#a34b34] focus:outline-none focus:ring-2 focus:ring-[#d76642] focus:ring-offset-2 focus:ring-offset-[#f5efe5]">Jelajahi destinasi</a>
                 </div>
             </div>
         </main>

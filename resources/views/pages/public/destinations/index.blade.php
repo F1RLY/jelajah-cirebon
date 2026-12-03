@@ -52,42 +52,8 @@
             <x-public.filter-bar placeholder="Cari destinasi wisata, keraton, atau pantai..." :categories="$categories" />
 
             @if ($destinations->isNotEmpty())
-                @php
-                    $resolveDestinationImage = static fn (?string $image, string $fallback): string => match (true) {
-                        blank($image) => $fallback,
-                        str_starts_with($image, 'http://') || str_starts_with($image, 'https://') || str_starts_with($image, '/') => $image,
-                        default => asset('storage/' . $image),
-                    };
-                @endphp
                 <div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
                     @foreach ($destinations as $destination)
-                        @php
-                            $destinationImage = $resolveDestinationImage($destination->image, 'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1200&q=85');
-                            $mapsUrl = ($destination->latitude && $destination->longitude)
-                                ? 'https://www.google.com/maps/search/?api=1&query=' . $destination->latitude . ',' . $destination->longitude
-                                : null;
-                            $destinationPayload = [
-                                'type' => 'destination',
-                                'badge' => $destination->category?->name ?? 'Wisata',
-                                'eyebrow' => 'Destinasi Wisata Cirebon',
-                                'title' => $destination->title,
-                                'metaDateLabel' => 'Jenis Wisata',
-                                'metaDate' => $destination->category?->name ?? 'Destinasi',
-                                'metaLocationLabel' => 'Wilayah',
-                                'metaLocation' => $destination->region ?: 'Cirebon',
-                                'metaRegionLabel' => 'Status Kunjungan',
-                                'metaRegion' => 'Terbuka untuk Pengunjung',
-                                'excerpt' => $destination->excerpt,
-                                'bodyHeading' => 'Tentang Destinasi & Rencana Kunjungan',
-                                'body' => $destination->description,
-                                'openingHours' => $destination->opening_hours,
-                                'ticketInfo' => $destination->ticket_info,
-                                'address' => $destination->address,
-                                'facilities' => $destination->facilities,
-                                'mapsUrl' => $mapsUrl,
-                                'image' => $destinationImage,
-                            ];
-                        @endphp
                         <x-public.content-card
                             :title="$destination->title"
                             :category="$destination->category?->name ?? 'Wisata'"
@@ -96,7 +62,6 @@
                             :image="$destination->image"
                             fallback-image="https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=900&q=85"
                             :href="route('public.destinations.show', $destination->slug)"
-                            :detail="$destinationPayload"
                             action-label="Lihat Detail Tempat"
                         />
                     @endforeach

@@ -54,6 +54,7 @@ if (detailModal && detailModalPanel) {
         extraAddressWrap: document.getElementById('detail-modal-extra-address-wrap'),
         extraAddress: document.getElementById('detail-modal-extra-address'),
         mapsLink: document.getElementById('detail-modal-maps-link'),
+        mapsNotice: document.getElementById('detail-modal-maps-notice'),
         facilitiesBox: document.getElementById('detail-modal-facilities-box'),
         facilities: document.getElementById('detail-modal-facilities'),
         link: document.getElementById('detail-modal-link'),
@@ -116,11 +117,17 @@ if (detailModal && detailModalPanel) {
         if (els.extraTicket) els.extraTicket.textContent = payload.ticketInfo || '';
         toggleBlock(els.extraAddressWrap, Boolean(payload.address), 'block');
         if (els.extraAddress) els.extraAddress.textContent = payload.address || '';
+        if (els.mapsNotice) {
+            els.mapsNotice.textContent = '';
+            els.mapsNotice.classList.add('hidden');
+        }
         if (els.mapsLink) {
             if (payload.mapsUrl) {
                 els.mapsLink.href = payload.mapsUrl;
+                els.mapsLink.dataset.mapsDestination = payload.mapsTarget || '';
                 toggleBlock(els.mapsLink, true, 'inline-flex');
             } else {
+                els.mapsLink.dataset.mapsDestination = '';
                 toggleBlock(els.mapsLink, false, 'inline-flex');
             }
         }
@@ -225,3 +232,157 @@ if (agendaTabs.length > 0 && agendaSection && newsSection) {
         });
     });
 }
+
+// Navigasi Google Maps otomatis dengan lokasi pengguna (Geolocation API)
+const mapsPermissionModal = document.getElementById('maps-permission-modal');
+const mapsPermissionTitle = document.getElementById('maps-permission-title');
+const mapsPermissionMessage = document.getElementById('maps-permission-message');
+const mapsPermissionRetry = document.getElementById('maps-permission-retry');
+const mapsPermissionContinue = document.getElementById('maps-permission-continue');
+const mapsPermissionHint = document.getElementById('maps-permission-hint');
+
+let activeMapsTrigger = null;
+
+const closeMapsPermissionModal = () => {
+    if (!mapsPermissionModal) {
+        return;
+    }
+    mapsPermissionModal.classList.add('hidden');
+    mapsPermissionModal.classList.remove('flex');
+    document.body.classList.remove('overflow-hidden');
+};
+
+const openMapsPermissionModal = (trigger, targetUrl, { isDenied = false, isRetry = false, isPopupBlocked = false } = {}) => {
+    if (!mapsPermissionModal) {
+        return;
+    }
+
+    activeMapsTrigger = trigger;
+    if (mapsPermissionContinue) {
+        mapsPermissionContinue.href = targetUrl;
+    }
+    if (mapsPermissionTitle) {
+        if (isPopupBlocked) {
+            mapsPermissionTitle.textContent = 'Rute Google Maps Siap Dibuka';
+        } else {
+            mapsPermissionTitle.textContent = isDenied
+                ? 'Izin Lokasi Tidak Diaktifkan'
+                : 'Lokasi Tidak Dapat Dideteksi';
+        }
+    }
+    if (mapsPermissionMessage) {
+        if (isPopupBlocked) {
+            mapsPermissionMessage.textContent = 'Browser menahan pembukaan tab baru otomatis. Klik "Lanjutkan ke Maps" di bawah untuk membuka rute Google Maps di tab baru.';
+        } else if (isDenied) {
+            mapsPermissionMessage.textContent = 'Kami tidak dapat mengarahkan rute otomatis dari lokasi Anda karena izin lokasi ditolak. Jika Anda melanjutkan, Google Maps hanya akan menampilkan titik lokasi tujuan.';
+        } else {
+            mapsPermissionMessage.textContent = 'Izin lokasi sudah aktif, namun perangkat/browser belum berhasil mendapatkan koordinat Anda saat ini. Klik lanjutkan untuk melihat lokasi tujuan di Google Maps.';
+        }
+    }
+    if (mapsPermissionRetry) {
+        mapsPermissionRetry.classList.toggle('hidden', isPopupBlocked);
+    }
+    if (mapsPermissionHint) {
+        mapsPermissionHint.classList.toggle('hidden', !(isRetry && isDenied && !isPopupBlocked));
+    }
+
+    mapsPermissionModal.classList.remove('hidden');
+    mapsPermissionModal.classList.add('flex');
+    document.body.classList.add('overflow-hidden');
+};
+
+const requestLocationAndOpenMaps = (mapsTrigger, isRetry = false) => {
+    const destination = mapsTrigger?.dataset.mapsDestination?.trim();
+    if (!destination) {
+        return;
+    }
+
+    const searchOnlyUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(destination)}`;
+
+    if (!navigator.geolocation) {
+        openMapsPermissionModal(mapsTrigger, searchOnlyUrl, { isDenied: false, isRetry });
+        return;
+    }
+
+    if (mapsTrigger.dataset.mapsLoading === '1') {
+        return;
+    }
+
+    mapsTrigger.dataset.mapsLoading = '1';
+
+    const labelEl = mapsTrigger.querySelector('[data-maps-label]') || mapsTrigger;
+    const originalLabel = labelEl.textContent;
+    labelEl.textContent = 'Mencari lokasi...';
+
+    const openInNewTab = (targetUrl) => {
+        const opened = window.open(targetUrl, '_blank');
+        if (opened) {
+            opened.opener = null;
+        } else {
+            openMapsPermissionModal(mapsTrigger, targetUrl, { isPopupBlocked: true });
+        }
+    };
+
+    const directionsFallbackUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}&travelmode=driving`;
+
+    navigator.geolocation.getCurrentPosition(
+        (position) => {
+            delete mapsTrigger.dataset.mapsLoading;
+            labelEl.textContent = originalLabel;
+
+            const origin = `${position.coords.latitude},${position.coords.longitude}`;
+            const dirUrl = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(destination)}&travelmode=driving`;
+            openInNewTab(dirUrl);
+        },
+        (error) => {
+            delete mapsTrigger.dataset.mapsLoading;
+            labelEl.textContent = originalLabel;
+
+            const isDenied = Boolean(error && error.code === error.PERMISSION_DENIED);
+            if (isDenied) {
+                openMapsPermissionModal(mapsTrigger, searchOnlyUrl, { isDenied: true, isRetry });
+                return;
+            }
+
+            // Jika izin sudah diberikan tetapi perangkat timeout / gagal mengambil koordinat,
+            // langsung arahkan ke rute Google Maps agar Google Maps yang mendeteksi lokasi pengguna.
+            openInNewTab(directionsFallbackUrl);
+        },
+        {
+            enableHighAccuracy: false,
+            timeout: 4000,
+            maximumAge: 300000,
+        },
+    );
+};
+
+document.addEventListener('click', (event) => {
+    const mapsTrigger = event.target.closest('[data-maps-navigate]');
+    if (mapsTrigger) {
+        event.preventDefault();
+        requestLocationAndOpenMaps(mapsTrigger, false);
+        return;
+    }
+
+    if (event.target.closest('[data-maps-modal-close]')) {
+        closeMapsPermissionModal();
+    }
+});
+
+mapsPermissionRetry?.addEventListener('click', () => {
+    const trigger = activeMapsTrigger;
+    closeMapsPermissionModal();
+    if (trigger) {
+        requestLocationAndOpenMaps(trigger, true);
+    }
+});
+
+mapsPermissionContinue?.addEventListener('click', () => {
+    closeMapsPermissionModal();
+});
+
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && mapsPermissionModal && !mapsPermissionModal.classList.contains('hidden')) {
+        closeMapsPermissionModal();
+    }
+});

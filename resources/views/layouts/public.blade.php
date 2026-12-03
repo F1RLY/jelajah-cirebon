@@ -82,10 +82,11 @@
                                     <span class="block text-[10px] font-bold uppercase tracking-wider text-[#a34b34]">Alamat</span>
                                     <span id="detail-modal-extra-address" class="mt-0.5 block text-xs leading-relaxed text-[#43635b]"></span>
                                 </div>
-                                <a id="detail-modal-maps-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden w-full items-center justify-center gap-2 rounded-xl bg-[#173d36] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-[#fffaf2] transition hover:bg-[#d76642]">
+                                <a id="detail-modal-maps-link" href="#" target="_blank" rel="noopener noreferrer" data-maps-navigate class="hidden w-full items-center justify-center gap-2 rounded-xl bg-[#173d36] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-[#fffaf2] transition hover:bg-[#d76642]">
                                     <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-                                    <span>Buka di Google Maps</span>
+                                    <span data-maps-label>Arahkan ke Google Maps</span>
                                 </a>
+                                <p id="detail-modal-maps-notice" data-maps-notice class="hidden rounded-xl border border-[#d76642]/30 bg-[#d76642]/10 px-3 py-2 text-[11px] leading-relaxed text-[#a34b34]"></p>
                             </div>
                         </div>
 
@@ -127,6 +128,36 @@
                     <button type="button" data-modal-close class="ml-auto cursor-pointer rounded-full bg-[#173d36] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-[#fffaf2] transition hover:bg-[#d76642]">
                         Tutup
                     </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Popup Konfirmasi Izin Lokasi Google Maps -->
+        <div id="maps-permission-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="maps-permission-title">
+            <div data-maps-modal-close class="fixed inset-0 bg-[#0e2521]/75 backdrop-blur-sm"></div>
+            <div class="relative z-10 w-full max-w-md overflow-hidden rounded-3xl border border-[#173d36]/15 bg-[#fffaf2] p-6 shadow-2xl sm:p-7">
+                <button type="button" data-maps-modal-close aria-label="Tutup peringatan" class="absolute right-4 top-4 inline-flex size-8 cursor-pointer items-center justify-center rounded-full border border-[#173d36]/15 bg-[#f5efe5] text-[#173d36] transition hover:bg-[#d76642] hover:text-white">
+                    <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+                <div class="inline-flex size-12 items-center justify-center rounded-2xl bg-[#d76642]/15 text-[#d76642]">
+                    <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <h3 id="maps-permission-title" class="mt-4 font-serif text-2xl font-bold text-[#173d36]">
+                    Izin Lokasi Tidak Diaktifkan
+                </h3>
+                <p id="maps-permission-message" class="mt-2.5 text-sm leading-relaxed text-[#4b665f]">
+                    Kami tidak dapat mengarahkan rute otomatis dari lokasi Anda saat ini. Jika Anda melanjutkan, Google Maps hanya akan menampilkan titik lokasi tujuan.
+                </p>
+                <p id="maps-permission-hint" class="mt-3 hidden rounded-xl border border-[#d76642]/30 bg-[#d76642]/10 px-3.5 py-2.5 text-xs leading-relaxed text-[#a34b34]">
+                    Browser masih memblokir akses lokasi. Untuk mengizinkannya kembali, klik ikon gembok/pengaturan di sebelah kiri alamat URL lalu aktifkan izin <strong>Lokasi</strong>, kemudian klik <strong>Batal</strong> untuk mencoba lagi.
+                </p>
+                <div class="mt-6 flex flex-wrap items-center justify-end gap-3">
+                    <button type="button" id="maps-permission-retry" class="cursor-pointer rounded-full border border-[#173d36]/20 bg-[#f5efe5] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#173d36] transition hover:border-[#173d36]/40 hover:bg-[#ebe1d1]">
+                        Batal &amp; Minta Izin Lagi
+                    </button>
+                    <a id="maps-permission-continue" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-[#173d36] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#fffaf2] transition hover:bg-[#d76642]">
+                        Lanjutkan ke Maps
+                    </a>
                 </div>
             </div>
         </div>

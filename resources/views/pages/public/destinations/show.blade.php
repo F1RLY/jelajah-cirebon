@@ -53,9 +53,22 @@
                 </div>
 
                 @if ($destination->facilities)
+                    @php
+                        $rawFacilities = preg_replace('/\s*,?\s+dan\s+/iu', ', ', trim((string) $destination->facilities));
+                        $facilityItems = array_values(array_filter(array_map(
+                            static fn (string $item): string => trim($item, " \t\n\r\0\x0B."),
+                            preg_split('/[\r\n,;]+/', $rawFacilities) ?: [],
+                        )));
+                    @endphp
                     <div class="mt-8 rounded-2xl border border-[#173d36]/10 bg-[#fffaf2] p-6">
                         <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#a34b34]">Fasilitas</p>
-                        <p class="mt-2 text-sm leading-6 text-[#4b665f]">{{ $destination->facilities }}</p>
+                        <ul class="mt-3 divide-y divide-[#173d36]/10">
+                            @foreach ($facilityItems as $facility)
+                                <li class="py-2.5 text-sm leading-6 text-[#4b665f] first:pt-1 last:pb-1">
+                                    {{ ucfirst($facility) }}
+                                </li>
+                            @endforeach
+                        </ul>
                     </div>
                 @endif
             </div>
@@ -82,18 +95,25 @@
                         </div>
                     @endif
 
-                    @if ($destination->latitude && $destination->longitude)
-                        <div class="mt-5">
-                            <a
-                                href="https://www.google.com/maps/search/?api=1&query={{ $destination->latitude }},{{ $destination->longitude }}"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="inline-flex items-center gap-2 rounded-full bg-[#173d36] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#fffaf2] transition hover:bg-[#d76642]"
-                            >
-                                Buka di Google Maps
-                            </a>
-                        </div>
-                    @endif
+                    @php
+                        $mapsTarget = ($destination->latitude && $destination->longitude)
+                            ? $destination->latitude . ',' . $destination->longitude
+                            : ($destination->address ?: $destination->title . ', Cirebon');
+                        $mapsUrl = 'https://www.google.com/maps/dir/?api=1&destination=' . rawurlencode($mapsTarget) . '&travelmode=driving';
+                    @endphp
+                    <div class="mt-5">
+                        <a
+                            href="{{ $mapsUrl }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            data-maps-navigate
+                            data-maps-destination="{{ $mapsTarget }}"
+                            class="inline-flex items-center gap-2 rounded-full bg-[#173d36] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#fffaf2] transition hover:bg-[#d76642]"
+                        >
+                            <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                            <span data-maps-label>Arahkan ke Google Maps</span>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
