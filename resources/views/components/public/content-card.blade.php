@@ -6,7 +6,6 @@
     'href' => '#',
     'meta' => null,
     'fallbackImage' => 'https://images.unsplash.com/photo-1596402184320-417e7178b2cd?auto=format&fit=crop&w=900&q=85',
-    'detail' => null,
     'actionLabel' => 'Pelajari Selengkapnya',
 ])
 
@@ -16,26 +15,12 @@
         str_starts_with($image, 'http://') || str_starts_with($image, 'https://') || str_starts_with($image, '/') => $image,
         default => asset('storage/' . $image),
     };
-    $useButton = is_array($detail) && $href === '#';
 @endphp
 
-@if ($useButton)
-<button
-    type="button"
-    data-detail-trigger
-    data-detail="{{ json_encode($detail) }}"
-    class="group flex w-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#173d36]/10 bg-[#fffaf2] text-left shadow-sm transition duration-300 hover:-translate-y-1.5 hover:border-[#d76642]/40 hover:shadow-xl hover:shadow-[#173d36]/10"
->
-@else
 <a
     href="{{ $href }}"
-    @if (is_array($detail))
-        data-detail-trigger
-        data-detail="{{ json_encode($detail) }}"
-    @endif
     class="group flex flex-col overflow-hidden rounded-2xl border border-[#173d36]/10 bg-[#fffaf2] shadow-sm transition duration-300 hover:-translate-y-1.5 hover:border-[#d76642]/40 hover:shadow-xl hover:shadow-[#173d36]/10"
 >
-@endif
     <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#c9a978]">
         <img src="{{ $resolvedImage }}" alt="{{ $title }}" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy">
         <div class="absolute inset-0 bg-gradient-to-t from-[#173d36]/50 via-transparent to-transparent"></div>
@@ -74,8 +59,4 @@
             </span>
         </div>
     </div>
-@if ($useButton)
-</button>
-@else
 </a>
-@endif

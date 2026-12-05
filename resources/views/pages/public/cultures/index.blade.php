@@ -59,34 +59,8 @@
 
             <!-- Card Grid -->
             @if ($cultures->isNotEmpty())
-                @php
-                    $resolveCultureImage = static fn (?string $image, string $fallback): string => match (true) {
-                        blank($image) => $fallback,
-                        str_starts_with($image, 'http://') || str_starts_with($image, 'https://') || str_starts_with($image, '/') => $image,
-                        default => asset('storage/' . $image),
-                    };
-                @endphp
                 <div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
                     @foreach ($cultures as $culture)
-                        @php
-                            $cultureImage = $resolveCultureImage($culture->image, 'https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=1200&q=85');
-                            $culturePayload = [
-                                'type' => 'culture',
-                                'badge' => $culture->category?->name ?? 'Budaya',
-                                'eyebrow' => 'Warisan Budaya Cirebon',
-                                'title' => $culture->title,
-                                'metaDateLabel' => 'Kategori',
-                                'metaDate' => $culture->category?->name ?? 'Budaya Tradisi',
-                                'metaLocationLabel' => 'Karakter',
-                                'metaLocation' => 'Kearifan Lokal',
-                                'metaRegionLabel' => 'Wilayah Asal',
-                                'metaRegion' => $culture->region ?: 'Cirebon',
-                                'excerpt' => $culture->excerpt,
-                                'bodyHeading' => 'Pengertian & Makna Budaya',
-                                'body' => $culture->description,
-                                'image' => $cultureImage,
-                            ];
-                        @endphp
                         <x-public.content-card
                             :title="$culture->title"
                             :category="$culture->category?->name ?? 'Budaya'"
@@ -95,7 +69,6 @@
                             :image="$culture->image"
                             fallback-image="https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=900&q=85"
                             :href="route('public.cultures.show', $culture->slug)"
-                            :detail="$culturePayload"
                             action-label="Pelajari Selengkapnya"
                         />
                     @endforeach
