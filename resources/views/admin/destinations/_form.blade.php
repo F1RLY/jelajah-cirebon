@@ -88,17 +88,90 @@
 
     <div>
         <label for="opening_hours" class="block text-xs font-bold uppercase tracking-wider text-[#173d36]">Jam Operasional</label>
-        <input id="opening_hours" name="opening_hours" type="text" value="{{ old('opening_hours', $destination->opening_hours ?? '') }}" class="mt-2 min-h-11 w-full rounded-xl border border-[#173d36]/15 bg-[#f5efe5] px-4 text-sm outline-none focus:border-[#d76642] focus:bg-white">
+        <input id="opening_hours" name="opening_hours" type="text" placeholder="Contoh: Setiap hari, 09.00 - 17.00 WIB" value="{{ old('opening_hours', $destination->opening_hours ?? '') }}" class="mt-2 min-h-11 w-full rounded-xl border border-[#173d36]/15 bg-[#f5efe5] px-4 text-sm outline-none focus:border-[#d76642] focus:bg-white">
+        <p class="mt-1 text-[11px] text-[#5a7870]">Isi hari dan jam buka lokasi, misal: <span class="font-medium">Senin - Minggu, 08.00 - 17.00 WIB</span> atau <span class="font-medium">Buka 24 Jam</span>.</p>
     </div>
 
     <div>
         <label for="ticket_info" class="block text-xs font-bold uppercase tracking-wider text-[#173d36]">Informasi Tiket</label>
-        <input id="ticket_info" name="ticket_info" type="text" value="{{ old('ticket_info', $destination->ticket_info ?? '') }}" class="mt-2 min-h-11 w-full rounded-xl border border-[#173d36]/15 bg-[#f5efe5] px-4 text-sm outline-none focus:border-[#d76642] focus:bg-white">
+        <input id="ticket_info" name="ticket_info" type="text" placeholder="Contoh: Rp 15.000 / orang (Gratis untuk anak-anak)" value="{{ old('ticket_info', $destination->ticket_info ?? '') }}" class="mt-2 min-h-11 w-full rounded-xl border border-[#173d36]/15 bg-[#f5efe5] px-4 text-sm outline-none focus:border-[#d76642] focus:bg-white">
+        <p class="mt-1 text-[11px] text-[#5a7870]">Tuliskan tarif masuk atau keterangan gratis, misal: <span class="font-medium">Gratis</span> atau <span class="font-medium">Rp 10.000 - Rp 20.000</span>.</p>
     </div>
 
     <div class="sm:col-span-2">
-        <label for="facilities" class="block text-xs font-bold uppercase tracking-wider text-[#173d36]">Fasilitas</label>
-        <input id="facilities" name="facilities" type="text" value="{{ old('facilities', $destination->facilities ?? '') }}" class="mt-2 min-h-11 w-full rounded-xl border border-[#173d36]/15 bg-[#f5efe5] px-4 text-sm outline-none focus:border-[#d76642] focus:bg-white">
+        <label for="facilities-input" class="block text-xs font-bold uppercase tracking-wider text-[#173d36]">Fasilitas</label>
+        <input id="facilities" name="facilities" type="hidden" value="{{ old('facilities', $destination->facilities ?? '') }}">
+        <div class="mt-2 rounded-xl border border-[#173d36]/15 bg-[#f5efe5] p-3">
+            <div id="facilities-list" class="flex flex-wrap gap-2"></div>
+            <div class="mt-2.5 flex gap-2">
+                <input
+                    id="facilities-input"
+                    type="text"
+                    placeholder="Contoh: Area Parkir"
+                    class="min-h-10 flex-1 rounded-lg border border-[#173d36]/15 bg-white px-3 text-sm outline-none focus:border-[#d76642]"
+                >
+                <button
+                    type="button"
+                    id="facilities-add-btn"
+                    class="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-[#173d36] px-3.5 text-xs font-bold text-[#fffaf2] transition hover:bg-[#d76642]"
+                >
+                    <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    <span>Tambah</span>
+                </button>
+            </div>
+        </div>
+        <p class="mt-1 text-[11px] text-[#5a7870]">Ketik nama fasilitas lalu klik <span class="font-medium">+ Tambah</span> atau tekan <span class="font-medium">Enter</span>.</p>
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                const hiddenInput = document.getElementById('facilities');
+                const listEl = document.getElementById('facilities-list');
+                const textInput = document.getElementById('facilities-input');
+                const addBtn = document.getElementById('facilities-add-btn');
+                if (!hiddenInput || !listEl || !textInput || !addBtn) return;
+
+                let items = (hiddenInput.value || '')
+                    .split(',')
+                    .map((s) => s.trim())
+                    .filter(Boolean);
+
+                const render = () => {
+                    hiddenInput.value = items.join(', ');
+                    listEl.innerHTML = '';
+                    items.forEach((item, index) => {
+                        const chip = document.createElement('span');
+                        chip.className = 'inline-flex items-center gap-1.5 rounded-full border border-[#173d36]/15 bg-white px-3 py-1 text-xs font-semibold text-[#173d36] shadow-xs';
+                        chip.innerHTML = `<svg class="size-3.5 text-[#d76642]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span></span><button type="button" aria-label="Hapus fasilitas" class="ml-0.5 text-[#5a7870] hover:text-[#d76642]">&times;</button>`;
+                        chip.querySelector('span').textContent = item;
+                        chip.querySelector('button').addEventListener('click', () => {
+                            items.splice(index, 1);
+                            render();
+                        });
+                        listEl.appendChild(chip);
+                    });
+                };
+
+                const addItem = () => {
+                    const val = textInput.value.trim();
+                    if (!val) return;
+                    if (!items.includes(val)) {
+                        items.push(val);
+                        render();
+                    }
+                    textInput.value = '';
+                    textInput.focus();
+                };
+
+                addBtn.addEventListener('click', addItem);
+                textInput.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        addItem();
+                    }
+                });
+
+                render();
+            });
+        </script>
     </div>
 
     <div>

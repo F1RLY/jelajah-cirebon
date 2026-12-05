@@ -137,6 +137,8 @@
                         setFieldIfEmptyOrReplace('address', result.data?.address);
                         setFieldIfEmptyOrReplace('region', result.data?.region);
                         setFieldIfEmptyOrReplace('opening_hours', result.data?.opening_hours);
+                        setFieldIfEmptyOrReplace('excerpt', result.data?.excerpt);
+                        setFieldIfEmptyOrReplace('description', result.data?.description);
 
                         if (result.data?.image && fetchedImageInput) {
                             fetchedImageInput.value = result.data.image;

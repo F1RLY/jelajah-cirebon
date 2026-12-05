@@ -30,7 +30,9 @@ class MapsLookupService
      */
     public function lookup(string $input, string $imageDirectory = 'destinations'): array
     {
-        $parsed = $this->parseInput($input);
+        $trimmed = trim($input);
+        $resolvedUrl = $this->isUrl($trimmed) ? $this->resolveShortMapsUrl($trimmed) : null;
+        $parsed = $this->parseInput($resolvedUrl ?? $trimmed);
         $googleKey = trim((string) config('services.google_places.key', ''));
 
         if ($googleKey !== '') {
@@ -43,10 +45,38 @@ class MapsLookupService
             );
         }
 
+        $foursquareKey = trim((string) config('services.foursquare.key', ''));
+
+        if ($foursquareKey !== '') {
+            return $this->lookupViaFoursquare(
+                $parsed['latitude'],
+                $parsed['longitude'],
+                $parsed['place_query'],
+                $foursquareKey,
+                $imageDirectory,
+                $resolvedUrl,
+            );
+        }
+
+        $geoapifyKey = trim((string) config('services.geoapify.key', ''));
+
+        if ($geoapifyKey !== '') {
+            return $this->lookupViaGeoapify(
+                $parsed['latitude'],
+                $parsed['longitude'],
+                $parsed['place_query'],
+                $geoapifyKey,
+                $imageDirectory,
+                $resolvedUrl,
+            );
+        }
+
         return $this->lookupViaNominatim(
             $parsed['latitude'],
             $parsed['longitude'],
             $parsed['place_query'],
+            $imageDirectory,
+            $resolvedUrl,
         );
     }
 
@@ -209,6 +239,207 @@ class MapsLookupService
      *     latitude: float,
      *     longitude: float,
      *     source: string,
+     *     data: array{
+     *         title: ?string,
+     *         address: ?string,
+     *         region: ?string,
+     *         opening_hours: ?string,
+     *         image: ?string,
+     *     },
+     *     missing_fields: array<int, string>,
+     * }
+     */
+    private function lookupViaGeoapify(?float $latitude, ?float $longitude, ?string $placeQuery, string $apiKey, string $imageDirectory = 'destinations', ?string $resolvedUrl = null): array
+    {
+        if ($placeQuery !== null && $placeQuery !== '') {
+            $response = Http::timeout(8)->get('https://api.geoapify.com/v1/geocode/search', [
+                'text' => $placeQuery,
+                'lang' => 'id',
+                'filter' => 'countrycode:id',
+                'limit' => 1,
+                'apiKey' => $apiKey,
+            ]);
+        } else {
+            $response = Http::timeout(8)->get('https://api.geoapify.com/v1/geocode/reverse', [
+                'lat' => $latitude,
+                'lon' => $longitude,
+                'lang' => 'id',
+                'limit' => 1,
+                'apiKey' => $apiKey,
+            ]);
+        }
+
+        if (! $response->successful()) {
+            return $this->lookupViaNominatim($latitude, $longitude, $placeQuery, $imageDirectory, $resolvedUrl);
+        }
+
+        $feature = $response->json('features.0');
+        $props = is_array($feature['properties'] ?? null) ? $feature['properties'] : null;
+
+        if ($props === null) {
+            return $this->lookupViaNominatim($latitude, $longitude, $placeQuery, $imageDirectory, $resolvedUrl);
+        }
+
+        $resolvedLat = $latitude ?? round((float) ($props['lat'] ?? 0), 7);
+        $resolvedLng = $longitude ?? round((float) ($props['lon'] ?? 0), 7);
+
+        $title = $this->firstNonEmpty([
+            $placeQuery,
+            $props['name'] ?? null,
+            $props['address_line1'] ?? null,
+        ]);
+
+        $address = $this->firstNonEmpty([
+            $props['formatted'] ?? null,
+            $props['address_line2'] ?? null,
+        ]);
+
+        $region = $this->detectCirebonRegionFromGoogle([], $address)
+            ?? $this->detectCirebonRegionFromNominatim([
+                'city' => $props['city'] ?? null,
+                'county' => $props['county'] ?? null,
+                'state_district' => $props['state_district'] ?? null,
+            ], $address);
+
+        $openingHours = $this->firstNonEmpty([$props['opening_hours'] ?? null]);
+        $wikiData = $this->fetchWikipediaData($title);
+        $imagePath = $this->resolveFreeImage([], $title, $imageDirectory, $resolvedUrl);
+
+        $data = [
+            'title' => $title,
+            'address' => $address,
+            'region' => $region,
+            'opening_hours' => $openingHours,
+            'excerpt' => $wikiData['excerpt'],
+            'description' => $wikiData['description'],
+            'image' => $imagePath,
+        ];
+
+        return [
+            'latitude' => $resolvedLat,
+            'longitude' => $resolvedLng,
+            'source' => 'geoapify',
+            'data' => $data,
+            'missing_fields' => $this->collectMissingFields($data),
+        ];
+    }
+
+    /**
+     * @return array{
+     *     latitude: float,
+     *     longitude: float,
+     *     source: string,
+     *     data: array{
+     *         title: ?string,
+     *         address: ?string,
+     *         region: ?string,
+     *         opening_hours: ?string,
+     *         image: ?string,
+     *     },
+     *     missing_fields: array<int, string>,
+     * }
+     */
+    private function lookupViaFoursquare(?float $latitude, ?float $longitude, ?string $placeQuery, string $apiKey, string $imageDirectory = 'destinations', ?string $resolvedUrl = null): array
+    {
+        $params = [
+            'limit' => 1,
+            'fields' => 'fsq_id,name,location,geocodes,hours,photos',
+        ];
+
+        if ($latitude !== null && $longitude !== null) {
+            $params['ll'] = "{$latitude},{$longitude}";
+            if ($placeQuery !== null && $placeQuery !== '') {
+                $params['query'] = $placeQuery;
+            }
+        } else {
+            $params['query'] = (string) $placeQuery;
+            $params['near'] = 'Cirebon, Indonesia';
+        }
+
+        $response = Http::timeout(8)
+            ->withHeaders([
+                'Authorization' => $apiKey,
+                'Accept' => 'application/json',
+            ])
+            ->get('https://api.foursquare.com/v3/places/search', $params);
+
+        $place = $response->successful() ? $response->json('results.0') : null;
+
+        if (! is_array($place)) {
+            $geoapifyKey = trim((string) config('services.geoapify.key', ''));
+
+            return $geoapifyKey !== ''
+                ? $this->lookupViaGeoapify($latitude, $longitude, $placeQuery, $geoapifyKey, $imageDirectory, $resolvedUrl)
+                : $this->lookupViaNominatim($latitude, $longitude, $placeQuery, $imageDirectory, $resolvedUrl);
+        }
+
+        $resolvedLat = $latitude ?? round((float) ($place['geocodes']['main']['latitude'] ?? 0), 7);
+        $resolvedLng = $longitude ?? round((float) ($place['geocodes']['main']['longitude'] ?? 0), 7);
+
+        $title = $this->firstNonEmpty([
+            $place['name'] ?? null,
+            $placeQuery,
+        ]);
+
+        $address = $this->firstNonEmpty([
+            $place['location']['formatted_address'] ?? null,
+            $place['location']['address'] ?? null,
+        ]);
+
+        $region = $this->detectCirebonRegionFromGoogle([], $address)
+            ?? $this->detectCirebonRegionFromNominatim([
+                'city' => $place['location']['locality'] ?? null,
+                'county' => $place['location']['region'] ?? null,
+            ], $address);
+
+        $openingHours = $this->firstNonEmpty([
+            $place['hours']['display'] ?? null,
+        ]);
+
+        $imagePath = null;
+        $photo = $place['photos'][0] ?? null;
+        if (is_array($photo) && isset($photo['prefix'], $photo['suffix'])) {
+            $photoUrl = $photo['prefix'].'original'.$photo['suffix'];
+            try {
+                $photoResponse = Http::timeout(8)->get($photoUrl);
+                if ($photoResponse->successful() && $photoResponse->body() !== '') {
+                    $imagePath = $this->imageService->storeBytesAsWebp($photoResponse->body(), $imageDirectory);
+                }
+            } catch (\Throwable) {
+                $imagePath = null;
+            }
+        }
+
+        if ($imagePath === null) {
+            $imagePath = $this->resolveFreeImage([], $title, $imageDirectory, $resolvedUrl);
+        }
+
+        $wikiData = $this->fetchWikipediaData($title);
+
+        $data = [
+            'title' => $title,
+            'address' => $address,
+            'region' => $region,
+            'opening_hours' => $openingHours,
+            'excerpt' => $wikiData['excerpt'],
+            'description' => $wikiData['description'],
+            'image' => $imagePath,
+        ];
+
+        return [
+            'latitude' => $resolvedLat,
+            'longitude' => $resolvedLng,
+            'source' => 'foursquare',
+            'data' => $data,
+            'missing_fields' => $this->collectMissingFields($data),
+        ];
+    }
+
+    /**
+     * @return array{
+     *     latitude: float,
+     *     longitude: float,
+     *     source: string,
      *     data: array{title: ?string, address: ?string, region: ?string, opening_hours: ?string, image: ?string},
      *     missing_fields: array<int, string>,
      * }
@@ -275,11 +506,15 @@ class MapsLookupService
             }
         }
 
+        $wikiData = $this->fetchWikipediaData($title);
+
         $data = [
             'title' => $title,
             'address' => $address,
             'region' => $region,
             'opening_hours' => $openingHours,
+            'excerpt' => $wikiData['excerpt'],
+            'description' => $wikiData['description'],
             'image' => $imagePath,
         ];
 
@@ -430,7 +665,7 @@ class MapsLookupService
      *     missing_fields: array<int, string>,
      * }
      */
-    private function lookupViaNominatim(?float $latitude, ?float $longitude, ?string $placeQuery): array
+    private function lookupViaNominatim(?float $latitude, ?float $longitude, ?string $placeQuery, string $imageDirectory = 'destinations', ?string $resolvedUrl = null): array
     {
         $headers = [
             'User-Agent' => 'JelajahCirebon/1.0 (https://github.com/jelajah-cirebon)',
@@ -445,6 +680,7 @@ class MapsLookupService
                     'lat' => $latitude,
                     'lon' => $longitude,
                     'addressdetails' => 1,
+                    'extratags' => 1,
                     'zoom' => 18,
                 ]);
 
@@ -460,6 +696,7 @@ class MapsLookupService
                     'format' => 'jsonv2',
                     'q' => (string) $placeQuery,
                     'addressdetails' => 1,
+                    'extratags' => 1,
                     'limit' => 1,
                     'countrycodes' => 'id',
                 ]);
@@ -478,6 +715,7 @@ class MapsLookupService
         }
 
         $addressParts = is_array($payload['address'] ?? null) ? $payload['address'] : [];
+        $extratags = is_array($payload['extratags'] ?? null) ? $payload['extratags'] : [];
 
         $title = $this->firstNonEmpty([
             $placeQuery,
@@ -492,13 +730,18 @@ class MapsLookupService
         $address = $this->firstNonEmpty([$payload['display_name'] ?? null]);
         $region = $this->detectCirebonRegionFromGoogle([], $address)
             ?? $this->detectCirebonRegionFromNominatim($addressParts, $address);
+        $openingHours = $this->firstNonEmpty([$extratags['opening_hours'] ?? null]);
+        $wikiData = $this->fetchWikipediaData($title);
+        $imagePath = $this->resolveFreeImage($extratags, $title, $imageDirectory, $resolvedUrl);
 
         $data = [
             'title' => $title,
             'address' => $address,
             'region' => $region,
-            'opening_hours' => null,
-            'image' => null,
+            'opening_hours' => $openingHours,
+            'excerpt' => $wikiData['excerpt'],
+            'description' => $wikiData['description'],
+            'image' => $imagePath,
         ];
 
         return [
@@ -532,5 +775,235 @@ class MapsLookupService
         }
 
         return null;
+    }
+
+    /**
+     * Resolve a free image from OSM extratags or Wikipedia/Wikimedia without requiring paid API keys.
+     *
+     * @param  array<string, mixed>  $extratags
+     */
+    private function resolveFreeImage(array $extratags, ?string $title, string $imageDirectory, ?string $resolvedUrl = null): ?string
+    {
+        $headers = [
+            'User-Agent' => 'JelajahCirebon/1.0 (https://github.com/jelajah-cirebon)',
+        ];
+
+        $candidateUrl = null;
+
+        // 1. Try OpenGraph image from the pasted Google Maps URL (real place photo, free).
+        if ($resolvedUrl !== null) {
+            $candidateUrl = $this->fetchGoogleMapsOgImage($resolvedUrl);
+        }
+
+        // 2. Try direct image tag from OSM extratags.
+        if ($candidateUrl === null) {
+            $directImage = $extratags['image'] ?? null;
+            if (is_string($directImage) && (str_starts_with($directImage, 'http://') || str_starts_with($directImage, 'https://'))) {
+                $candidateUrl = $directImage;
+            }
+        }
+
+        // 3. Try explicit Wikipedia tag from OSM extratags.
+        if ($candidateUrl === null && is_string($extratags['wikipedia'] ?? null)) {
+            $wikiTag = trim($extratags['wikipedia']);
+            $lang = 'id';
+            $pageTitle = $wikiTag;
+            if (str_contains($wikiTag, ':')) {
+                [$lang, $pageTitle] = explode(':', $wikiTag, 2);
+            }
+            $candidateUrl = $this->fetchWikipediaSummaryImage(trim($lang), trim($pageTitle), $headers);
+        }
+
+        // 4. Strict Wikipedia search fallback: only accept if the article title genuinely matches the place name.
+        if ($candidateUrl === null && $title !== null && $title !== '') {
+            $cleanQuery = trim((string) preg_replace('/\b(kota|kabupaten)\s+cirebon\b/i', '', $title));
+            $searchQuery = $cleanQuery !== '' ? $cleanQuery : $title;
+
+            $searchResponse = Http::timeout(6)
+                ->withHeaders($headers)
+                ->get('https://id.wikipedia.org/w/api.php', [
+                    'action' => 'query',
+                    'list' => 'search',
+                    'srsearch' => $searchQuery,
+                    'format' => 'json',
+                    'srlimit' => 1,
+                ]);
+
+            if ($searchResponse->successful()) {
+                $foundTitle = $searchResponse->json('query.search.0.title');
+                if (is_string($foundTitle) && $foundTitle !== '' && $this->isRelevantWikipediaTitle($searchQuery, $foundTitle)) {
+                    $candidateUrl = $this->fetchWikipediaSummaryImage('id', $foundTitle, $headers);
+                }
+            }
+        }
+
+        if ($candidateUrl === null) {
+            return null;
+        }
+
+        $imageResponse = Http::timeout(8)->withHeaders($headers)->get($candidateUrl);
+        if (! $imageResponse->successful() || $imageResponse->body() === '') {
+            return null;
+        }
+
+        try {
+            return $this->imageService->storeBytesAsWebp($imageResponse->body(), $imageDirectory);
+        } catch (\Throwable) {
+            return null;
+        }
+    }
+
+    /**
+     * Fetch excerpt and description from Indonesian Wikipedia when the article title matches.
+     *
+     * @return array{excerpt: ?string, description: ?string}
+     */
+    private function fetchWikipediaData(?string $title): array
+    {
+        if ($title === null || trim($title) === '') {
+            return ['excerpt' => null, 'description' => null];
+        }
+
+        $headers = [
+            'User-Agent' => 'JelajahCirebon/1.0 (https://github.com/jelajah-cirebon)',
+        ];
+
+        $cleanQuery = trim((string) preg_replace('/\b(kota|kabupaten)\s+cirebon\b/i', '', $title));
+        $searchQuery = $cleanQuery !== '' ? $cleanQuery : $title;
+
+        try {
+            $searchResponse = Http::timeout(6)
+                ->withHeaders($headers)
+                ->get('https://id.wikipedia.org/w/api.php', [
+                    'action' => 'query',
+                    'list' => 'search',
+                    'srsearch' => $searchQuery,
+                    'format' => 'json',
+                    'srlimit' => 1,
+                ]);
+
+            if (! $searchResponse->successful()) {
+                return ['excerpt' => null, 'description' => null];
+            }
+
+            $foundTitle = $searchResponse->json('query.search.0.title');
+            if (! is_string($foundTitle) || $foundTitle === '' || ! $this->isRelevantWikipediaTitle($searchQuery, $foundTitle)) {
+                return ['excerpt' => null, 'description' => null];
+            }
+
+            $encodedTitle = rawurlencode(str_replace(' ', '_', $foundTitle));
+            $summaryResponse = Http::timeout(6)
+                ->withHeaders($headers)
+                ->get("https://id.wikipedia.org/api/rest_v1/page/summary/{$encodedTitle}");
+
+            if (! $summaryResponse->successful()) {
+                return ['excerpt' => null, 'description' => null];
+            }
+
+            $extract = $this->firstNonEmpty([$summaryResponse->json('extract')]);
+            if ($extract === null) {
+                return ['excerpt' => null, 'description' => null];
+            }
+
+            return [
+                'excerpt' => str($extract)->limit(220)->toString(),
+                'description' => $extract,
+            ];
+        } catch (\Throwable) {
+            return ['excerpt' => null, 'description' => null];
+        }
+    }
+
+    private function fetchGoogleMapsOgImage(string $url): ?string
+    {
+        try {
+            $response = Http::timeout(8)
+                ->withHeaders([
+                    'User-Agent' => 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)',
+                    'Accept-Language' => 'id-ID,id;q=0.9,en;q=0.8',
+                ])
+                ->get($url);
+
+            if (! $response->successful()) {
+                return null;
+            }
+
+            $html = $response->body();
+            if (preg_match('/<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']/i', $html, $matches)
+                || preg_match('/<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']/i', $html, $matches)) {
+                $ogImage = html_entity_decode(trim($matches[1]), ENT_QUOTES | ENT_HTML5);
+
+                if ($ogImage === '' || ! str_starts_with($ogImage, 'http')) {
+                    return null;
+                }
+
+                // Skip generic Google Maps static tiles / streetview / icons.
+                $blockedHosts = ['maps.gstatic.com', 'maps.googleapis.com/maps/api/staticmap', 'streetviewpixels'];
+                foreach ($blockedHosts as $blocked) {
+                    if (str_contains($ogImage, $blocked)) {
+                        return null;
+                    }
+                }
+
+                return $ogImage;
+            }
+        } catch (\Throwable) {
+            return null;
+        }
+
+        return null;
+    }
+
+    private function isRelevantWikipediaTitle(string $query, string $wikiTitle): bool
+    {
+        $normalize = static fn (string $text): string => strtolower(trim((string) preg_replace('/[^a-z0-9\s]/i', ' ', $text)));
+        $normQuery = $normalize($query);
+        $normTitle = $normalize($wikiTitle);
+
+        if ($normQuery === '' || $normTitle === '') {
+            return false;
+        }
+
+        if (str_contains($normTitle, $normQuery) || str_contains($normQuery, $normTitle)) {
+            return true;
+        }
+
+        $queryWords = array_values(array_filter(explode(' ', $normQuery), static fn (string $w): bool => strlen($w) >= 3));
+        if ($queryWords === []) {
+            return false;
+        }
+
+        $matched = 0;
+        foreach ($queryWords as $word) {
+            if (str_contains($normTitle, $word)) {
+                $matched++;
+            }
+        }
+
+        return ($matched / count($queryWords)) >= 0.6;
+    }
+
+    /**
+     * @param  array<string, string>  $headers
+     */
+    private function fetchWikipediaSummaryImage(string $lang, string $pageTitle, array $headers): ?string
+    {
+        if ($lang === '' || $pageTitle === '') {
+            return null;
+        }
+
+        $encodedTitle = rawurlencode(str_replace(' ', '_', $pageTitle));
+        $response = Http::timeout(6)
+            ->withHeaders($headers)
+            ->get("https://{$lang}.wikipedia.org/api/rest_v1/page/summary/{$encodedTitle}");
+
+        if (! $response->successful()) {
+            return null;
+        }
+
+        return $this->firstNonEmpty([
+            $response->json('originalimage.source'),
+            $response->json('thumbnail.source'),
+        ]);
     }
 }
