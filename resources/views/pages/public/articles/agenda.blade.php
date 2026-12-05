@@ -16,7 +16,7 @@
         eyebrow="Agenda & Berita Cirebon"
         title="Kalender Perayaan, Upacara Adat & Kabar Budaya."
         description="Temukan jadwal tradisi seperti Panjang Jimat dan Pesta Laut Nadran lengkap dengan pengertiannya, serta baca kabar terbaru seputar pelestarian budaya dan wisata Cirebon."
-        image="https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=1000&q=85"
+        :image="asset('images/hero2.webp')"
         badge="Kalender & Warta Cirebon"
     />
 

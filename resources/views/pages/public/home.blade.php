@@ -73,31 +73,43 @@
             <!-- Hero Visual Composition -->
             <div class="relative">
                 <!-- Outer Frame with Cirebon Heritage Motif Styling -->
-                <div class="relative mx-auto aspect-[4/4.5] w-full max-w-md overflow-hidden rounded-[2.5rem] border-4 border-[#fffaf2] bg-[#c9a978] shadow-2xl shadow-[#173d36]/20 lg:max-w-none">
-                    <img src="https://images.unsplash.com/photo-1596402184320-417e7178b2cd?auto=format&fit=crop&w=1200&q=85" alt="Suasana Keraton dan Wisata Budaya Cirebon" class="h-full w-full object-cover transition duration-700 hover:scale-105" loading="eager">
-                    <div class="absolute inset-0 bg-gradient-to-t from-[#173d36]/80 via-transparent to-black/10"></div>
+                <div
+                    id="hero-slider"
+                    role="region"
+                    aria-roledescription="carousel"
+                    aria-label="Galeri ikon Kota Cirebon"
+                    class="group relative mx-auto aspect-[4/4.5] w-full max-w-md overflow-hidden rounded-[2.5rem] border-4 border-[#fffaf2] bg-[#c9a978] shadow-2xl shadow-[#173d36]/20 lg:max-w-none"
+                >
+                    <div data-hero-track class="flex h-full w-full transition-transform duration-700 ease-out">
+                        <div class="h-full w-full shrink-0">
+                            <img src="{{ asset('images/hero3.webp') }}" alt="Keraton Kasepuhan Cirebon" class="h-full w-full object-cover" loading="eager">
+                        </div>
+                        <div class="h-full w-full shrink-0">
+                            <img src="{{ asset('images/hero2.webp') }}" alt="Kantor Walikota Cirebon" class="h-full w-full object-cover" loading="lazy">
+                        </div>
+                        <div class="h-full w-full shrink-0">
+                            <img src="{{ asset('images/hero1.webp') }}" alt="Gerbang Selamat Datang di Kota Cirebon" class="h-full w-full object-cover" loading="lazy">
+                        </div>
+                    </div>
+
+                    <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#173d36]/80 via-transparent to-black/10"></div>
 
                     <!-- Overlay Inside Image -->
-                    <div class="absolute inset-x-0 bottom-0 p-6 sm:p-8">
-                        <span class="inline-flex items-center gap-1.5 rounded-full bg-[#d76642] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white shadow-sm">
-                            <span class="size-1.5 rounded-full bg-white"></span>
-                            Ikon Budaya
-                        </span>
-                        <h2 class="mt-3 font-serif text-2xl font-bold text-[#fffaf2] sm:text-3xl leading-snug">Keraton Kasepuhan & Kanoman</h2>
-                        <p class="mt-1.5 text-xs text-[#fffaf2]/80 leading-relaxed">Saksi bisu peradaban maritim dan toleransi budaya Nusantara.</p>
+                    <div class="pointer-events-none absolute inset-x-0 bottom-0 p-6 pb-16 sm:p-8 sm:pb-20 lg:pb-16">
+                        <div id="hero-caption" class="transition-opacity duration-300 opacity-100">
+                            <span id="hero-badge" class="inline-flex items-center rounded-full bg-[#d76642] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white shadow-sm">
+                                Wisata Sejarah
+                            </span>
+                            <h2 id="hero-title" class="mt-2.5 font-serif text-2xl font-bold text-[#fffaf2] sm:text-3xl leading-snug">Keraton Kasepuhan</h2>
+                            <p id="hero-desc" class="mt-1 text-xs text-[#fffaf2]/90 leading-relaxed max-w-xs sm:max-w-sm">Saksi bisu peradaban keraton &amp; toleransi budaya Nusantara.</p>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Floating Culture Badge: Tari Topeng & Batik -->
                 <div class="absolute -bottom-6 -left-4 sm:-left-6 flex items-center gap-3.5 rounded-2xl border border-[#173d36]/10 bg-[#fffaf2] p-3.5 shadow-xl shadow-[#173d36]/15 backdrop-blur max-w-[260px]">
-                    <div class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#173d36] to-[#24574d] text-[#e8b78f]">
-                        <!-- Mask / Masker SVG -->
-                        <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M2 12a5 5 0 0 0 5 5 8 8 0 0 1 5 2 8 8 0 0 1 5-2 5 5 0 0 0 5-5V7h-4a8 8 0 0 0-6-3 8 8 0 0 0-6 3H2v5Z"/>
-                            <circle cx="8" cy="11" r="1.5" fill="currentColor"/>
-                            <circle cx="16" cy="11" r="1.5" fill="currentColor"/>
-                            <path d="M9 15c1 .8 2 1 3 1s2-.2 3-1"/>
-                        </svg>
+                    <div class="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-[#173d36] to-[#24574d]">
+                        <img src="{{ asset('images/smalltopen.webp') }}" alt="Ilustrasi Tari Topeng Cirebon" class="size-full object-cover" loading="lazy">
                     </div>
                     <div>
                         <p class="text-[10px] font-bold uppercase tracking-wider text-[#a34b34]">Kesenian Adiluhung</p>
@@ -108,10 +120,8 @@
 
                 <!-- Floating Megamendung Badge -->
                 <div class="absolute -top-4 -right-3 sm:-right-4 hidden sm:flex items-center gap-3 rounded-2xl border border-[#d76642]/20 bg-[#fffaf2] px-4 py-3 shadow-lg shadow-[#173d36]/10 backdrop-blur">
-                    <div class="flex size-10 items-center justify-center rounded-xl bg-[#d76642]/10 text-[#d76642]">
-                        <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
-                        </svg>
+                    <div class="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#d76642]/10">
+                        <img src="{{ asset('images/smallbatik.webp') }}" alt="Motif Batik Mega Mendung" class="size-full object-cover" loading="lazy">
                     </div>
                     <div>
                         <span class="block text-[10px] font-bold uppercase tracking-wider text-[#a34b34]">Batik Khas</span>
@@ -301,12 +311,43 @@
                         str_starts_with($image, 'http://') || str_starts_with($image, 'https://') || str_starts_with($image, '/') => $image,
                         default => asset('storage/' . $image),
                     };
+                    $buildDestinationPayload = static function ($destination, string $imageUrl): array {
+                        $mapsUrl = ($destination->latitude && $destination->longitude)
+                            ? 'https://www.google.com/maps/search/?api=1&query=' . $destination->latitude . ',' . $destination->longitude
+                            : null;
+
+                        return [
+                            'type' => 'destination',
+                            'badge' => $destination->category?->name ?? 'Destinasi Unggulan',
+                            'eyebrow' => 'Destinasi Wisata Cirebon',
+                            'title' => $destination->title,
+                            'metaDateLabel' => 'Jenis Wisata',
+                            'metaDate' => $destination->category?->name ?? 'Destinasi',
+                            'metaLocationLabel' => 'Wilayah',
+                            'metaLocation' => $destination->region ?: 'Cirebon',
+                            'metaRegionLabel' => 'Status Kunjungan',
+                            'metaRegion' => 'Terbuka untuk Pengunjung',
+                            'excerpt' => $destination->excerpt,
+                            'bodyHeading' => 'Tentang Destinasi & Rencana Kunjungan',
+                            'body' => $destination->description,
+                            'openingHours' => $destination->opening_hours,
+                            'ticketInfo' => $destination->ticket_info,
+                            'address' => $destination->address,
+                            'facilities' => $destination->facilities,
+                            'mapsUrl' => $mapsUrl,
+                            'image' => $imageUrl,
+                            'url' => route('public.destinations.index'),
+                            'urlLabel' => 'Lihat Semua Destinasi',
+                        ];
+                    };
                     $primaryDestinationImage = $resolveDestinationImage($primaryDestination->image, 'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1300&q=85');
                 @endphp
                 <div class="mt-12 grid gap-6 md:grid-cols-3">
-                    <a
-                        href="{{ route('public.destinations.show', $primaryDestination->slug) }}"
-                        class="group relative min-h-[420px] overflow-hidden rounded-3xl bg-[#24574d] md:col-span-2 shadow-2xl"
+                    <button
+                        type="button"
+                        data-detail-trigger
+                        data-detail="{{ json_encode($buildDestinationPayload($primaryDestination, $primaryDestinationImage)) }}"
+                        class="group relative min-h-[420px] cursor-pointer overflow-hidden rounded-3xl bg-[#24574d] text-left shadow-2xl md:col-span-2"
                     >
                         <img src="{{ $primaryDestinationImage }}" alt="{{ $primaryDestination->title }}" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-[#0e2521] via-[#173d36]/40 to-transparent"></div>
@@ -321,7 +362,7 @@
                                 {{ $primaryDestination->excerpt ?: str($primaryDestination->description)->limit(140) }}
                             </p>
                         </div>
-                    </a>
+                    </button>
 
                     @if ($secondaryDestinations->isNotEmpty())
                         <div class="grid gap-6">
@@ -332,9 +373,11 @@
                                         : 'https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=900&q=85';
                                     $secondaryImage = $resolveDestinationImage($destination->image, $fallback);
                                 @endphp
-                                <a
-                                    href="{{ route('public.destinations.show', $destination->slug) }}"
-                                    class="group relative min-h-[195px] overflow-hidden rounded-3xl bg-[#c9a978] shadow-lg"
+                                <button
+                                    type="button"
+                                    data-detail-trigger
+                                    data-detail="{{ json_encode($buildDestinationPayload($destination, $secondaryImage)) }}"
+                                    class="group relative min-h-[195px] cursor-pointer overflow-hidden rounded-3xl bg-[#c9a978] text-left shadow-lg"
                                 >
                                     <img src="{{ $secondaryImage }}" alt="{{ $destination->title }}" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy">
                                     <div class="absolute inset-0 bg-gradient-to-t from-[#0e2521]/90 via-[#173d36]/30 to-transparent"></div>
@@ -344,7 +387,7 @@
                                             {{ $destination->title }}
                                         </h3>
                                     </div>
-                                </a>
+                                </button>
                             @endforeach
                         </div>
                     @endif
@@ -358,7 +401,7 @@
         <div class="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_0.9fr] lg:gap-16 lg:px-10">
             <!-- Visual Kuliner Banner -->
             <div class="relative overflow-hidden rounded-[2.5rem] bg-[#c9a978] shadow-2xl shadow-[#173d36]/15">
-                <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1200&q=85" alt="Kuliner Tradisional Khas Cirebon" class="aspect-[4/3] w-full object-cover transition duration-700 hover:scale-105" loading="lazy">
+                <img src="{{ asset('images/foodsection.webp') }}" alt="Kuliner Tradisional Khas Cirebon" class="aspect-[4/3] w-full object-cover transition duration-700 hover:scale-105" loading="lazy">
                 <div class="absolute inset-0 bg-gradient-to-t from-[#173d36]/70 via-transparent to-transparent"></div>
                 <div class="absolute bottom-6 left-6 right-6 rounded-2xl bg-[#fffaf2]/95 p-5 shadow-lg backdrop-blur sm:bottom-8 sm:left-8 sm:right-auto sm:max-w-xs">
                     <p class="text-[10px] font-bold uppercase tracking-wider text-[#a34b34]">Kelezatan Melegenda</p>

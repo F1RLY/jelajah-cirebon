@@ -7,7 +7,7 @@
         eyebrow="Tentang Cirebon"
         title="Ruang pertemuan budaya, sejarah, dan rasa."
         description="Cirebon merupakan wilayah pesisir di Jawa Barat yang terbagi menjadi Kota dan Kabupaten Cirebon. Dikenal dengan julukan Caruban (campuran), daerah ini menjadi titik temu beragam suku, bahasa, dan tradisi yang melahirkan identitas budaya Cirebon yang khas dan terbuka."
-        image="https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1000&q=85"
+        :image="asset('images/hero1.webp')"
         badge="Caruban Nagari"
     />
 

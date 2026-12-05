@@ -7,7 +7,7 @@
         eyebrow="Rasa Lokal"
         title="Mengenal Cirebon lewat hidangan di atas meja."
         description="Temukan ragam makanan, racikan rempah, dan minuman khas pesisir yang membuat perjalanan ke Cirebon terasa lengkap."
-        image="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1000&q=85"
+        :image="asset('images/tahu-gejrot.webp')"
         badge="Kuliner Khas Cirebon"
     />
 

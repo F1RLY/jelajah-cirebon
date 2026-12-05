@@ -7,7 +7,7 @@
         eyebrow="Pariwisata Cirebon"
         title="Temukan tempat untuk singgah dan pulang membawa cerita."
         description="Dari ruang sejarah keraton hingga sudut pesisir yang hangat, pilih perjalananmu di Kota dan Kabupaten Cirebon."
-        image="https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1000&q=85"
+        :image="asset('images/gua-sunyaragi.webp')"
         badge="Destinasi Wisata Cirebon"
     />
 

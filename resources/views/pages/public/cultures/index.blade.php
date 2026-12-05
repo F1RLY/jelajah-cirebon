@@ -8,7 +8,7 @@
         eyebrow="Budaya & Kesenian Cirebon"
         title="Warisan Luhur Caruban Nagari yang Tetap Hidup."
         description="Mengenal keragaman karya cipta, filosofi kehidupan, kerajinan tangan adiluhung, hingga kesenian sakral peninggalan para leluhur Cirebon."
-        image="https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=1000&q=85"
+        :image="asset('images/tari-topeng-cirebon.webp')"
         badge="Warisan Budaya Cirebon"
     />
 
