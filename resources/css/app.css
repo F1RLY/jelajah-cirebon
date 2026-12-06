@@ -82,6 +82,32 @@
         );
     }
 
+    /* Tekstur Latar Khas Cirebon (Batik Mega Mendung & Pesisir Minimalis) untuk semua section publik */
+    body {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='100' viewBox='0 0 160 100' fill='none'%3E%3Cpath d='M10 55c8-12 24-12 32 0 6-9 20-9 26 0 10-14 30-14 40 0 6-9 20-9 26 0 8-12 24-12 32 0' stroke='%23a34b34' stroke-opacity='0.065' stroke-width='1.5' stroke-linecap='round'/%3E%3Cpath d='M22 65c6-8 16-8 22 0 5-6 14-6 19 0 7-10 21-10 28 0 5-6 14-6 19 0 6-8 16-8 22 0' stroke='%23173d36' stroke-opacity='0.045' stroke-width='1.2' stroke-linecap='round'/%3E%3Ccircle cx='80' cy='22' r='2' fill='%23a34b34' fill-opacity='0.06'/%3E%3Ccircle cx='16' cy='22' r='1.5' fill='%23173d36' fill-opacity='0.05'/%3E%3Ccircle cx='144' cy='22' r='1.5' fill='%23173d36' fill-opacity='0.05'/%3E%3C/svg%3E");
+        background-size: 160px 100px;
+    }
+
+    main > section[class*="bg-[#f5efe5]"]:not([class*="bg-gradient"]) {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='100' viewBox='0 0 160 100' fill='none'%3E%3Cpath d='M10 55c8-12 24-12 32 0 6-9 20-9 26 0 10-14 30-14 40 0 6-9 20-9 26 0 8-12 24-12 32 0' stroke='%23a34b34' stroke-opacity='0.075' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M22 65c6-8 16-8 22 0 5-6 14-6 19 0 7-10 21-10 28 0 5-6 14-6 19 0 6-8 16-8 22 0' stroke='%23173d36' stroke-opacity='0.05' stroke-width='1.2' stroke-linecap='round'/%3E%3Cpath d='M0 92c12-6 28-6 40 0s28 6 40 0 28-6 40 0 28 6 40 0' stroke='%23c9a978' stroke-opacity='0.09' stroke-width='1.2' stroke-linecap='round'/%3E%3Ccircle cx='80' cy='22' r='2' fill='%23a34b34' fill-opacity='0.07'/%3E%3Ccircle cx='16' cy='22' r='1.5' fill='%23173d36' fill-opacity='0.055'/%3E%3Ccircle cx='144' cy='22' r='1.5' fill='%23173d36' fill-opacity='0.055'/%3E%3C/svg%3E");
+        background-size: 160px 100px;
+    }
+
+    main > section[class*="bg-[#fffaf2]"]:not([class*="bg-gradient"]),
+    main > article[class*="bg-[#fffaf2]"]:not([class*="bg-gradient"]) {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='110' viewBox='0 0 180 110' fill='none'%3E%3Cpath d='M12 60c9-12 27-12 36 0 7-9 22-9 29 0 11-14 34-14 45 0 7-9 22-9 29 0 9-12 27-12 36 0' stroke='%23d76642' stroke-opacity='0.05' stroke-width='1.4' stroke-linecap='round'/%3E%3Ccircle cx='90' cy='25' r='1.8' fill='%23173d36' fill-opacity='0.045'/%3E%3C/svg%3E");
+        background-size: 180px 110px;
+    }
+
+    main > section[class*="bg-[#173d36]"]:not([class*="bg-gradient"]) {
+        background-image:
+            radial-gradient(circle at 0 0, rgba(232, 183, 143, 0.09) 1.5px, transparent 1.5px),
+            radial-gradient(circle at 16px 16px, rgba(215, 102, 66, 0.08) 1.5px, transparent 1.5px),
+            linear-gradient(135deg, rgba(232, 183, 143, 0.035) 25%, transparent 25%),
+            linear-gradient(225deg, rgba(232, 183, 143, 0.035) 25%, transparent 25%);
+        background-size: 32px 32px;
+    }
+
     @media (prefers-reduced-motion: reduce) {
         html {
             scroll-behavior: auto;

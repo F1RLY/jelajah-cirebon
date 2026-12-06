@@ -5,13 +5,11 @@
 @section('content')
     <!-- HERO SECTION WITH CIREBON HERITAGE ACCENTS -->
     <section id="atas" class="relative isolate overflow-hidden bg-gradient-to-b from-[#f9f5ee] via-[#f5efe5] to-[#fffaf2] pt-4 pb-10 sm:pb-14 lg:pb-16">
-        <!-- Megamendung SVG Background Watermark -->
-        <div class="pointer-events-none absolute -top-16 -right-16 size-[460px] opacity-[0.045] lg:opacity-[0.06] text-[#173d36] select-none" aria-hidden="true">
-            <svg viewBox="0 0 200 200" fill="currentColor">
-                <path d="M40 100 C 30 75, 60 50, 95 60 C 115 35, 155 45, 165 75 C 190 75, 200 105, 185 125 C 170 145, 140 145, 125 135 C 110 155, 75 155, 60 135 C 40 140, 25 120, 40 100 Z"/>
-                <path d="M55 98 C 48 82, 68 65, 92 72 C 105 55, 132 62, 140 82 C 158 82, 164 102, 153 115 C 142 128, 122 128, 112 121 C 102 135, 78 135, 68 121 C 55 124, 45 111, 55 98 Z" fill="#fffaf2"/>
-            </svg>
-        </div>
+        <!-- Megamendung Ornaments (Seimbang di Kiri, Kanan, dan Bawah Hero) -->
+        <img src="{{ asset('images/hiasan1.webp') }}" alt="" aria-hidden="true" class="pointer-events-none absolute -top-24 -right-24 -z-10 size-[26rem] rotate-12 object-contain opacity-[0.14] select-none lg:-top-28 lg:-right-20 lg:size-[34rem]">
+        <img src="{{ asset('images/hiasan1.webp') }}" alt="" aria-hidden="true" class="pointer-events-none absolute top-12 -left-36 -z-10 size-72 -rotate-12 object-contain opacity-[0.11] select-none sm:size-80 lg:-left-32 lg:size-96">
+        <img src="{{ asset('images/hiasan1.webp') }}" alt="" aria-hidden="true" class="pointer-events-none absolute -bottom-28 -left-24 -z-10 hidden size-80 rotate-6 object-contain opacity-[0.10] select-none md:block">
+        <img src="{{ asset('images/hiasan1.webp') }}" alt="" aria-hidden="true" class="pointer-events-none absolute -bottom-20 -right-20 -z-10 hidden size-72 -rotate-12 object-contain opacity-[0.10] select-none lg:block">
 
         <div class="mx-auto grid max-w-7xl items-center gap-12 px-5 py-8 sm:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14 lg:px-10 lg:py-14">
             <!-- Text Content -->

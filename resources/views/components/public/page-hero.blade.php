@@ -7,13 +7,9 @@
 ])
 
 <section class="relative isolate overflow-hidden border-b border-[#173d36]/10 bg-gradient-to-b from-[#f9f5ee] via-[#f5efe5] to-[#ece3d4] py-14 sm:py-20 lg:py-24">
-    <!-- Megamendung SVG Background Watermark -->
-    <div class="pointer-events-none absolute -top-12 -right-12 size-96 opacity-[0.045] lg:opacity-[0.06] text-[#173d36] select-none" aria-hidden="true">
-        <svg viewBox="0 0 200 200" fill="currentColor">
-            <path d="M40 100 C 30 75, 60 50, 95 60 C 115 35, 155 45, 165 75 C 190 75, 200 105, 185 125 C 170 145, 140 145, 125 135 C 110 155, 75 155, 60 135 C 40 140, 25 120, 40 100 Z"/>
-            <path d="M55 98 C 48 82, 68 65, 92 72 C 105 55, 132 62, 140 82 C 158 82, 164 102, 153 115 C 142 128, 122 128, 112 121 C 102 135, 78 135, 68 121 C 55 124, 45 111, 55 98 Z" fill="#fffaf2"/>
-        </svg>
-    </div>
+    <!-- Megamendung Ornaments (Sama seperti Navbar & Footer) -->
+    <img src="{{ asset('images/hiasan1.webp') }}" alt="" aria-hidden="true" class="pointer-events-none absolute -top-20 -right-20 -z-10 size-80 rotate-12 object-contain opacity-[0.14] select-none lg:size-[26rem]">
+    <img src="{{ asset('images/hiasan1.webp') }}" alt="" aria-hidden="true" class="pointer-events-none absolute -bottom-24 -left-28 -z-10 size-72 -rotate-12 object-contain opacity-[0.11] select-none lg:size-80">
 
     <div class="mx-auto grid max-w-7xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14 lg:px-10">
         <div class="max-w-2xl">
