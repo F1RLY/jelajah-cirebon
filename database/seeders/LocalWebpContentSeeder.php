@@ -28,6 +28,8 @@ class LocalWebpContentSeeder extends Seeder
         $catSejarah = Category::firstOrCreate(['slug' => 'wisata-sejarah'], ['name' => 'Wisata Sejarah', 'type' => 'destination']);
         $catReligi = Category::firstOrCreate(['slug' => 'wisata-religi'],['name' => 'Wisata Religi', 'type' => 'destination']);
         $catMakanan = Category::firstOrCreate(['slug' => 'makanan-khas'], ['name' => 'Makanan Khas', 'type' => 'culinary']);
+        $catKesenian = Category::firstOrCreate(['slug' => 'kesenian'], ['name' => 'kesenian', 'type' => 'culture']);
+        $catSejarah = Category::firstOrCreate(['slug' => 'sejarah'], ['name' => 'sejarah', 'type' => 'culture']);
 
         $destinations = [
             [
@@ -305,6 +307,144 @@ class LocalWebpContentSeeder extends Seeder
 
         foreach ($culinaries as $c) {
             Culinary::updateOrCreate(['slug' => $c['slug']], array_merge($c, ['status' => 'published']));
+        }
+
+        $cultures = [
+            [
+                'title' => 'Upacara Adat Nadran',
+                'slug' => 'upacara-adat-nadran',
+                'category_id' => $catSejarah->id,
+                'region' => 'Kabupaten Cirebon',
+                'image' => '/images/budaya/nadran.webp',
+                'excerpt' => 'Tradisi pesta laut masyarakat pesisir Cirebon sebagai ungkapan rasa syukur atas melimpahnya hasil tangkapan ikan.',
+                'description' => 'Nadran merupakan upacara adat masyarakat nelayan di pesisir utara Jawa, khususnya Cirebon. Prosesi utamanya berupa pelarungan sesaji ke tengah laut dengan perahu yang dihias meriah, diiringi arak-arakan seni tradisional seperti burok, barongsai, dan tarling.',
+            ],
+            [
+                'title' => 'Kesenian Sintren Cirebon',
+                'slug' => 'kesenian-sintren-cirebon',
+                'category_id' => $catKesenian->id,
+                'region' => 'Kabupaten Cirebon',
+                'image' => '/images/budaya/sintren.webp',
+                'excerpt' => 'Tarian tradisional bernuansa mistis di mana penari masuk ke dalam kurungan ayam dengan tangan terikat dan keluar sudah berbusana lengkap.',
+                'description' => 'Sintren adalah seni tari rakyat pesisir Cirebon yang sarat unsur magis dan spiritual. Penari utama yang masih suci diikat lalu dimasukkan ke dalam kurungan bersama busana dan kacamata hitam, kemudian diiringi tembang dan asap kemenyan hingga menari dalam kondisi tidak sadar.',
+            ],
+            [
+                'title' => 'Batik Mega Mendung Trusmi',
+                'slug' => 'batik-mega-mendung-trusmi',
+                'category_id' => $catSejarah->id,
+                'region' => 'Kabupaten Cirebon',
+                'image' => '/images/budaya/trusmi.webp',
+                'excerpt' => 'Mahakarya wastra khas Desa Trusmi dengan motif awan bergradasi tujuh warna yang melambangkan ketenangan dan kesabaran.',
+                'description' => 'Batik Trusmi, terutama motif ikonik Mega Mendung, merupakan warisan budaya Cirebon hasil akulturasi budaya lokal dan Tionghoa. Motif awan dengan gradasi warna tegas ini melambangkan sifat pemimpin yang mengayomi serta keteduhan hati manusia.',
+            ],
+            [
+                'title' => 'Tari Topeng Cirebon',
+                'slug' => 'tari-topeng-cirebon',
+                'category_id' => $catKesenian->id,
+                'region' => 'Kota Cirebon',
+                'image' => '/images/budaya/topeng.webp',
+                'excerpt' => 'Seni pertunjukan klasik warisan Sunan Gunung Jati yang menggambarkan fase kehidupan dan karakter manusia melalui lima jenis topeng.',
+                'description' => 'Tari Topeng Cirebon adalah kesenian tari klasik yang berkembang sejak masa Kesultanan Cirebon sebagai media dakwah dan tontonan keraton. Pertunjukan ini menampilkan lima watak utama (Panca Wanda), yaitu Panji, Samba, Rumyang, Tumenggung, dan Kelana.',
+            ],
+        ];
+
+        foreach ($cultures as $culture) {
+            Culture::updateOrCreate(['slug' => $culture['slug']], array_merge($culture, ['status' => 'published']));
+        }
+
+        $events = [
+            [
+                'title' => 'Arak-arakan Nadran Gunungjati',
+                'slug' => 'nadran-2',
+                'event_date' => '2026-10-18 07:00:00',
+                'region' => 'Kabupaten Cirebon',
+                'location' => 'Desa Mertasinga & Muara Sungai Bondet, Kec. Gunungjati',
+                'image' => '/images/agenda/nadran-gunungjati.webp',
+                'description' => 'Pesta laut tahunan masyarakat nelayan Gunungjati sebagai ungkapan syukur atas hasil tangkapan laut. Acara dimeriahkan dengan arak-arakan replika perahu, kesenian tradisional burok, tari topeng, hingga prosesi pelarungan sesaji ke tengah laut.',
+            ],
+            [
+                'title' => 'Memayu Ki Gede Megu (Ganti Atap Bale Mangu Masjid Keramat)',
+                'slug' => 'memayu',
+                'event_date' => '2026-11-15 08:00:00',
+                'region' => 'Kabupaten Cirebon',
+                'location' => 'Masjid Keramat Ki Gede Megu, Megu Gede, Kec. Weru',
+                'image' => '/images/agenda/memayu-megu.webp',
+                'description' => 'Tradisi sakral tahunan masyarakat Desa Megu Gede dalam rangka menyambut musim penghujan melalui prosesi penggantian atap welit (daun rumbia) pada bangunan Bale Mangu Masjid Keramat Ki Gede Megu yang diiringi doa bersama dan kirab budaya.',
+            ],
+            [
+                'title' => 'Cirebon Run 10K',
+                'slug' => 'cirebon-run-10k',
+                'event_date' => '2026-12-13 05:30:00',
+                'region' => 'Kota Cirebon',
+                'location' => 'Balai Kota Cirebon, Jl. Siliwangi, Kec. Kejaksan',
+                'image' => '/images/agenda/crb-run.webp',
+                'description' => 'Ajang lari jalan raya sejauh 10 kilometer melintasi berbagai ikon sejarah dan sudut ikonik Kota Cirebon, mulai dari Balai Kota hingga kawasan Keraton Kasepuhan, lengkap dengan bazar UMKM dan hiburan musik.',
+            ],
+            [
+                'title' => 'Konser Musik Akhir Tahun POSER (Selebrasi Segar Perayaan Akhir Tahun)',
+                'slug' => 'konser-musik-akhir-tahun-poser',
+                'event_date' => '2026-12-31 19:00:00',
+                'region' => 'Kota Cirebon',
+                'location' => 'Lapangan Utama / Kawasan Grage City, Kota Cirebon',
+                'image' => '/images/agenda/poser.webp',
+                'description' => 'Festival musik dan hiburan malam pergantian tahun yang menghadirkan musisi nasional serta talenta lokal Cirebon, dilengkapi festival kuliner, instalasi seni, dan pesta kembang api pergantian tahun.',
+            ],
+            [
+                'title' => 'West Java Journey (WJJ) 2026',
+                'slug' => 'west-java-journey-2026',
+                'event_date' => '2026-12-20 08:00:00',
+                'region' => 'Kota Cirebon',
+                'location' => 'Kawasan Kota Tua & Keraton Kasepuhan Cirebon',
+                'image' => '/images/agenda/wjj.webp',
+                'description' => 'Program eksplorasi pariwisata dan ekonomi kreatif Jawa Barat yang singgah di Cirebon untuk mempromosikan kekayaan sejarah kesultanan, kerajinan batik Trusmi, serta wisata kuliner legendaris kepada wisatawan nusantara dan mancanegara.',
+            ],
+        ];
+
+        foreach ($events as $event) {
+            Event::updateOrCreate(['slug' => $event['slug']], array_merge($event, ['status' => 'published']));
+        }
+
+        $articles = [
+            [
+                'title' => 'Sinergi Pariwisata Kabupaten Cirebon',
+                'slug' => 'sinergi-pariwisata-kabupaten-cirebon',
+                'status' => 'published',
+                'published_at' => '2026-11-10 09:00:00',
+                'image' => '/images/berita/pariwisata.webp',
+                'excerpt' => 'Pemerintah Kabupaten Cirebon memperkuat kolaborasi lintas sektor bersama pelaku usaha wisata, pengelola desa wisata, dan komunitas kreatif untuk meningkatkan daya tarik kunjungan.',
+                'content' => "Pemerintah Kabupaten Cirebon terus mendorong penguatan ekosistem pariwisata daerah melalui sinergi antara dinas terkait, pelaku UMKM, pengelola desa wisata, hingga sektor perhotelan dan transportasi.\n\nLangkah kolaboratif ini difokuskan pada peningkatan kualitas layanan destinasi unggulan seperti Batik Trusmi, Taman Wisata Batu Lawang, serta kawasan wisata religi dan alam di wilayah Kabupaten Cirebon. Dengan integrasi promosi digital dan paket wisata terpadu, wisatawan diharapkan mendapatkan pengalaman berwisata yang lebih nyaman dan berkesan.",
+            ],
+            [
+                'title' => 'Penguatan Sanggar Seni Lokal',
+                'slug' => 'penguatan-sanggar-seni-lokal',
+                'status' => 'published',
+                'published_at' => '2026-11-18 10:30:00',
+                'image' => '/images/berita/sanggar.webp',
+                'excerpt' => 'Program pembinaan dan fasilitasi ruang pentas digelar guna menjaga regenerasi seniman tari topeng, sintren, dan tarling di Cirebon.',
+                'content' => "Upaya pelestarian seni tradisi khas Cirebon mendapat angin segar melalui program penguatan sanggar seni lokal. Bantuan fasilitasi sarana latihan, pendampingan manajemen sanggar, serta penyediaan ruang ekspresi rutin diberikan kepada para pegiat seni tradisional.\n\nMelalui keterlibatan generasi muda dalam pelatihan Tari Topeng, Sintren, hingga musik Tarling, diharapkan warisan budaya tak benda Cirebon tetap lestari sekaligus menjadi daya tarik utama wisata budaya.",
+            ],
+            [
+                'title' => 'Festival Pesisiran Kota Cirebon Jadi Agenda Tahunan',
+                'slug' => 'festival-pesisiran-kota-cirebon-jadi-agenda-tahunan',
+                'status' => 'published',
+                'published_at' => '2026-11-25 14:00:00',
+                'image' => '/images/berita/pesisir.webp',
+                'excerpt' => 'Tingginya antusiasme wisatawan mendorong Festival Pesisiran resmi ditetapkan masuk ke dalam kalender wisata tahunan Kota Cirebon.',
+                'content' => "Kesuksesan penyelenggaraan Festival Pesisiran mendorong Pemerintah Kota Cirebon menetapkannya sebagai agenda pariwisata tahunan. Acara yang memadukan kirab budaya bahari, bazar kuliner olahan laut, dan pertunjukan seni rakyat ini terbukti mampu menggerakkan perekonomian masyarakat pesisir.\n\nKe depan, festival ini akan dikemas lebih meriah dengan melibatkan komunitas nelayan, pelaku ekonomi kreatif, serta promosi yang lebih luas untuk menarik wisatawan dari luar daerah.",
+            ],
+            [
+                'title' => '2,67 Juta Turis di Kota Cirebon',
+                'slug' => '267-juta-turis-di-kota-cirebon',
+                'status' => 'published',
+                'published_at' => '2026-12-02 08:30:00',
+                'image' => '/images/berita/wisatawan.webp',
+                'excerpt' => 'Angka kunjungan wisatawan ke Kota Cirebon tembus 2,67 juta orang, didominasi wisata sejarah keraton, wisata religi, dan kuliner legendaris.',
+                'content' => "Sektor pariwisata Kota Cirebon mencatatkan capaian positif dengan total kunjungan mencapai 2,67 juta wisatawan. Lonjakan ini dipicu oleh meningkatnya minat wisatawan terhadap wisata heritage seperti Keraton Kasepuhan dan Gua Sunyaragi, wisata ziarah, serta kekayaan kuliner khas Cirebon.\n\nKemudahan akses transportasi melalui jalur tol Trans Jawa dan kereta api turut menjadi faktor pendorong utama tingginya mobilitas wisatawan akhir pekan maupun musim liburan ke Kota Udang.",
+            ],
+        ];
+
+        foreach ($articles as $article) {
+            Article::updateOrCreate(['slug' => $article['slug']], $article);
         }
     }
 }
