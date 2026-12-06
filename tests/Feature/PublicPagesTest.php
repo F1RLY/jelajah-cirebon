@@ -184,4 +184,44 @@ class PublicPagesTest extends TestCase
             ->assertSee($publishedEvent->title)
             ->assertDontSee($draftEvent->title);
     }
+
+    public function test_public_article_search_matches_title_and_content(): void
+    {
+        $titleMatch = Article::factory()->create([
+            'title' => 'Cerita Lokal Cirebon',
+            'content' => 'Kabar budaya terbaru dari Cirebon.',
+            'status' => 'published',
+            'published_at' => now(),
+        ]);
+        $contentMatch = Article::factory()->create([
+            'title' => 'Kabar Budaya',
+            'content' => 'Cerita lokal tentang tradisi pesisir Cirebon.',
+            'status' => 'published',
+            'published_at' => now()->subDay(),
+        ]);
+
+        $this->get(route('public.articles.index', ['search' => 'cerita lokal']))
+            ->assertOk()
+            ->assertSee($titleMatch->title)
+            ->assertSee($contentMatch->title);
+    }
+
+    public function test_agenda_search_shows_matching_news_tab(): void
+    {
+        $article = Article::factory()->create([
+            'title' => 'Cerita Lokal Cirebon',
+            'status' => 'published',
+            'published_at' => now(),
+        ]);
+        Event::factory()->create([
+            'title' => 'Pesta Laut Nadran',
+            'status' => 'published',
+        ]);
+
+        $this->get(route('public.articles.agenda', ['search' => 'cerita lokal']))
+            ->assertOk()
+            ->assertSee($article->title)
+            ->assertSee('id="section-berita" class="mt-14 ', false)
+            ->assertDontSee('id="section-berita" class="mt-14 hidden', false);
+    }
 }

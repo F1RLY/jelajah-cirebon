@@ -49,7 +49,7 @@
     </section>
 
     <!-- Main Content Grid Section -->
-    <section class="bg-[#f5efe5] py-16 sm:py-24">
+    <section id="hasil-pencarian" class="bg-[#f5efe5] py-16 sm:py-24">
         <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
             <!-- Filter Bar Component -->
             <x-public.filter-bar
@@ -76,7 +76,7 @@
 
                 @if ($cultures->hasPages())
                     <div class="mt-12">
-                        {{ $cultures->links() }}
+                        {{ $cultures->fragment('hasil-pencarian')->links() }}
                     </div>
                 @endif
             @else

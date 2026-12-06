@@ -168,7 +168,7 @@
                     </p>
                 </div>
 
-                <div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+                <div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
                     @foreach ($galleryImages as $galleryImage)
                         @php
                             $galleryUrl = $resolveImageUrl($galleryImage->image_path, $heroImage);

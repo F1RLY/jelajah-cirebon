@@ -83,7 +83,8 @@ class ImageOptimizationService
                 'destinations/gallery' => 'destinasi/gallery',
                 'culinary' => 'kuliner',
                 'cultures' => 'budaya',
-                'articles', 'events' => 'agenda dan berita',
+                'articles' => 'berita',
+                'events' => 'agenda',
                 default => trim($directory, '/'),
             };
 

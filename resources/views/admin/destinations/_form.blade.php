@@ -40,37 +40,28 @@
 
     <div>
         <label for="image" class="block text-xs font-bold uppercase tracking-wider text-[#173d36]">Foto Utama</label>
-        <input id="image" name="image" type="file" accept="image/*" class="mt-2 block w-full text-sm text-[#4b665f] file:mr-4 file:rounded-xl file:border-0 file:bg-[#173d36] file:px-4 file:py-2.5 file:text-xs file:font-bold file:text-white hover:file:bg-[#d76642]">
+        <input id="image" name="image" type="file" accept="image/*" data-image-preview-input class="mt-2 block w-full text-sm text-[#4b665f] file:mr-4 file:rounded-xl file:border-0 file:bg-[#173d36] file:px-4 file:py-2.5 file:text-xs file:font-bold file:text-white hover:file:bg-[#d76642]">
         <p class="mt-1 text-[11px] text-[#5a7870]">Format JPG/PNG/WebP maks 5MB.</p>
         @php
             $currentMainImage = ! empty($destination?->image)
                 ? (str_starts_with($destination->image, '/') || str_starts_with($destination->image, 'http') ? $destination->image : asset('storage/' . $destination->image))
                 : null;
         @endphp
-        <div id="main-image-preview-wrap" class="mt-2.5 {{ $currentMainImage ? '' : 'hidden' }}">
-            <img id="main-image-preview" src="{{ $currentMainImage ?? '' }}" alt="Preview Foto Utama" class="h-28 w-44 rounded-xl border border-[#173d36]/15 object-cover shadow-xs">
-        </div>
-        <script>
-            document.getElementById('image')?.addEventListener('change', (e) => {
-                const file = e.target.files?.[0];
-                const wrap = document.getElementById('main-image-preview-wrap');
-                const img = document.getElementById('main-image-preview');
-                if (file && wrap && img) {
-                    img.src = URL.createObjectURL(file);
-                    wrap.classList.remove('hidden');
-                }
-            });
-        </script>
+        <x-admin.image-preview input-id="image" :image="$currentMainImage" label="Preview Foto Utama" />
     </div>
 
     <div class="sm:col-span-2 rounded-2xl border border-[#173d36]/15 bg-[#f5efe5]/50 p-4">
         <label for="gallery_images" class="block text-xs font-bold uppercase tracking-wider text-[#173d36]">
             Galeri Foto Tambahan (Maksimal 12 Foto)
         </label>
-        <input id="gallery_images" name="gallery_images[]" type="file" accept="image/*" multiple class="mt-2 block w-full text-sm text-[#4b665f] file:mr-4 file:rounded-xl file:border-0 file:bg-[#173d36] file:px-4 file:py-2.5 file:text-xs file:font-bold file:text-white hover:file:bg-[#d76642]">
+        <input id="gallery_images" name="gallery_images[]" type="file" accept="image/*" multiple data-gallery-preview-input class="mt-2 block w-full text-sm text-[#4b665f] file:mr-4 file:rounded-xl file:border-0 file:bg-[#173d36] file:px-4 file:py-2.5 file:text-xs file:font-bold file:text-white hover:file:bg-[#d76642]">
         <p class="mt-1.5 text-[11px] text-[#5a7870]">
             Jika lebih dari 1 foto, halaman detail wisata otomatis menampilkan <strong>Slider</strong> di atas dan <strong>Galeri</strong> di bawah.
         </p>
+        <div id="gallery-preview" class="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3" data-gallery-preview></div>
+        <button type="button" class="mt-3 hidden rounded-lg border border-[#173d36]/20 px-3 py-1.5 text-xs font-semibold text-[#173d36] transition hover:border-[#d76642] hover:text-[#d76642]" data-gallery-preview-reset>
+            Batal semua pilihan galeri
+        </button>
 
         @if (! empty($destination?->images) && $destination->images->isNotEmpty())
             <div id="gallery-delete-inputs"></div>

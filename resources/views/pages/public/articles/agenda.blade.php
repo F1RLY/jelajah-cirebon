@@ -8,6 +8,7 @@
         str_starts_with($image, 'http://') || str_starts_with($image, 'https://') || str_starts_with($image, '/') => $image,
         default => asset('storage/' . $image),
     };
+    $showNewsByDefault = request()->filled('berita_page') || (filled(request('search')) && $articles->isNotEmpty() && $events->isEmpty());
 @endphp
 
 @section('content')
@@ -28,11 +29,11 @@
                     <span class="size-2 rounded-full bg-[#d76642]"></span>
                     <span class="text-xs font-bold uppercase tracking-wider text-[#173d36]">Tampilkan Informasi:</span>
                 </div>
-                <div class="inline-flex flex-wrap gap-2 rounded-2xl border border-[#173d36]/15 bg-[#f5efe5] p-1.5 text-xs font-bold">
-                    <button type="button" data-tab-target="agenda" class="cursor-pointer rounded-xl bg-[#d76642] px-5 py-2.5 text-white shadow-sm transition">
+                <div class="grid w-full grid-cols-1 gap-2 rounded-2xl border border-[#173d36]/15 bg-[#f5efe5] p-1.5 text-xs font-bold sm:inline-flex sm:w-auto sm:grid-cols-none sm:flex-wrap">
+                    <button type="button" data-tab-target="agenda" class="cursor-pointer rounded-xl px-4 py-2.5 text-center shadow-sm transition {{ $showNewsByDefault ? 'border border-[#173d36]/15 bg-[#f5efe5] text-[#173d36]' : 'bg-[#d76642] text-white' }}">
                         Agenda &amp; Perayaan ({{ $events->total() }})
                     </button>
-                    <button type="button" data-tab-target="berita" class="cursor-pointer rounded-xl px-5 py-2.5 text-[#173d36] transition hover:bg-white/80">
+                    <button type="button" data-tab-target="berita" class="cursor-pointer rounded-xl px-4 py-2.5 text-center transition hover:bg-white/80 {{ $showNewsByDefault ? 'bg-[#d76642] text-white shadow-sm' : 'text-[#173d36]' }}">
                         Berita &amp; Cerita ({{ $articles->total() }})
                     </button>
                 </div>
@@ -41,13 +42,19 @@
     </section>
 
     <!-- Konten Utama Agenda & Berita -->
-    <section class="bg-[#f5efe5] py-16 sm:py-24">
+    <section id="hasil-pencarian" class="bg-[#f5efe5] py-16 sm:py-24">
         <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
             <!-- Pencarian -->
             <x-public.filter-bar placeholder="Cari agenda tradisi (misal: Panjang Jimat), lokasi, atau berita..." :show-region="false" />
 
+            <div id="agenda-sort-controls" class="mt-5 flex flex-wrap items-center gap-2 {{ $showNewsByDefault ? 'hidden' : '' }}" aria-label="Urutan agenda">
+                <span class="text-xs font-bold uppercase tracking-wider text-[#5a7870]">Urutkan:</span>
+                <a href="{{ request()->fullUrlWithQuery(['agenda_sort' => 'nearest', 'agenda_page' => null]) }}#section-agenda" class="rounded-full border px-4 py-2 text-xs font-bold transition {{ request('agenda_sort', 'nearest') === 'nearest' ? 'border-[#d76642] bg-[#d76642] text-white' : 'border-[#173d36]/15 bg-[#fffaf2] text-[#173d36] hover:border-[#d76642]' }}">Acara Terdekat</a>
+                <a href="{{ request()->fullUrlWithQuery(['agenda_sort' => 'latest', 'agenda_page' => null]) }}#section-agenda" class="rounded-full border px-4 py-2 text-xs font-bold transition {{ request('agenda_sort') === 'latest' ? 'border-[#d76642] bg-[#d76642] text-white' : 'border-[#173d36]/15 bg-[#fffaf2] text-[#173d36] hover:border-[#d76642]' }}">Acara Terbaru</a>
+            </div>
+
             <!-- BAGIAN 1: AGENDA & PERAYAAN (Gaya Home) -->
-            <div id="section-agenda" class="mt-14">
+            <div id="section-agenda" class="mt-14 {{ $showNewsByDefault ? 'hidden' : '' }}">
                 <div class="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                     <div>
                         <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.24em] text-[#a34b34]">
@@ -58,9 +65,6 @@
                             Aktivitas &amp; Upacara Adat
                         </h2>
                     </div>
-                    <p class="text-xs font-medium text-[#5a7870]">
-                        Klik acara untuk membaca pengertian dan detail lengkap tanpa pindah halaman
-                    </p>
                 </div>
 
                 @if ($events->isNotEmpty())
@@ -116,7 +120,7 @@
 
                     @if ($events->hasPages())
                         <div class="mt-8">
-                            {{ $events->links() }}
+                            {{ $events->fragment('section-agenda')->links() }}
                         </div>
                     @endif
                 @else
@@ -128,7 +132,7 @@
             </div>
 
             <!-- BAGIAN 2: BERITA & CERITA CIREBON -->
-            <div id="section-berita" class="mt-14 hidden border-t border-[#173d36]/10 pt-12">
+            <div id="section-berita" class="mt-14 {{ $showNewsByDefault ? '' : 'hidden' }} border-t border-[#173d36]/10 pt-12">
                 <div class="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                     <div>
                         <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.24em] text-[#a34b34]">
@@ -139,9 +143,7 @@
                             Berita Budaya &amp; Pariwisata
                         </h2>
                     </div>
-                    <p class="text-xs font-medium text-[#5a7870]">
-                        Klik berita untuk membaca isi lengkap melalui popup
-                    </p>
+                    
                 </div>
 
                 @if ($articles->isNotEmpty())
@@ -162,7 +164,7 @@
 
                     @if ($articles->hasPages())
                         <div class="mt-10">
-                            {{ $articles->links() }}
+                            {{ $articles->fragment('section-berita')->links() }}
                         </div>
                     @endif
                 @else

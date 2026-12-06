@@ -47,7 +47,7 @@
         </div>
     </section>
 
-    <section class="bg-[#f5efe5] py-16 sm:py-24">
+    <section id="hasil-pencarian" class="bg-[#f5efe5] py-16 sm:py-24">
         <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
             <x-public.filter-bar placeholder="Cari empal gentong, nasi jamblang, tahu gejrot..." :categories="$categories" />
 
@@ -69,7 +69,7 @@
 
                 @if ($culinaries->hasPages())
                     <div class="mt-12">
-                        {{ $culinaries->links() }}
+                        {{ $culinaries->fragment('hasil-pencarian')->links() }}
                     </div>
                 @endif
             @else

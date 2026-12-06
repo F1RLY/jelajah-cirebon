@@ -40,11 +40,9 @@
 
     <div>
         <label for="image" class="block text-xs font-bold uppercase tracking-wider text-[#173d36]">Gambar (Otomatis WebP)</label>
-        <input id="image" name="image" type="file" accept="image/*" class="mt-2 block w-full text-sm text-[#4b665f] file:mr-4 file:rounded-xl file:border-0 file:bg-[#173d36] file:px-4 file:py-2.5 file:text-xs file:font-bold file:text-white hover:file:bg-[#d76642]">
+        <input id="image" name="image" type="file" accept="image/*" data-image-preview-input class="mt-2 block w-full text-sm text-[#4b665f] file:mr-4 file:rounded-xl file:border-0 file:bg-[#173d36] file:px-4 file:py-2.5 file:text-xs file:font-bold file:text-white hover:file:bg-[#d76642]">
         <p class="mt-1 text-[11px] text-[#5a7870]">Format JPG/PNG/WebP maks 5MB, otomatis dikompresi ke WebP.</p>
-        @if (! empty($culinary?->image))
-            <p class="mt-1 text-xs text-[#5a7870]">Saat ini: {{ $culinary->image }}</p>
-        @endif
+        <x-admin.image-preview input-id="image" :image="$culinary->image ?? null" label="Preview Gambar Kuliner" />
     </div>
 
     <div class="sm:col-span-2">

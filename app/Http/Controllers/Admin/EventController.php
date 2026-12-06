@@ -17,13 +17,14 @@ class EventController extends Controller
     public function __construct(
         private readonly ImageOptimizationService $imageService,
     ) {}
+
     public function index(Request $request): View
     {
         $search = $request->string('search')->trim()->toString();
 
         $events = Event::query()
             ->when($search !== '', fn ($q) => $q->where('title', 'like', '%'.addcslashes($search, '%_\\').'%'))
-            ->orderBy('event_date')
+            ->latest('id')
             ->paginate(12)
             ->withQueryString();
 

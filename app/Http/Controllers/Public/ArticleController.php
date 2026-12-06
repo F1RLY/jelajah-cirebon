@@ -36,6 +36,7 @@ class ArticleController extends Controller
     public function agenda(Request $request): View
     {
         $search = $request->string('search')->trim()->toString();
+        $agendaSort = $request->string('agenda_sort')->trim()->toString() ?: 'nearest';
 
         $events = Event::query()
             ->where('status', 'published')
@@ -48,7 +49,15 @@ class ArticleController extends Controller
                         ->orWhere('region', 'like', $term);
                 });
             })
-            ->orderBy('event_date')
+            ->when(
+                $agendaSort === 'latest',
+                fn (Builder $query) => $query->latest('id'),
+                fn (Builder $query) => $query
+                    ->orderByRaw('CASE WHEN event_date >= ? THEN 0 ELSE 1 END', [now()])
+                    ->orderByRaw('CASE WHEN event_date >= ? THEN event_date END ASC', [now()])
+                    ->orderByDesc('event_date')
+                    ->latest('id'),
+            )
             ->paginate(5, ['*'], 'agenda_page')
             ->withQueryString();
 

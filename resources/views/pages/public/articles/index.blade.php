@@ -19,7 +19,7 @@
         badge="Warta Caruban Nagari"
     />
 
-    <section class="bg-[#f5efe5] py-20 sm:py-28">
+    <section id="hasil-pencarian" class="bg-[#f5efe5] py-20 sm:py-28">
         <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
             <x-public.filter-bar placeholder="Cari berita atau artikel..." :show-region="false" />
 
@@ -41,7 +41,7 @@
 
                 @if ($articles->hasPages())
                     <div class="mt-12">
-                        {{ $articles->links() }}
+                        {{ $articles->fragment('hasil-pencarian')->links() }}
                     </div>
                 @endif
             @else
