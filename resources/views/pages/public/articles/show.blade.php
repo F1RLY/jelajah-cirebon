@@ -4,8 +4,8 @@
     $isEvent = isset($event);
     $item = $isEvent ? $event : $article;
     $fallbackImage = $isEvent
-        ? 'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1300&q=85'
-        : 'https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=1400&q=85';
+        ? asset('images/hero2.webp')
+        : asset('images/hero2.webp');
     $heroImage = match (true) {
         blank($item->image) => $fallbackImage,
         str_starts_with($item->image, 'http://') || str_starts_with($item->image, 'https://') || str_starts_with($item->image, '/') => $item->image,

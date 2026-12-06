@@ -15,7 +15,7 @@
         eyebrow="Berita dan Cerita"
         title="Kabar terbaru dari ruang budaya Cirebon."
         description="Baca artikel, kabar pelestarian, dan cerita perjalanan yang membuat Cirebon terus bergerak."
-        image="https://images.unsplash.com/photo-1495020689067-958852a7765e?auto=format&fit=crop&w=1000&q=85"
+        :image="asset('images/hero2.webp')"
         badge="Warta Caruban Nagari"
     />
 
@@ -32,7 +32,7 @@
                             :meta="$article->published_at?->translatedFormat('d M Y') ?? 'Terbaru'"
                             :description="$article->excerpt ?: str($article->content)->limit(140)"
                             :image="$article->image"
-                            fallback-image="https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=900&q=85"
+                            :fallback-image="asset('images/hero2.webp')"
                             :href="route('public.articles.show', $article->slug)"
                             action-label="Baca Selengkapnya"
                         />

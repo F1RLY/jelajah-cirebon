@@ -5,7 +5,7 @@
     'image' => null,
     'href' => '#',
     'meta' => null,
-    'fallbackImage' => 'https://images.unsplash.com/photo-1596402184320-417e7178b2cd?auto=format&fit=crop&w=900&q=85',
+    'fallbackImage' => asset('images/hero1.webp'),
     'actionLabel' => 'Pelajari Selengkapnya',
 ])
 
@@ -21,7 +21,7 @@
     href="{{ $href }}"
     class="group flex flex-col overflow-hidden rounded-2xl border border-[#173d36]/10 bg-[#fffaf2] shadow-sm transition duration-300 hover:-translate-y-1.5 hover:border-[#d76642]/40 hover:shadow-xl hover:shadow-[#173d36]/10"
 >
-    <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#c9a978]">
+    <div class="relative aspect-[16/9] w-full overflow-hidden bg-[#c9a978]">
         <img src="{{ $resolvedImage }}" alt="{{ $title }}" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy">
         <div class="absolute inset-0 bg-gradient-to-t from-[#173d36]/50 via-transparent to-transparent"></div>
 
@@ -42,20 +42,20 @@
         @endif
     </div>
 
-    <div class="flex flex-1 flex-col justify-between p-6">
+    <div class="flex flex-1 flex-col justify-between p-4">
         <div>
-            <h2 class="font-serif text-2xl font-bold text-[#173d36] transition group-hover:text-[#d76642] line-clamp-1">
+            <h2 class="font-serif text-lg font-bold text-[#173d36] transition group-hover:text-[#d76642] line-clamp-1">
                 {{ $title }}
             </h2>
-            <p class="mt-2.5 line-clamp-2 text-sm leading-relaxed text-[#4b665f]">
+            <p class="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#4b665f]">
                 {{ $description }}
             </p>
         </div>
 
-        <div class="mt-5 flex items-center justify-between border-t border-[#173d36]/10 pt-4 text-xs font-bold uppercase tracking-wider text-[#d76642] transition group-hover:text-[#a34b34]">
+        <div class="mt-3.5 flex items-center justify-between border-t border-[#173d36]/10 pt-3 text-[11px] font-bold uppercase tracking-wider text-[#d76642] transition group-hover:text-[#a34b34]">
             <span>{{ $actionLabel }}</span>
-            <span class="flex size-7 items-center justify-center rounded-full bg-[#d76642]/10 transition-transform duration-200 group-hover:translate-x-1 group-hover:bg-[#d76642] group-hover:text-white">
-                <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
+            <span class="flex size-6 items-center justify-center rounded-full bg-[#d76642]/10 transition-transform duration-200 group-hover:translate-x-1 group-hover:bg-[#d76642] group-hover:text-white">
+                <svg class="size-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
             </span>
         </div>
     </div>

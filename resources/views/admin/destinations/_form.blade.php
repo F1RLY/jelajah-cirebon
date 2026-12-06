@@ -39,33 +39,59 @@
     </div>
 
     <div>
-        <label for="image" class="block text-xs font-bold uppercase tracking-wider text-[#173d36]">Foto Utama (Otomatis WebP)</label>
+        <label for="image" class="block text-xs font-bold uppercase tracking-wider text-[#173d36]">Foto Utama</label>
         <input id="image" name="image" type="file" accept="image/*" class="mt-2 block w-full text-sm text-[#4b665f] file:mr-4 file:rounded-xl file:border-0 file:bg-[#173d36] file:px-4 file:py-2.5 file:text-xs file:font-bold file:text-white hover:file:bg-[#d76642]">
-        <p class="mt-1 text-[11px] text-[#5a7870]">Format JPG/PNG/WebP maks 5MB, otomatis dikompresi ke WebP.</p>
-        @if (! empty($destination?->image))
-            <p class="mt-1 text-xs text-[#5a7870]">Saat ini: {{ $destination->image }}</p>
-        @endif
+        <p class="mt-1 text-[11px] text-[#5a7870]">Format JPG/PNG/WebP maks 5MB.</p>
+        @php
+            $currentMainImage = ! empty($destination?->image)
+                ? (str_starts_with($destination->image, '/') || str_starts_with($destination->image, 'http') ? $destination->image : asset('storage/' . $destination->image))
+                : null;
+        @endphp
+        <div id="main-image-preview-wrap" class="mt-2.5 {{ $currentMainImage ? '' : 'hidden' }}">
+            <img id="main-image-preview" src="{{ $currentMainImage ?? '' }}" alt="Preview Foto Utama" class="h-28 w-44 rounded-xl border border-[#173d36]/15 object-cover shadow-xs">
+        </div>
+        <script>
+            document.getElementById('image')?.addEventListener('change', (e) => {
+                const file = e.target.files?.[0];
+                const wrap = document.getElementById('main-image-preview-wrap');
+                const img = document.getElementById('main-image-preview');
+                if (file && wrap && img) {
+                    img.src = URL.createObjectURL(file);
+                    wrap.classList.remove('hidden');
+                }
+            });
+        </script>
     </div>
 
     <div class="sm:col-span-2 rounded-2xl border border-[#173d36]/15 bg-[#f5efe5]/50 p-4">
         <label for="gallery_images" class="block text-xs font-bold uppercase tracking-wider text-[#173d36]">
-            Galeri Foto Tambahan (Maksimal 12 Foto &middot; Otomatis WebP)
+            Galeri Foto Tambahan (Maksimal 12 Foto)
         </label>
         <input id="gallery_images" name="gallery_images[]" type="file" accept="image/*" multiple class="mt-2 block w-full text-sm text-[#4b665f] file:mr-4 file:rounded-xl file:border-0 file:bg-[#173d36] file:px-4 file:py-2.5 file:text-xs file:font-bold file:text-white hover:file:bg-[#d76642]">
         <p class="mt-1.5 text-[11px] text-[#5a7870]">
-            Jika lebih dari 1 foto, halaman detail wisata otomatis menampilkan <strong>Slider</strong> di atas dan <strong>Galeri</strong> (6 foto per halaman) di bawah.
+            Jika lebih dari 1 foto, halaman detail wisata otomatis menampilkan <strong>Slider</strong> di atas dan <strong>Galeri</strong> di bawah.
         </p>
 
         @if (! empty($destination?->images) && $destination->images->isNotEmpty())
+            <div id="gallery-delete-inputs"></div>
             <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
                 @foreach ($destination->images as $galleryImage)
-                    <label class="group relative block cursor-pointer overflow-hidden rounded-xl border border-[#173d36]/15 bg-white p-1.5">
-                        <img src="{{ asset('storage/' . $galleryImage->image_path) }}" alt="Galeri {{ $destination->title }}" class="aspect-[4/3] w-full rounded-lg object-cover" loading="lazy">
-                        <span class="mt-1.5 flex items-center gap-1.5 text-[11px] font-semibold text-red-700">
-                            <input type="checkbox" name="delete_gallery_ids[]" value="{{ $galleryImage->id }}" class="rounded border-[#173d36]/30 text-[#d76642] focus:ring-[#d76642]">
-                            Hapus foto
-                        </span>
-                    </label>
+                    @php
+                        $galleryThumbUrl = str_starts_with($galleryImage->image_path, '/') || str_starts_with($galleryImage->image_path, 'http')
+                            ? $galleryImage->image_path
+                            : asset('storage/' . $galleryImage->image_path);
+                    @endphp
+                    <div class="group relative overflow-hidden rounded-xl border border-[#173d36]/15 bg-white p-1.5" data-gallery-card="{{ $galleryImage->id }}">
+                        <img src="{{ $galleryThumbUrl }}" alt="Galeri {{ $destination->title }}" class="aspect-[4/3] w-full rounded-lg object-cover" loading="lazy">
+                        <button
+                            type="button"
+                            aria-label="Hapus foto galeri"
+                            onclick="(() => { const c = this.closest('[data-gallery-card]'); const box = document.getElementById('gallery-delete-inputs'); const inp = document.createElement('input'); inp.type = 'hidden'; inp.name = 'delete_gallery_ids[]'; inp.value = '{{ $galleryImage->id }}'; box.appendChild(inp); c.remove(); })()"
+                            class="absolute top-2.5 right-2.5 flex size-7 items-center justify-center rounded-full bg-red-600/90 text-white shadow-sm transition hover:bg-red-700"
+                        >
+                            <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                        </button>
+                    </div>
                 @endforeach
             </div>
         @endif

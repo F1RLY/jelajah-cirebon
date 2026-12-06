@@ -17,11 +17,20 @@ class LocalWebpContentSeeder extends Seeder
      */
     public function run(): void
     {
-        Destination::where('image', 'like', '%unsplash.com%')->delete();
-        Culinary::where('image', 'like', '%unsplash.com%')->delete();
+        // Remove any records using unsplash.com or null images from old seeders
+        Destination::where('image', 'like', '%unsplash.com%')->orWhereNull('image')->delete();
+        Culinary::where('image', 'like', '%unsplash.com%')->orWhereNull('image')->delete();
         Culture::where('image', 'like', '%unsplash.com%')->delete();
         Article::where('image', 'like', '%unsplash.com%')->delete();
         Event::where('image', 'like', '%unsplash.com%')->delete();
+
+        // Assign matching local WebP images to cultures, events, and articles
+        Culture::where('slug', 'batik-mega-mendung')->update(['image' => '/images/smallbatik.webp']);
+        Culture::where('slug', 'tari-topeng-cirebon')->update(['image' => '/images/tari-topeng-cirebon.webp']);
+        Culture::where('slug', 'keraton-kasepuhan')->update(['image' => '/images/hero3.webp']);
+        Culture::whereNull('image')->update(['image' => '/images/tari-topeng-cirebon.webp']);
+        Event::whereNull('image')->update(['image' => '/images/hero2.webp']);
+        Article::whereNull('image')->update(['image' => '/images/hero1.webp']);
 
         $catAlam = Category::firstOrCreate(['slug' => 'wisata-alam'], ['name' => 'Wisata Alam', 'type' => 'destination']);
         $catKeluarga = Category::firstOrCreate(['slug' => 'wisata-keluarga'], ['name' => 'Wisata Keluarga', 'type' => 'destination']);

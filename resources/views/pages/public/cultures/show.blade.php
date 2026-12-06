@@ -4,7 +4,7 @@
 
 @php
     $heroImage = match (true) {
-        blank($culture->image) => 'https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=1300&q=85',
+        blank($culture->image) => asset('images/tari-topeng-cirebon.webp'),
         str_starts_with($culture->image, 'http://') || str_starts_with($culture->image, 'https://') || str_starts_with($culture->image, '/') => $culture->image,
         default => asset('storage/' . $culture->image),
     };

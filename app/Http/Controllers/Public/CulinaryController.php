@@ -24,8 +24,7 @@ class CulinaryController extends Controller
                 $term = '%'.addcslashes($search, '%_\\').'%';
                 $query->where(function (Builder $subQuery) use ($term): void {
                     $subQuery->where('title', 'like', $term)
-                        ->orWhere('excerpt', 'like', $term)
-                        ->orWhere('description', 'like', $term);
+                        ->orWhere('excerpt', 'like', $term);
                 });
             })
             ->when($categorySlug !== '', function (Builder $query) use ($categorySlug): void {
@@ -34,8 +33,8 @@ class CulinaryController extends Controller
             ->when($region !== '', function (Builder $query) use ($region): void {
                 $query->where('region', $region);
             })
-            ->orderBy('id')
-            ->paginate(9)
+            ->latest('id')
+            ->paginate(6)
             ->withQueryString();
 
         $categories = Category::query()

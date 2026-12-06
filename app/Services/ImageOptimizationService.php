@@ -80,6 +80,7 @@ class ImageOptimizationService
 
             $folder = match (trim($directory, '/')) {
                 'destinations' => 'destinasi',
+                'destinations/gallery' => 'destinasi/gallery',
                 'culinary' => 'kuliner',
                 'cultures' => 'budaya',
                 'articles', 'events' => 'agenda dan berita',

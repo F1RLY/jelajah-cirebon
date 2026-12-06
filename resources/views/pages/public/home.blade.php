@@ -338,7 +338,7 @@
                             'urlLabel' => 'Lihat Semua Destinasi',
                         ];
                     };
-                    $primaryDestinationImage = $resolveDestinationImage($primaryDestination->image, 'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1300&q=85');
+                    $primaryDestinationImage = $resolveDestinationImage($primaryDestination->image, asset('images/hero3.webp'));
                 @endphp
                 <div class="mt-12 grid gap-6 md:grid-cols-3">
                     <a
@@ -365,8 +365,8 @@
                             @foreach ($secondaryDestinations as $destination)
                                 @php
                                     $fallback = $loop->first
-                                        ? 'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=900&q=85'
-                                        : 'https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=900&q=85';
+                                        ? asset('images/hero2.webp')
+                                        : asset('images/gua-sunyaragi.webp');
                                     $secondaryImage = $resolveDestinationImage($destination->image, $fallback);
                                 @endphp
                                 <a

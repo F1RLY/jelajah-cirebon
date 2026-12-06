@@ -60,7 +60,7 @@
                             :meta="$destination->region"
                             :description="$destination->excerpt ?: str($destination->description)->limit(140)"
                             :image="$destination->image"
-                            fallback-image="https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=900&q=85"
+                            :fallback-image="asset('images/gua-sunyaragi.webp')"
                             :href="route('public.destinations.show', $destination->slug)"
                             action-label="Lihat Detail Tempat"
                         />

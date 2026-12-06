@@ -57,6 +57,21 @@
         <textarea id="description" name="description" rows="6" required class="mt-2 w-full rounded-xl border border-[#173d36]/15 bg-[#f5efe5] p-4 text-sm outline-none focus:border-[#d76642] focus:bg-white">{{ old('description', $culinary->description ?? '') }}</textarea>
     </div>
 
+    <div class="sm:col-span-2">
+        <label for="address" class="block text-xs font-bold uppercase tracking-wider text-[#173d36]">Alamat</label>
+        <textarea id="address" name="address" rows="2" placeholder="Contoh: Jl. Kesambi No. 12, Kota Cirebon" class="mt-2 w-full rounded-xl border border-[#173d36]/15 bg-[#f5efe5] p-4 text-sm outline-none focus:border-[#d76642] focus:bg-white">{{ old('address', $culinary->address ?? '') }}</textarea>
+    </div>
+
+    <div>
+        <label for="latitude" class="block text-xs font-bold uppercase tracking-wider text-[#173d36]">Latitude (Opsional)</label>
+        <input id="latitude" name="latitude" type="number" step="any" value="{{ old('latitude', $culinary->latitude ?? '') }}" placeholder="Contoh: -6.7261" class="mt-2 min-h-11 w-full rounded-xl border border-[#173d36]/15 bg-[#f5efe5] px-4 text-sm outline-none focus:border-[#d76642] focus:bg-white">
+    </div>
+
+    <div>
+        <label for="longitude" class="block text-xs font-bold uppercase tracking-wider text-[#173d36]">Longitude (Opsional)</label>
+        <input id="longitude" name="longitude" type="number" step="any" value="{{ old('longitude', $culinary->longitude ?? '') }}" placeholder="Contoh: 108.5709" class="mt-2 min-h-11 w-full rounded-xl border border-[#173d36]/15 bg-[#f5efe5] px-4 text-sm outline-none focus:border-[#d76642] focus:bg-white">
+    </div>
+
     <div>
         <label for="opening_hours" class="block text-xs font-bold uppercase tracking-wider text-[#173d36]">Jam Operasional</label>
         <input id="opening_hours" name="opening_hours" type="text" placeholder="Contoh: Setiap hari, 08.00 - 21.00 WIB" value="{{ old('opening_hours', $culinary->opening_hours ?? '') }}" class="mt-2 min-h-11 w-full rounded-xl border border-[#173d36]/15 bg-[#f5efe5] px-4 text-sm outline-none focus:border-[#d76642] focus:bg-white">

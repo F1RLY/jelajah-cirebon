@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Article;
+use App\Services\ImageOptimizationService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -13,6 +14,9 @@ use Illuminate\Validation\Rule;
 
 class ArticleController extends Controller
 {
+    public function __construct(
+        private readonly ImageOptimizationService $imageService,
+    ) {}
     public function index(Request $request): View
     {
         $search = $request->string('search')->trim()->toString();
@@ -36,7 +40,7 @@ class ArticleController extends Controller
         $validated = $this->validateData($request);
 
         if ($request->hasFile('image')) {
-            $validated['image'] = $request->file('image')->store('articles', 'public');
+            $validated['image'] = $this->imageService->storeAsWebp($request->file('image'), 'articles');
         }
 
         if ($validated['status'] === 'published' && blank($validated['published_at'] ?? null)) {
@@ -61,7 +65,7 @@ class ArticleController extends Controller
 
         if ($request->hasFile('image')) {
             $this->deleteLocalImage($article->image);
-            $validated['image'] = $request->file('image')->store('articles', 'public');
+            $validated['image'] = $this->imageService->storeAsWebp($request->file('image'), 'articles');
         }
 
         if ($validated['status'] === 'published' && blank($validated['published_at'] ?? null)) {

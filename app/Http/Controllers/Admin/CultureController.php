@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Culture;
+use App\Services\ImageOptimizationService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -14,6 +15,9 @@ use Illuminate\Validation\Rule;
 
 class CultureController extends Controller
 {
+    public function __construct(
+        private readonly ImageOptimizationService $imageService,
+    ) {}
     public function index(Request $request): View
     {
         $search = $request->string('search')->trim()->toString();
@@ -40,7 +44,7 @@ class CultureController extends Controller
         $validated = $this->validateData($request);
 
         if ($request->hasFile('image')) {
-            $validated['image'] = $request->file('image')->store('cultures', 'public');
+            $validated['image'] = $this->imageService->storeAsWebp($request->file('image'), 'cultures');
         }
 
         Culture::create($validated);
@@ -63,7 +67,7 @@ class CultureController extends Controller
 
         if ($request->hasFile('image')) {
             $this->deleteLocalImage($culture->image);
-            $validated['image'] = $request->file('image')->store('cultures', 'public');
+            $validated['image'] = $this->imageService->storeAsWebp($request->file('image'), 'cultures');
         }
 
         $culture->update($validated);

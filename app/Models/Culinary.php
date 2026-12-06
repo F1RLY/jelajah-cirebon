@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['category_id', 'title', 'slug', 'excerpt', 'description', 'image', 'region', 'opening_hours', 'price_range', 'facilities', 'status'])]
+#[Fillable(['category_id', 'title', 'slug', 'excerpt', 'description', 'image', 'region', 'address', 'latitude', 'longitude', 'opening_hours', 'price_range', 'facilities', 'status'])]
 class Culinary extends Model
 {
     /** @use HasFactory<CulinaryFactory> */

@@ -28,14 +28,11 @@
                     <span class="size-2 rounded-full bg-[#d76642]"></span>
                     <span class="text-xs font-bold uppercase tracking-wider text-[#173d36]">Tampilkan Informasi:</span>
                 </div>
-                <div class="flex flex-wrap gap-2 text-xs font-semibold">
-                    <button type="button" data-tab-target="all" class="cursor-pointer rounded-full bg-[#173d36] px-4 py-2 text-[#fffaf2] transition">
-                        Semua ({{ $events->total() + $articles->total() }})
-                    </button>
-                    <button type="button" data-tab-target="agenda" class="cursor-pointer rounded-full border border-[#173d36]/15 bg-[#f5efe5] px-4 py-2 text-[#173d36] transition hover:bg-[#d76642] hover:text-white hover:border-[#d76642]">
+                <div class="inline-flex flex-wrap gap-2 rounded-2xl border border-[#173d36]/15 bg-[#f5efe5] p-1.5 text-xs font-bold">
+                    <button type="button" data-tab-target="agenda" class="cursor-pointer rounded-xl bg-[#d76642] px-5 py-2.5 text-white shadow-sm transition">
                         Agenda &amp; Perayaan ({{ $events->total() }})
                     </button>
-                    <button type="button" data-tab-target="berita" class="cursor-pointer rounded-full border border-[#173d36]/15 bg-[#f5efe5] px-4 py-2 text-[#173d36] transition hover:bg-[#d76642] hover:text-white hover:border-[#d76642]">
+                    <button type="button" data-tab-target="berita" class="cursor-pointer rounded-xl px-5 py-2.5 text-[#173d36] transition hover:bg-white/80">
                         Berita &amp; Cerita ({{ $articles->total() }})
                     </button>
                 </div>
@@ -131,7 +128,7 @@
             </div>
 
             <!-- BAGIAN 2: BERITA & CERITA CIREBON -->
-            <div id="section-berita" class="mt-20 border-t border-[#173d36]/10 pt-16">
+            <div id="section-berita" class="mt-14 hidden border-t border-[#173d36]/10 pt-12">
                 <div class="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                     <div>
                         <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.24em] text-[#a34b34]">
@@ -156,7 +153,7 @@
                                 :meta="$article->published_at?->translatedFormat('d M Y') ?? 'Terbaru'"
                                 :description="$article->excerpt ?: str($article->content)->limit(140)"
                                 :image="$article->image"
-                                fallback-image="https://images.unsplash.com/photo-1495020689067-958852a7765e?auto=format&fit=crop&w=1200&q=85"
+                                :fallback-image="asset('images/hero2.webp')"
                                 :href="route('public.articles.show', $article->slug)"
                                 action-label="Baca Selengkapnya"
                             />

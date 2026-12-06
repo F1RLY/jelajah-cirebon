@@ -27,7 +27,7 @@ class ArticleController extends Controller
             })
             ->orderByDesc('published_at')
             ->latest('id')
-            ->paginate(9)
+            ->paginate(6)
             ->withQueryString();
 
         return view('pages.public.articles.index', compact('articles'));
@@ -49,7 +49,7 @@ class ArticleController extends Controller
                 });
             })
             ->orderBy('event_date')
-            ->paginate(12, ['*'], 'agenda_page')
+            ->paginate(5, ['*'], 'agenda_page')
             ->withQueryString();
 
         $articles = Article::query()
@@ -64,7 +64,7 @@ class ArticleController extends Controller
             })
             ->orderByDesc('published_at')
             ->latest('id')
-            ->paginate(9, ['*'], 'berita_page')
+            ->paginate(6, ['*'], 'berita_page')
             ->withQueryString();
 
         return view('pages.public.articles.agenda', compact('events', 'articles'));

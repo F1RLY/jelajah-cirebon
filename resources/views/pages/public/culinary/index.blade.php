@@ -60,7 +60,7 @@
                             :meta="$culinary->region"
                             :description="$culinary->excerpt ?: str($culinary->description)->limit(140)"
                             :image="$culinary->image"
-                            fallback-image="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85"
+                            :fallback-image="asset('images/tahu-gejrot.webp')"
                             :href="route('public.culinary.show', $culinary->slug)"
                             action-label="Lihat Detail Kuliner"
                         />

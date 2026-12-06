@@ -4,7 +4,7 @@
 
 @php
     $heroImage = match (true) {
-        blank($culinary->image) => 'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1300&q=85',
+        blank($culinary->image) => asset('images/tahu-gejrot.webp'),
         str_starts_with($culinary->image, 'http://') || str_starts_with($culinary->image, 'https://') || str_starts_with($culinary->image, '/') => $culinary->image,
         default => asset('storage/' . $culinary->image),
     };

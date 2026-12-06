@@ -9,7 +9,7 @@
         default => asset('storage/' . $path),
     };
 
-    $heroImage = $resolveImageUrl($destination->image, 'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1300&q=85');
+    $heroImage = $resolveImageUrl($destination->image, asset('images/gua-sunyaragi.webp'));
 
     $sliderImages = collect([$heroImage])
         ->merge($destination->images->map(static fn ($item): string => $resolveImageUrl($item->image_path, $heroImage)))
@@ -168,7 +168,7 @@
                     </p>
                 </div>
 
-                <div class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6">
+                <div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
                     @foreach ($galleryImages as $galleryImage)
                         @php
                             $galleryUrl = $resolveImageUrl($galleryImage->image_path, $heroImage);

@@ -67,7 +67,7 @@
                             :meta="$culture->region"
                             :description="$culture->excerpt ?: str($culture->description)->limit(140)"
                             :image="$culture->image"
-                            fallback-image="https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=900&q=85"
+                            :fallback-image="asset('images/tari-topeng-cirebon.webp')"
                             :href="route('public.cultures.show', $culture->slug)"
                             action-label="Pelajari Selengkapnya"
                         />
