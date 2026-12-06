@@ -36,9 +36,9 @@ class LocalWebpContentSeeder extends Seeder
         $catKeluarga = Category::firstOrCreate(['slug' => 'wisata-keluarga'], ['name' => 'Wisata Keluarga', 'type' => 'destination']);
         $catSejarah = Category::firstOrCreate(['slug' => 'wisata-sejarah'], ['name' => 'Wisata Sejarah', 'type' => 'destination']);
         $catReligi = Category::firstOrCreate(['slug' => 'wisata-religi'],['name' => 'Wisata Religi', 'type' => 'destination']);
-        $catMakanan = Category::firstOrCreate(['slug' => 'makanan-khas'], ['name' => 'Makanan Khas', 'type' => 'culinary']);
+        $catKuliner = Category::firstOrCreate(['slug' => 'kuliner-khas'], ['name' => 'Kuliner Khas', 'type' => 'culinary']);
         $catKesenian = Category::firstOrCreate(['slug' => 'kesenian'], ['name' => 'kesenian', 'type' => 'culture']);
-        $catSejarah = Category::firstOrCreate(['slug' => 'sejarah'], ['name' => 'sejarah', 'type' => 'culture']);
+        $catSejarahBudaya = Category::firstOrCreate(['slug' => 'sejarah'], ['name' => 'sejarah', 'type' => 'culture']);
 
         $destinations = [
             [
@@ -231,7 +231,7 @@ class LocalWebpContentSeeder extends Seeder
             [
                 'title' => 'Docang Khas Cirebon',
                 'slug' => 'docang-khas-cirebon',
-                'category_id' => $catMakanan->id,
+                'category_id' => $catKuliner->id,
                 'region' => 'Kota Cirebon',
                 'opening_hours' => 'Setiap hari, 06.00 - 11.00 WIB',
                 'price_range' => 'Rp 10.000 - Rp 15.000 / porsi',
@@ -243,7 +243,7 @@ class LocalWebpContentSeeder extends Seeder
             [
                 'title' => 'Empal Gentong Cirebon',
                 'slug' => 'empal-gentong-cirebon',
-                'category_id' => $catMakanan->id,
+                'category_id' => $catKuliner->id,
                 'region' => 'Kabupaten Cirebon',
                 'opening_hours' => 'Setiap hari, 08.00 - 21.00 WIB',
                 'price_range' => 'Rp 23.000 - Rp 35.000 / porsi',
@@ -255,7 +255,7 @@ class LocalWebpContentSeeder extends Seeder
             [
                 'title' => 'Mie Koclok Cirebon',
                 'slug' => 'mie-koclok-cirebon',
-                'category_id' => $catMakanan->id,
+                'category_id' => $catKuliner->id,
                 'region' => 'Kota Cirebon',
                 'opening_hours' => 'Setiap hari, 10.00 - 21.00 WIB',
                 'price_range' => 'Rp 15.000 - Rp 22.000 / porsi',
@@ -267,7 +267,7 @@ class LocalWebpContentSeeder extends Seeder
             [
                 'title' => 'Nasi Jamblang Cirebon',
                 'slug' => 'nasi-jamblang-cirebon',
-                'category_id' => $catMakanan->id,
+                'category_id' => $catKuliner->id,
                 'region' => 'Kota Cirebon',
                 'opening_hours' => 'Setiap hari, 07.00 - 22.00 WIB',
                 'price_range' => 'Rp 15.000 - Rp 35.000 / porsi',
@@ -279,7 +279,7 @@ class LocalWebpContentSeeder extends Seeder
             [
                 'title' => 'Nasi Lengko Cirebon',
                 'slug' => 'nasi-lengko-cirebon',
-                'category_id' => $catMakanan->id,
+                'category_id' => $catKuliner->id,
                 'region' => 'Kota Cirebon',
                 'opening_hours' => 'Setiap hari, 08.00 - 20.00 WIB',
                 'price_range' => 'Rp 12.000 - Rp 18.000 / porsi',
@@ -291,7 +291,7 @@ class LocalWebpContentSeeder extends Seeder
             [
                 'title' => 'Sate Kalong Cirebon',
                 'slug' => 'sate-kalong-cirebon',
-                'category_id' => $catMakanan->id,
+                'category_id' => $catKuliner->id,
                 'region' => 'Kota Cirebon',
                 'opening_hours' => 'Setiap hari, 17.00 - 23.00 WIB',
                 'price_range' => 'Rp 20.000 - Rp 30.000 / porsi',
@@ -303,7 +303,7 @@ class LocalWebpContentSeeder extends Seeder
             [
                 'title' => 'Tahu Gejrot Pedas Cirebon',
                 'slug' => 'tahu-gejrot-pedas-cirebon',
-                'category_id' => $catMakanan->id,
+                'category_id' => $catKuliner->id,
                 'region' => 'Kota Cirebon',
                 'opening_hours' => 'Setiap hari, 09.00 - 21.00 WIB',
                 'price_range' => 'Rp 10.000 - Rp 15.000 / porsi',
@@ -322,7 +322,7 @@ class LocalWebpContentSeeder extends Seeder
             [
                 'title' => 'Upacara Adat Nadran',
                 'slug' => 'upacara-adat-nadran',
-                'category_id' => $catSejarah->id,
+                'category_id' => $catSejarahBudaya->id,
                 'region' => 'Kabupaten Cirebon',
                 'image' => '/images/budaya/nadran.webp',
                 'excerpt' => 'Tradisi pesta laut masyarakat pesisir Cirebon sebagai ungkapan rasa syukur atas melimpahnya hasil tangkapan ikan.',
@@ -340,7 +340,7 @@ class LocalWebpContentSeeder extends Seeder
             [
                 'title' => 'Batik Mega Mendung Trusmi',
                 'slug' => 'batik-mega-mendung-trusmi',
-                'category_id' => $catSejarah->id,
+                'category_id' => $catSejarahBudaya->id,
                 'region' => 'Kabupaten Cirebon',
                 'image' => '/images/budaya/trusmi.webp',
                 'excerpt' => 'Mahakarya wastra khas Desa Trusmi dengan motif awan bergradasi tujuh warna yang melambangkan ketenangan dan kesabaran.',
