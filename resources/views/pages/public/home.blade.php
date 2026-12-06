@@ -343,11 +343,9 @@
                     $primaryDestinationImage = $resolveDestinationImage($primaryDestination->image, 'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1300&q=85');
                 @endphp
                 <div class="mt-12 grid gap-6 md:grid-cols-3">
-                    <button
-                        type="button"
-                        data-detail-trigger
-                        data-detail="{{ json_encode($buildDestinationPayload($primaryDestination, $primaryDestinationImage)) }}"
-                        class="group relative min-h-[420px] cursor-pointer overflow-hidden rounded-3xl bg-[#24574d] text-left shadow-2xl md:col-span-2"
+                    <a
+                        href="{{ route('public.destinations.show', $primaryDestination->slug) }}"
+                        class="group relative min-h-[420px] overflow-hidden rounded-3xl bg-[#24574d] text-left shadow-2xl md:col-span-2"
                     >
                         <img src="{{ $primaryDestinationImage }}" alt="{{ $primaryDestination->title }}" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-[#0e2521] via-[#173d36]/40 to-transparent"></div>
@@ -362,7 +360,7 @@
                                 {{ $primaryDestination->excerpt ?: str($primaryDestination->description)->limit(140) }}
                             </p>
                         </div>
-                    </button>
+                    </a>
 
                     @if ($secondaryDestinations->isNotEmpty())
                         <div class="grid gap-6">
@@ -373,11 +371,9 @@
                                         : 'https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=900&q=85';
                                     $secondaryImage = $resolveDestinationImage($destination->image, $fallback);
                                 @endphp
-                                <button
-                                    type="button"
-                                    data-detail-trigger
-                                    data-detail="{{ json_encode($buildDestinationPayload($destination, $secondaryImage)) }}"
-                                    class="group relative min-h-[195px] cursor-pointer overflow-hidden rounded-3xl bg-[#c9a978] text-left shadow-lg"
+                                <a
+                                    href="{{ route('public.destinations.show', $destination->slug) }}"
+                                    class="group relative min-h-[195px] overflow-hidden rounded-3xl bg-[#c9a978] text-left shadow-lg"
                                 >
                                     <img src="{{ $secondaryImage }}" alt="{{ $destination->title }}" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy">
                                     <div class="absolute inset-0 bg-gradient-to-t from-[#0e2521]/90 via-[#173d36]/30 to-transparent"></div>
@@ -387,7 +383,7 @@
                                             {{ $destination->title }}
                                         </h3>
                                     </div>
-                                </button>
+                                </a>
                             @endforeach
                         </div>
                     @endif
@@ -473,41 +469,9 @@
             <!-- List Card Agenda -->
             <div class="mt-12 divide-y divide-[#173d36]/10 border-y border-[#173d36]/10">
                 @forelse ($upcomingEvents as $event)
-                    @php
-                        $eventFallback = $loop->odd
-                            ? 'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1200&q=85'
-                            : 'https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=1200&q=85';
-                        $eventImage = match (true) {
-                            blank($event->image) => $eventFallback,
-                            str_starts_with($event->image, 'http://') || str_starts_with($event->image, 'https://') || str_starts_with($event->image, '/') => $event->image,
-                            default => asset('storage/' . $event->image),
-                        };
-                        $eventPayload = [
-                            'type' => 'event',
-                            'badge' => 'Agenda & Perayaan',
-                            'eyebrow' => $event->region ?: 'Budaya Cirebon',
-                            'title' => $event->title,
-                            'month' => $event->event_date->translatedFormat('M'),
-                            'day' => $event->event_date->format('d'),
-                            'metaDateLabel' => 'Tanggal & Waktu',
-                            'metaDate' => $event->event_date->translatedFormat('l, d F Y · H:i') . ' WIB',
-                            'metaLocationLabel' => 'Lokasi Acara',
-                            'metaLocation' => $event->location ?: ($event->region ?: 'Cirebon'),
-                            'metaRegionLabel' => 'Wilayah',
-                            'metaRegion' => $event->region ?: 'Cirebon',
-                            'bodyHeading' => 'Pengertian & Rangkaian Acara',
-                            'body' => $event->description,
-                            'image' => $eventImage,
-                            'url' => route('public.articles.agenda'),
-                            'urlLabel' => 'Lihat Semua Agenda & Berita',
-                        ];
-                    @endphp
-                    <div
-                        role="button"
-                        tabindex="0"
-                        data-detail-trigger
-                        data-detail="{{ json_encode($eventPayload) }}"
-                        class="group flex cursor-pointer flex-col justify-between gap-4 rounded-xl py-6 transition duration-200 hover:bg-[#f5efe5]/60 sm:flex-row sm:items-center sm:px-4"
+                    <a
+                        href="{{ route('public.articles.agenda.show', $event->slug) }}"
+                        class="group flex flex-col justify-between gap-4 rounded-xl py-6 transition duration-200 hover:bg-[#f5efe5]/60 sm:flex-row sm:items-center sm:px-4"
                     >
                         <div class="flex items-center gap-4 sm:gap-6">
                             <div @class([
@@ -537,7 +501,7 @@
                             <span>Detail Acara</span>
                             <svg class="size-3.5 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
                         </span>
-                    </div>
+                    </a>
                 @empty
                     <p class="py-8 text-center text-sm text-[#5a7870]">Belum ada agenda terjadwal saat ini.</p>
                 @endforelse

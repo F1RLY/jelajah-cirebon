@@ -11,7 +11,7 @@ use Illuminate\Http\Request;
 
 class CulinaryController extends Controller
 {
-    public function __invoke(Request $request): View
+    public function index(Request $request): View
     {
         $search = $request->string('search')->trim()->toString();
         $categorySlug = $request->string('category')->trim()->toString();
@@ -47,5 +47,16 @@ class CulinaryController extends Controller
         $totalCulinaries = Culinary::query()->where('status', 'published')->count();
 
         return view('pages.public.culinary.index', compact('culinaries', 'categories', 'totalCulinaries'));
+    }
+
+    public function show(string $slug): View
+    {
+        $culinary = Culinary::query()
+            ->with('category')
+            ->where('slug', $slug)
+            ->where('status', 'published')
+            ->firstOrFail();
+
+        return view('pages.public.culinary.show', compact('culinary'));
     }
 }

@@ -52,34 +52,8 @@
             <x-public.filter-bar placeholder="Cari empal gentong, nasi jamblang, tahu gejrot..." :categories="$categories" />
 
             @if ($culinaries->isNotEmpty())
-                @php
-                    $resolveCulinaryImage = static fn (?string $image, string $fallback): string => match (true) {
-                        blank($image) => $fallback,
-                        str_starts_with($image, 'http://') || str_starts_with($image, 'https://') || str_starts_with($image, '/') => $image,
-                        default => asset('storage/' . $image),
-                    };
-                @endphp
                 <div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
                     @foreach ($culinaries as $culinary)
-                        @php
-                            $culinaryImage = $resolveCulinaryImage($culinary->image, 'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1200&q=85');
-                            $culinaryPayload = [
-                                'type' => 'culinary',
-                                'badge' => $culinary->category?->name ?? 'Kuliner',
-                                'eyebrow' => 'Gastronomi Khas Cirebon',
-                                'title' => $culinary->title,
-                                'metaDateLabel' => 'Kategori',
-                                'metaDate' => $culinary->category?->name ?? 'Kuliner Khas',
-                                'metaLocationLabel' => 'Karakter Rasa',
-                                'metaLocation' => 'Warisan Kuliner Pesisir',
-                                'metaRegionLabel' => 'Wilayah Asal',
-                                'metaRegion' => $culinary->region ?: 'Cirebon',
-                                'excerpt' => $culinary->excerpt,
-                                'bodyHeading' => 'Pengertian, Cita Rasa & Penyajian',
-                                'body' => $culinary->description,
-                                'image' => $culinaryImage,
-                            ];
-                        @endphp
                         <x-public.content-card
                             :title="$culinary->title"
                             :category="$culinary->category?->name ?? 'Kuliner'"
@@ -87,7 +61,7 @@
                             :description="$culinary->excerpt ?: str($culinary->description)->limit(140)"
                             :image="$culinary->image"
                             fallback-image="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85"
-                            :detail="$culinaryPayload"
+                            :href="route('public.culinary.show', $culinary->slug)"
                             action-label="Lihat Detail Kuliner"
                         />
                     @endforeach

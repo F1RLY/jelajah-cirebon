@@ -29,11 +29,15 @@ Route::prefix('destinasi')->name('public.destinations.')->group(function (): voi
     Route::get('/{slug}', [DestinationController::class, 'show'])->name('show');
 });
 
-Route::get('/kuliner', CulinaryController::class)->name('public.culinary.index');
+Route::prefix('kuliner')->name('public.culinary.')->group(function (): void {
+    Route::get('/', [CulinaryController::class, 'index'])->name('index');
+    Route::get('/{slug}', [CulinaryController::class, 'show'])->name('show');
+});
 
 Route::prefix('berita')->name('public.articles.')->group(function (): void {
     Route::get('/', [ArticleController::class, 'index'])->name('index');
     Route::get('/agenda', [ArticleController::class, 'agenda'])->name('agenda');
+    Route::get('/agenda/{slug}', [ArticleController::class, 'showAgenda'])->name('agenda.show');
     Route::get('/{slug}', [ArticleController::class, 'show'])->name('show');
 });
 

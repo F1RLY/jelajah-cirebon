@@ -78,10 +78,23 @@ class ImageOptimizationService
                 return null;
             }
 
-            $filename = trim($directory, '/').'/'.Str::ulid().'.webp';
-            Storage::disk('public')->put($filename, $webpBytes);
+            $folder = match (trim($directory, '/')) {
+                'destinations' => 'destinasi',
+                'culinary' => 'kuliner',
+                'cultures' => 'budaya',
+                'articles', 'events' => 'agenda dan berita',
+                default => trim($directory, '/'),
+            };
 
-            return $filename;
+            $targetDir = public_path('images/'.$folder);
+            if (! is_dir($targetDir)) {
+                mkdir($targetDir, 0755, true);
+            }
+
+            $file = Str::ulid().'.webp';
+            file_put_contents($targetDir.'/'.$file, $webpBytes);
+
+            return '/images/'.$folder.'/'.$file;
         } finally {
             imagedestroy($source);
         }
@@ -89,8 +102,19 @@ class ImageOptimizationService
 
     public function delete(?string $path): void
     {
-        if ($path && ! str_starts_with($path, 'http://') && ! str_starts_with($path, 'https://')) {
-            Storage::disk('public')->delete($path);
+        if (! $path || str_starts_with($path, 'http://') || str_starts_with($path, 'https://')) {
+            return;
         }
+
+        if (str_starts_with($path, '/images/')) {
+            $fullPath = public_path(ltrim($path, '/'));
+            if (is_file($fullPath)) {
+                @unlink($fullPath);
+            }
+
+            return;
+        }
+
+        Storage::disk('public')->delete($path);
     }
 }

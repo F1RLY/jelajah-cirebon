@@ -70,6 +70,16 @@ class ArticleController extends Controller
         return view('pages.public.articles.agenda', compact('events', 'articles'));
     }
 
+    public function showAgenda(string $slug): View
+    {
+        $event = Event::query()
+            ->where('slug', $slug)
+            ->where('status', 'published')
+            ->firstOrFail();
+
+        return view('pages.public.articles.show', compact('event'));
+    }
+
     public function show(string $slug): View
     {
         $article = Article::query()
