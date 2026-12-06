@@ -25,6 +25,9 @@ class DatabaseSeeder extends Seeder
             ],
         );
 
-        $this->call(ContentSeeder::class);
+        $this->call([
+            ContentSeeder::class,
+            LocalWebpContentSeeder::class,
+        ]);
     }
 }
