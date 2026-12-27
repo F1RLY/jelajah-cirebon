@@ -1,0 +1,9 @@
+/node_modules
+/tests
+/.git
+/.github
+/.vscode
+/.idea
+.env
+.env.*
+!.env.example
