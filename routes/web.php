@@ -14,6 +14,7 @@ use App\Http\Controllers\Public\CulinaryController;
 use App\Http\Controllers\Public\CultureController;
 use App\Http\Controllers\Public\DestinationController;
 use App\Http\Controllers\Public\HomeController;
+use App\Http\Middleware\EnsureUserIsAdmin;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('public.home');
@@ -48,13 +49,13 @@ Route::prefix('admin')->middleware('guest')->group(function (): void {
 Route::prefix('admin')->name('admin.')->group(function (): void {
     Route::middleware('guest')->group(function (): void {
         Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-        Route::post('/login', [AuthController::class, 'login'])->name('login.store');
+        Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1')->name('login.store');
         Route::get('/forgot-password', [AuthController::class, 'showForgotPassword'])->name('password.request');
-        Route::post('/forgot-password', [AuthController::class, 'sendResetLink'])->name('password.email');
-        Route::post('/reset-password', [AuthController::class, 'resetPassword'])->name('password.update');
+        Route::post('/forgot-password', [AuthController::class, 'sendResetLink'])->middleware('throttle:5,1')->name('password.email');
+        Route::post('/reset-password', [AuthController::class, 'resetPassword'])->middleware('throttle:5,1')->name('password.update');
     });
 
-    Route::middleware('auth')->group(function (): void {
+    Route::middleware(['auth', EnsureUserIsAdmin::class])->group(function (): void {
         Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
         Route::get('/', DashboardController::class)->name('dashboard');
         Route::post('/maps-lookup', MapsLookupController::class)->name('maps.lookup');

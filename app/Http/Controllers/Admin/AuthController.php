@@ -38,7 +38,7 @@ class AuthController extends Controller
             Auth::logout();
 
             return back()
-                ->withErrors(['email' => 'Akun ini tidak memiliki akses ke panel admin.'])
+                ->withErrors(['email' => 'Email atau kata sandi tidak sesuai.'])
                 ->onlyInput('email');
         }
 
