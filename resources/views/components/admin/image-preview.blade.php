@@ -11,8 +11,8 @@
 @endphp
 
 <div id="{{ $inputId }}-preview-wrap" class="mt-3 {{ $previewImage ? '' : 'hidden' }}" data-image-preview-wrap>
-    <div class="flex items-start gap-3 rounded-xl border border-[#173d36]/10 bg-[#f5efe5] p-2.5">
-        <img id="{{ $inputId }}-preview" src="{{ $previewImage ?? '' }}" alt="{{ $label }}" class="h-28 w-44 rounded-lg border border-[#173d36]/15 object-cover shadow-sm" data-original-src="{{ $previewImage ?? '' }}">
+    <div class="flex flex-col gap-3 rounded-xl border border-[#173d36]/10 bg-[#f5efe5] p-2.5 sm:flex-row sm:items-start">
+        <img id="{{ $inputId }}-preview" src="{{ $previewImage ?? '' }}" alt="{{ $label }}" class="h-28 w-full max-w-full rounded-lg border border-[#173d36]/15 object-cover shadow-sm sm:h-28 sm:w-44" data-original-src="{{ $previewImage ?? '' }}">
         <div class="flex-1 pt-1 text-xs text-[#5a7870]">
             <p class="font-semibold text-[#173d36]" data-image-preview-label>{{ $previewImage ? 'Gambar saat ini' : 'Preview gambar' }}</p>
             <p class="mt-1">Gambar otomatis dikonversi ke WebP saat disimpan.</p>
